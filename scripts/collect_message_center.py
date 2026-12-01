@@ -8,8 +8,11 @@ Variables d'environnement :
   MC_INPUT        (optionnel) fichier JSON local à utiliser au lieu de Graph, pour tester
 
 Sortie : un fichier par message dans data/message-center/, plus un index.
-Seuls les messages sécurité / Entra (voir config.json) sont conservés, et tout message
-qui déclenche une règle de regles_tenant.py est écarté.
+Tous les messages sont conservés et étiquetés :
+  theme         "securite" (services ou mots-clés de config.json) ou "general"
+  audience      "admins" et/ou "utilisateurs" (d'après les étiquettes Microsoft)
+  fiche_action  true pour le thème sécurité : une fiche d'action sera rédigée
+Tout message qui déclenche une règle de regles_tenant.py est écarté.
 """
 import json
 import os
@@ -46,13 +49,25 @@ def lire_graph(jeton):
     return messages
 
 
-def est_pertinent(msg, config):
-    if msg["id"] in config["exclure_ids"]:
-        return False
-    if set(msg.get("services") or []) & set(config["services"]):
-        return True
+def theme(msg, config):
+    regles = config["securite"]
+    if set(msg.get("services") or []) & set(regles["services"]):
+        return "securite"
     titre = (msg.get("title") or "").lower()
-    return any(m.lower() in titre for m in config["mots_cles"])
+    if any(m.lower() in titre for m in regles["mots_cles"]):
+        return "securite"
+    return "general"
+
+
+def audience(msg):
+    """Public visé, d'après les étiquettes posées par Microsoft."""
+    tags = set(msg.get("tags") or [])
+    publics = []
+    if "Admin impact" in tags or msg.get("category") in ("planForChange", "preventOrFixIssue"):
+        publics.append("admins")
+    if "User impact" in tags:
+        publics.append("utilisateurs")
+    return publics or ["admins"]
 
 
 ID_VALIDE = re.compile(r"^MC\d{1,10}$")
@@ -89,9 +104,12 @@ def main():
     for msg in messages:
         if not ID_VALIDE.match(str(msg.get("id", ""))):
             continue  # ID inattendu : jamais utilisé comme nom de fichier
-        if not est_pertinent(msg, config):
+        if msg["id"] in config["exclure_ids"]:
             continue
         propre = nettoyer(msg)
+        propre["theme"] = theme(msg, config)
+        propre["audience"] = audience(msg)
+        propre["fiche_action"] = propre["theme"] == "securite"
         if problemes(json.dumps(propre, ensure_ascii=False), marqueurs):
             ecartes += 1
             continue
@@ -107,6 +125,9 @@ def main():
                 "title": m["title"],
                 "services": m["services"],
                 "category": m["category"],
+                "theme": m["theme"],
+                "audience": m["audience"],
+                "fiche_action": m["fiche_action"],
                 "actionRequiredByDateTime": m["actionRequiredByDateTime"],
                 "lastModifiedDateTime": m["lastModifiedDateTime"],
             }
@@ -120,7 +141,9 @@ def main():
     )
 
     # Journaux publics : uniquement des compteurs, jamais d'ID ni de contenu écarté.
-    print(f"{len(messages)} messages reçus, {len(gardes)} conservés, {ecartes} écartés par les règles de protection.")
+    securite = sum(m["fiche_action"] for m in gardes)
+    print(f"{len(messages)} messages reçus, {len(gardes)} conservés dont {securite} en sécurité, "
+          f"{ecartes} écartés par les règles de protection.")
 
 
 if __name__ == "__main__":
