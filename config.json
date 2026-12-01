@@ -1,27 +1,30 @@
 {
-  "services": [
-    "Microsoft Entra",
-    "Microsoft Defender XDR",
-    "Microsoft Defender for Office 365",
-    "Microsoft Defender for Endpoint",
-    "Microsoft Defender for Identity",
-    "Microsoft Defender for Cloud Apps",
-    "Microsoft Purview"
-  ],
-  "mots_cles": [
-    "Entra",
-    "MFA",
-    "multifactor",
-    "multi-factor",
-    "authentication",
-    "authenticator",
-    "passkey",
-    "FIDO2",
-    "passwordless",
-    "Conditional Access",
-    "SSPR",
-    "Windows Hello",
-    "security defaults"
-  ],
+  "_commentaire": "Tous les messages sont collectés. Ceux qui correspondent aux services ou aux mots-clés ci-dessous sont classés en thème sécurité et recevront une fiche d'action.",
+  "securite": {
+    "services": [
+      "Microsoft Entra",
+      "Microsoft Defender XDR",
+      "Microsoft Defender for Office 365",
+      "Microsoft Defender for Endpoint",
+      "Microsoft Defender for Identity",
+      "Microsoft Defender for Cloud Apps",
+      "Microsoft Purview"
+    ],
+    "mots_cles": [
+      "Entra",
+      "MFA",
+      "multifactor",
+      "multi-factor",
+      "authentication",
+      "authenticator",
+      "passkey",
+      "FIDO2",
+      "passwordless",
+      "Conditional Access",
+      "SSPR",
+      "Windows Hello",
+      "security defaults"
+    ]
+  },
   "exclure_ids": []
 }

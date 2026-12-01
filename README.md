@@ -2,19 +2,19 @@
 
 Plateforme communautaire gratuite et bilingue (français / anglais) qui regroupe les annonces Microsoft (Centre de messages, Roadmap, Entra, versions Windows) avec pour chaque annonce l'action à faire et la date limite.
 
-**Phase 1 :** annonces sécurité et Entra ID du Centre de messages.
+**Phase 1 :** toutes les annonces du Centre de messages, étiquetées par thème (sécurité ou général) et par public (admins, utilisateurs). Les annonces sécurité et Entra recevront une fiche d'action : ce qui change, quoi faire, avant quelle date, et la commande pour vérifier son tenant. Les autres auront un résumé.
 
 ## Fonctionnement
 
 1. **Collecte** : chaque jour, une GitHub Action se connecte à Entra ID en OIDC et récupère le Centre de messages par Microsoft Graph.
-2. **Filtrage** : seuls les messages sécurité et Entra sont gardés (voir `config.json`). Les messages qui contiennent l'ID ou un domaine du tenant sont écartés.
+2. **Étiquetage et filtrage** : chaque message reçoit un thème, un public et l'indicateur `fiche_action` (voir `config.json`). Tout message qui contient une donnée propre au tenant est écarté.
 3. **Validation** : les nouveautés arrivent dans une pull request. On relit avant de fusionner dans `main`.
 4. **Publication** : à venir (site statique sur GitHub Pages, flux RSS, calendrier .ics).
 
 ## Structure
 
 ```
-config.json                              Services et mots-clés à conserver, ID à exclure
+config.json                              Services et mots-clés du thème sécurité, ID à exclure
 scripts/collect_message_center.py        Collecte et filtrage du Centre de messages (Python, sans dépendance)
 scripts/regles_tenant.py                 Règles de détection des données propres au tenant
 scripts/verifier_donnees.py              Barrière avant publication (bloque si une règle se déclenche)
