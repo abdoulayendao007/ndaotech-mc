@@ -1,0 +1,31 @@
+{
+  "id": "MC1520901",
+  "title": "(Updated) Insights Agent V2 Frontier",
+  "category": "planForChange",
+  "severity": "normal",
+  "services": [
+    "Microsoft 365 suite"
+  ],
+  "tags": [
+    "Updated message",
+    "New feature",
+    "Admin impact"
+  ],
+  "isMajorChange": false,
+  "startDateTime": "2026-10-22T17:34:21Z",
+  "endDateTime": "2026-12-31T07:00:00Z",
+  "lastModifiedDateTime": "2026-11-30T17:41:46.133Z",
+  "actionRequiredByDateTime": null,
+  "details": [
+    {
+      "name": "Summary",
+      "value": "Insights Agent usage analytics and feedback are now generally available, enabling agent owners to review ratings, comments, and usage trends in Microsoft 365 Copilot Chat. The Insights Agent V2 (Frontier) preview is retired. Admins must enable Agent Feedback Sharing in the Microsoft 365 admin center."
+    }
+  ],
+  "body": "<p>Updated November 30, 2026: We have updated the content.&nbsp;</p><p><b>Insights Agent usage analytics and feedback are now generally available&nbsp;</b></p><p></p><p>Insights Agent enables agent owners to review shared thumbs-up and thumbs-down ratings and comments to understand what is working and identify areas for improvement.&nbsp;</p><p></p><p>It also provides <b>Usage Analytics</b>, allowing agent owners, IT administrators, and business stakeholders to ask questions about active users, trends, growth, comparisons, and stickiness directly in Microsoft 365 Copilot Chat.&nbsp;</p><p></p><p>To get started, open Microsoft 365 Copilot Chat, search for <b>Insights Agent</b> in the agent picker, and select <b>Add</b>. The<b> Insights Agent V2 (Frontier) </b>preview has been retired and is no longer available.&nbsp;</p><p></p><p><b>Admin action required:</b>&nbsp;</p><p>In the Microsoft 365 admin center, turn on <b>Agents &gt; Settings &gt; Agent Feedback Sharing</b> to allow feedback to be shared with agent owners within your tenant.</p>",
+  "theme": "general",
+  "audience": [
+    "admins"
+  ],
+  "fiche_action": false
+}

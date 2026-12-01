@@ -1,0 +1,32 @@
+{
+  "id": "MC1478957",
+  "title": "(Updated) Microsoft 365 profile card: View dotted-line managers in the organization panel",
+  "category": "stayInformed",
+  "severity": "normal",
+  "services": [
+    "Microsoft 365 suite"
+  ],
+  "tags": [
+    "Updated message",
+    "New feature",
+    "Feature update",
+    "User impact"
+  ],
+  "isMajorChange": false,
+  "startDateTime": "2026-09-24T23:36:27Z",
+  "endDateTime": "2026-12-04T08:00:00Z",
+  "lastModifiedDateTime": "2026-11-24T17:20:28.767Z",
+  "actionRequiredByDateTime": null,
+  "details": [
+    {
+      "name": "Summary",
+      "value": "The dotted-line manager feature in Microsoft 365 profile cards has been postponed indefinitely, with no new rollout date. Organizations should not expect this feature soon and need to update any related plans or communications accordingly. No preparation is required at this time."
+    }
+  ],
+  "body": "<p>Updated November 24, 2026: We have decided not to move forward with this change at this time. We apologize for any inconvenience.&nbsp;</p><p><b>[What and why]</b></p><p>The dotted-line manager feature announced in MC1478957 has been postponed indefinitely. We are prioritizing improvements to the profile experience in Microsoft 365 Copilot and do not have a revised rollout date to share.&nbsp;</p><p><b>[When this will happen]&nbsp;</b></p><p>The previously communicated October 2026 rollout timeline no longer applies. We will update this Message Center post when we have further information about future availability.&nbsp;</p><p><b>[How this affects your organization]</b>&nbsp;</p><p>Your organization should not plan on availability of this feature based on the earlier announcement. We recognize that the previous timeline caused confusion and led some customers to spend time investigating why dotted-line manager information was not appearing. We apologize for the inconvenience.&nbsp;</p><p><b>[What you need to do to prepare]&nbsp;</b></p><p>No action is required to prepare for this postponed rollout. Please update any internal rollout plans or communications that reference the previous timeline.</p>",
+  "theme": "general",
+  "audience": [
+    "utilisateurs"
+  ],
+  "fiche_action": false
+}
