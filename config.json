@@ -1,0 +1,28 @@
+{
+  "services": [
+    "Microsoft Entra",
+    "Microsoft Defender XDR",
+    "Microsoft Defender for Office 365",
+    "Microsoft Defender for Endpoint",
+    "Microsoft Intune",
+    "Microsoft Purview",
+    "Exchange Online"
+  ],
+  "mots_cles": [
+    "MFA",
+    "multifactor",
+    "authentication",
+    "authenticator",
+    "passkey",
+    "FIDO2",
+    "SMS",
+    "Conditional Access",
+    "sign-in",
+    "security defaults",
+    "Entra",
+    "retire",
+    "retirement",
+    "deprecat"
+  ],
+  "exclure_ids": []
+}

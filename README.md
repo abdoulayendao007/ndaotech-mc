@@ -1,0 +1,110 @@
+# Radar 365
+
+Plateforme communautaire gratuite et bilingue (français / anglais) qui regroupe les annonces Microsoft (Centre de messages, Roadmap, Entra, versions Windows) avec pour chaque annonce l'action à faire et la date limite.
+
+**Phase 1 :** annonces sécurité et Entra ID du Centre de messages.
+
+## Fonctionnement
+
+1. **Collecte** : chaque jour, une GitHub Action se connecte à Entra ID en OIDC et récupère le Centre de messages par Microsoft Graph.
+2. **Filtrage** : seuls les messages sécurité et Entra sont gardés (voir `config.json`). Les messages qui contiennent l'ID ou un domaine du tenant sont écartés.
+3. **Validation** : les nouveautés arrivent dans une pull request. On relit avant de fusionner dans `main`.
+4. **Publication** : à venir (site statique sur GitHub Pages, flux RSS, calendrier .ics).
+
+## Structure
+
+```
+config.json                              Services et mots-clés à conserver, ID à exclure
+scripts/collect_message_center.py        Collecte et filtrage du Centre de messages (Python, sans dépendance)
+data/message-center/<ID>.json            Un fichier par message conservé (généré)
+data/message-center/_index.json          Index trié par date de modification (généré)
+.github/workflows/collect.yml            Collecte quotidienne + lancement manuel
+```
+
+## Configuration
+
+Le workflow se connecte en **OIDC (identité fédérée)** : aucun secret client n'est stocké dans GitHub. L'identité n'a qu'une permission, en lecture.
+
+> Utiliser un tenant de lab ou personnel, jamais celui d'un client.
+
+### 1. Créer l'identité (Azure CLI, Cloud Shell Bash)
+
+```bash
+REPO="abdoulayendao007/radar365"
+
+# Inscription d'application + principal de service
+APP_ID=$(az ad app create --display-name "gh-radar365" --query appId -o tsv)
+az ad sp create --id "$APP_ID"
+
+# Identité fédérée : seule la branche main de ce dépôt peut obtenir un jeton.
+# Le subject exact (avec les ID numériques) apparaît dans l'erreur AADSTS700213 du premier lancement si besoin.
+SUBJECT="repo:${REPO}:ref:refs/heads/main"
+az ad app federated-credential create --id "$APP_ID" --parameters "{
+  \"name\": \"github-main\",
+  \"issuer\": \"https://token.actions.githubusercontent.com\",
+  \"subject\": \"${SUBJECT}\",
+  \"audiences\": [\"api://AzureADTokenExchange\"]
+}"
+
+# Permission d'application Graph : ServiceMessage.Read.All (lecture du Centre de messages)
+GRAPH_APP="00000003-0000-0000-c000-000000000000"
+PERM_ID=$(az ad sp show --id "$GRAPH_APP" --query "appRoles[?value=='ServiceMessage.Read.All'].id" -o tsv)
+az ad app permission add --id "$APP_ID" --api "$GRAPH_APP" --api-permissions "${PERM_ID}=Role"
+az ad app permission admin-consent --id "$APP_ID"
+
+# Valeurs à copier dans GitHub
+echo "AZURE_CLIENT_ID=$APP_ID"
+echo "AZURE_TENANT_ID=$(az account show --query tenantId -o tsv)"
+```
+
+Aucun abonnement Azure ni rôle Azure RBAC n'est nécessaire.
+
+### 2. Ajouter les secrets dans GitHub
+
+Dépôt → **Settings → Secrets and variables → Actions → New repository secret** :
+
+| Nom | Valeur |
+|---|---|
+| `AZURE_CLIENT_ID` | ID de l'application |
+| `AZURE_TENANT_ID` | ID du tenant |
+| `TENANT_DOMAINS` | Domaines du tenant séparés par des virgules (ex. `contoso.com,contoso.onmicrosoft.com`) |
+
+### 3. Autoriser la création de pull requests
+
+**Settings → Actions → General → Workflow permissions** : cocher **Allow GitHub Actions to create and approve pull requests**.
+
+### 4. Protéger `main`
+
+**Settings → Branches** : exiger une pull request avant toute fusion dans `main`.
+
+### 5. Lancer la première collecte
+
+**Actions → Collecte du Centre de messages → Run workflow**. Une pull request « Nouvelles annonces à valider » s'ouvre s'il y a des nouveautés.
+
+## Avant de fusionner une pull request
+
+- Vérifier qu'aucun message ne contient d'information propre au tenant (noms, nombres d'utilisateurs, domaines).
+- Un message à ignorer définitivement : ajouter son ID dans `exclure_ids` de `config.json`.
+
+## Sécurité
+
+- Les actions sont à épingler par SHA de commit plutôt que par version (`@v5`), surtout `azure/login`.
+- Ne jamais utiliser le déclencheur `pull_request_target`.
+- Les journaux n'affichent que les ID des messages écartés, jamais leur contenu.
+
+## Tester en local
+
+```bash
+MC_INPUT=exemple.json TENANT_ID=<id> TENANT_DOMAINS=contoso.com python3 scripts/collect_message_center.py
+```
+
+`exemple.json` : une réponse Graph sauvegardée (`{"value": [...]}`).
+
+## Sources
+
+- [Centre de messages dans Microsoft 365](https://learn.microsoft.com/fr-fr/microsoft-365/admin/manage/message-center)
+- [API Graph : lister les messages de service](https://learn.microsoft.com/fr-fr/graph/api/serviceannouncement-list-messages)
+
+## Auteur
+
+Conçu et maintenu par **Abdoulaye Ndao**.

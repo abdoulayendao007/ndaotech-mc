@@ -1,0 +1,60 @@
+name: Collecte du Centre de messages
+
+on:
+  schedule:
+    - cron: "23 9 * * *" # chaque jour, 9h23 UTC
+  workflow_dispatch:
+
+permissions: {} # aucun droit par défaut, accordés job par job
+
+concurrency:
+  group: collecte
+  cancel-in-progress: false
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # jeton OIDC pour azure/login (aucun secret client stocké)
+      contents: write # pousser la branche de collecte
+      pull-requests: write # ouvrir la pull request de validation
+    steps:
+      # À épingler par SHA (voir README)
+      - uses: actions/checkout@v5
+
+      - name: Connexion Entra ID (OIDC)
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true # aucun abonnement Azure nécessaire
+
+      - name: Collecter les messages
+        env:
+          TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          TENANT_DOMAINS: ${{ secrets.TENANT_DOMAINS }}
+        run: |
+          GRAPH_TOKEN=$(az account get-access-token --resource-type ms-graph --query accessToken -o tsv)
+          echo "::add-mask::$GRAPH_TOKEN"
+          GRAPH_TOKEN="$GRAPH_TOKEN" python3 scripts/collect_message_center.py
+
+      - name: Ouvrir une pull request si changement
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCHE: collecte/auto
+        run: |
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Aucun changement."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCHE"
+          git commit -m "Collecte du Centre de messages du $(date -u +%F)"
+          git push --force origin "$BRANCHE"
+          if [ -z "$(gh pr list --head "$BRANCHE" --state open --json number -q '.[].number')" ]; then
+            gh pr create --base main --head "$BRANCHE" \
+              --title "Nouvelles annonces à valider" \
+              --body "Collecte automatique. Vérifier qu'aucun message ne contient d'information propre au tenant avant de fusionner."
+          fi
