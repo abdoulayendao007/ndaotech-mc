@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # Garde les actions épinglées par SHA à jour (une pull request par mise à jour, à relire)
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

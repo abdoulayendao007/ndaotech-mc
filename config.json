@@ -4,25 +4,24 @@
     "Microsoft Defender XDR",
     "Microsoft Defender for Office 365",
     "Microsoft Defender for Endpoint",
-    "Microsoft Intune",
-    "Microsoft Purview",
-    "Exchange Online"
+    "Microsoft Defender for Identity",
+    "Microsoft Defender for Cloud Apps",
+    "Microsoft Purview"
   ],
   "mots_cles": [
+    "Entra",
     "MFA",
     "multifactor",
+    "multi-factor",
     "authentication",
     "authenticator",
     "passkey",
     "FIDO2",
-    "SMS",
+    "passwordless",
     "Conditional Access",
-    "sign-in",
-    "security defaults",
-    "Entra",
-    "retire",
-    "retirement",
-    "deprecat"
+    "SSPR",
+    "Windows Hello",
+    "security defaults"
   ],
   "exclure_ids": []
 }

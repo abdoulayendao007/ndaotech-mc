@@ -8,14 +8,19 @@ Variables d'environnement :
   MC_INPUT        (optionnel) fichier JSON local à utiliser au lieu de Graph, pour tester
 
 Sortie : un fichier par message dans data/message-center/, plus un index.
-Seuls les messages sécurité / Entra (voir config.json) sont conservés.
+Seuls les messages sécurité / Entra (voir config.json) sont conservés, et tout message
+qui déclenche une règle de regles_tenant.py est écarté.
 """
 import json
 import os
 import pathlib
 import re
+import shutil
 import sys
 import urllib.request
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from regles_tenant import marqueurs_depuis_env, problemes  # noqa: E402
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 SORTIE = RACINE / "data" / "message-center"
@@ -50,11 +55,7 @@ def est_pertinent(msg, config):
     return any(m.lower() in titre for m in config["mots_cles"])
 
 
-def est_propre_au_tenant(msg, tenant_id, domaines):
-    """Vrai si le message contient des informations propres à notre tenant."""
-    texte = json.dumps(msg, ensure_ascii=False).lower()
-    marqueurs = [m for m in [tenant_id, *domaines] if m]
-    return any(m.lower() in texte for m in marqueurs)
+ID_VALIDE = re.compile(r"^MC\d{1,10}$")
 
 
 def nettoyer(msg):
@@ -65,8 +66,9 @@ def nettoyer(msg):
 
 def main():
     config = json.loads((RACINE / "config.json").read_text(encoding="utf-8"))
-    tenant_id = os.environ.get("TENANT_ID", "").strip()
-    domaines = [d.strip() for d in os.environ.get("TENANT_DOMAINS", "").split(",") if d.strip()]
+    marqueurs = marqueurs_depuis_env(os.environ)
+    if not marqueurs and not os.environ.get("MC_INPUT"):
+        sys.exit("TENANT_ID et TENANT_DOMAINS manquants : arrêt pour ne rien publier sans filtre.")
 
     if os.environ.get("MC_INPUT"):
         brut = json.loads(pathlib.Path(os.environ["MC_INPUT"]).read_text(encoding="utf-8"))
@@ -80,15 +82,19 @@ def main():
     if not messages:
         sys.exit("Aucun message reçu de Graph : arrêt pour ne pas publier de données vides.")
 
-    SORTIE.mkdir(parents=True, exist_ok=True)
-    gardes, ecartes_tenant = [], []
+    # On repart de zéro : un message retiré du filtre ou de Microsoft disparaît aussi du dépôt.
+    shutil.rmtree(SORTIE, ignore_errors=True)
+    SORTIE.mkdir(parents=True)
+    gardes, ecartes = [], 0
     for msg in messages:
+        if not ID_VALIDE.match(str(msg.get("id", ""))):
+            continue  # ID inattendu : jamais utilisé comme nom de fichier
         if not est_pertinent(msg, config):
             continue
-        if est_propre_au_tenant(msg, tenant_id, domaines):
-            ecartes_tenant.append(msg["id"])
-            continue
         propre = nettoyer(msg)
+        if problemes(json.dumps(propre, ensure_ascii=False), marqueurs):
+            ecartes += 1
+            continue
         (SORTIE / f"{msg['id']}.json").write_text(
             json.dumps(propre, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
@@ -113,10 +119,8 @@ def main():
         json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
-    print(f"{len(messages)} messages reçus, {len(gardes)} conservés (sécurité / Entra).")
-    if ecartes_tenant:
-        # Seuls les ID sont affichés : le contenu propre au tenant ne sort jamais dans les journaux.
-        print(f"{len(ecartes_tenant)} écartés car propres au tenant : {', '.join(ecartes_tenant)}")
+    # Journaux publics : uniquement des compteurs, jamais d'ID ni de contenu écarté.
+    print(f"{len(messages)} messages reçus, {len(gardes)} conservés, {ecartes} écartés par les règles de protection.")
 
 
 if __name__ == "__main__":

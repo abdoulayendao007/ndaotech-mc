@@ -16,11 +16,15 @@ Plateforme communautaire gratuite et bilingue (français / anglais) qui regroupe
 ```
 config.json                              Services et mots-clés à conserver, ID à exclure
 scripts/collect_message_center.py        Collecte et filtrage du Centre de messages (Python, sans dépendance)
-scripts/verifier_donnees.py              Recherche de données propres au tenant avant publication
+scripts/regles_tenant.py                 Règles de détection des données propres au tenant
+scripts/verifier_donnees.py              Barrière avant publication (bloque si une règle se déclenche)
 data/message-center/<ID>.json            Un fichier par message conservé (généré)
 data/message-center/_index.json          Index trié par date de modification (généré)
-.github/workflows/collect.yml            Collecte quotidienne + vérification + pull request
+.github/workflows/collect.yml            Collecte (job sans écriture) puis publication (job sans accès Entra)
 .github/workflows/verifier.yml           Vérification des pull requests ouvertes à la main
+.github/dependabot.yml                   Mises à jour des actions épinglées par SHA
+.github/CODEOWNERS                       Propriétaire des workflows, scripts et configuration
+SECURITY.md                              Scénarios d'attaque et protections
 ```
 
 ## Configuration
@@ -87,35 +91,23 @@ Dépôt → **Settings → Secrets and variables → Actions → New repository 
 
 **Settings → Actions → General → Workflow permissions** : cocher **Allow GitHub Actions to create and approve pull requests**.
 
-### 4. Protéger `main`
+### 4. Protéger le dépôt
 
-**Settings → Branches** : exiger une pull request avant toute fusion dans `main`.
+Appliquer les réglages GitHub listés dans [SECURITY.md](SECURITY.md#réglages-github-à-faire-dans-linterface).
 
 ### 5. Lancer la première collecte
 
 **Actions → Collecte du Centre de messages → Run workflow**. Une pull request « Nouvelles annonces à valider » s'ouvre s'il y a des nouveautés.
 
-## Vérification automatique
+## Protection des données
 
-Le dépôt étant public, la branche de collecte est visible dès qu'elle est poussée. `scripts/verifier_donnees.py` tourne donc **avant** le push et bloque l'envoi s'il trouve :
-
-- l'ID ou un domaine du tenant ;
-- une adresse courriel (hors microsoft.com) ;
-- un nombre d'utilisateurs, de licences ou d'appareils ;
-- une formulation de constat (« we detected », « our records show », etc.).
-
-Les journaux n'affichent que l'ID du message et la règle déclenchée, jamais le texte trouvé. Le workflow `verifier.yml` applique la même vérification aux pull requests ouvertes à la main.
+Le dépôt est public : branches, journaux et artefacts sont visibles par tous. Les messages sont donc filtrés et vérifiés **avant** toute publication, et les journaux n'affichent que des compteurs. Le détail des scénarios d'attaque et des protections est dans [SECURITY.md](SECURITY.md).
 
 ## Avant de fusionner une pull request
 
 - Vérifier qu'aucun message ne contient d'information propre au tenant (noms, nombres d'utilisateurs, domaines).
 - Un message à ignorer définitivement : ajouter son ID dans `exclure_ids` de `config.json`.
-
-## Sécurité
-
-- Les actions sont à épingler par SHA de commit plutôt que par version (`@v5`), surtout `azure/login`.
-- Ne jamais utiliser le déclencheur `pull_request_target`.
-- Les journaux n'affichent que les ID des messages écartés, jamais leur contenu.
+- Si la vérification bloque, lancer `python3 scripts/verifier_donnees.py` en local (avec `TENANT_ID` et `TENANT_DOMAINS`) pour voir les fichiers concernés : en ligne, seuls des compteurs sont affichés.
 
 ## Tester en local
 

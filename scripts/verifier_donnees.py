@@ -1,73 +1,53 @@
 #!/usr/bin/env python3
-"""Vérifie qu'aucune donnée propre au tenant ne se trouve dans data/ avant publication.
+"""Dernière barrière avant publication : aucune donnée propre au tenant dans data/.
 
 Variables d'environnement :
   TENANT_ID       ID du tenant
   TENANT_DOMAINS  domaines du tenant séparés par des virgules
 
 Code de sortie 1 si un problème est trouvé.
-Les journaux étant publics, seuls l'ID du message et la règle déclenchée sont affichés,
-jamais le texte trouvé.
+Dans GitHub Actions (journaux publics), seuls des compteurs sont affichés : ni ID de message,
+ni texte trouvé. En local, le détail par fichier est affiché.
 """
+import collections
 import glob
-import json
 import os
 import pathlib
-import re
 import sys
 
-RACINE = pathlib.Path(__file__).resolve().parent.parent
-FICHIERS = sorted(glob.glob(str(RACINE / "data" / "**" / "*.json"), recursive=True))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from regles_tenant import marqueurs_depuis_env, problemes  # noqa: E402
 
-# Formulations qui indiquent une information mesurée sur NOTRE tenant (et non un texte générique).
-REGLES = {
-    "nombre d'utilisateurs, de licences ou d'appareils": re.compile(
-        r"\b\d[\d,\s]*\s+(users|licenses|licences|mailboxes|devices|seats|accounts|utilisateurs|appareils)\b",
-        re.I,
-    ),
-    "constat propre au tenant": re.compile(
-        r"(we('ve| have)? detected|our records (show|indicate)|we('ve| have) identified"
-        r"|you have \d|your (organization|tenant) (has|is using|currently has) \d)",
-        re.I,
-    ),
-    "adresse courriel": re.compile(r"[A-Za-z0-9._%+-]+@(?!microsoft\.com\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
-}
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+EN_CI = os.environ.get("GITHUB_ACTIONS") == "true"
 
 
 def main():
-    marqueurs = {
-        "ID du tenant": [os.environ.get("TENANT_ID", "").strip().lower()],
-        "domaine du tenant": [
-            d.strip().lower() for d in os.environ.get("TENANT_DOMAINS", "").split(",") if d.strip()
-        ],
-    }
-    if not any(v for liste in marqueurs.values() for v in liste):
+    marqueurs = marqueurs_depuis_env(os.environ)
+    if not marqueurs:
         print("Avertissement : TENANT_ID et TENANT_DOMAINS absents, seules les règles génériques sont appliquées.")
 
-    problemes = []
-    for chemin in FICHIERS:
-        texte = pathlib.Path(chemin).read_text(encoding="utf-8")
-        texte_bas = texte.lower()
-        try:
-            ident = json.loads(texte).get("id", pathlib.Path(chemin).stem)
-        except (json.JSONDecodeError, AttributeError):
-            ident = pathlib.Path(chemin).stem
-        for nom, valeurs in marqueurs.items():
-            if any(v and v in texte_bas for v in valeurs):
-                problemes.append((ident, nom))
-        texte_brut = re.sub(r"<[^>]+>", " ", texte)
-        for nom, motif in REGLES.items():
-            if motif.search(texte_brut):
-                problemes.append((ident, nom))
+    fichiers = sorted(glob.glob(str(RACINE / "data" / "**" / "*.json"), recursive=True))
+    par_regle = collections.Counter()
+    fautifs = []
+    for chemin in fichiers:
+        trouves = problemes(pathlib.Path(chemin).read_text(encoding="utf-8"), marqueurs)
+        if trouves:
+            fautifs.append((pathlib.Path(chemin).name, trouves))
+            par_regle.update(trouves)
 
-    print(f"{len(FICHIERS)} fichiers vérifiés.")
-    if problemes:
-        for ident, regle in sorted(set(problemes)):
-            print(f"::error::{ident} : {regle}")
-        print("Publication bloquée. Relire ces messages ; s'ils sont propres au tenant, "
-              "ajouter leur ID dans exclure_ids de config.json.")
-        sys.exit(1)
-    print("Aucune donnée propre au tenant détectée.")
+    print(f"{len(fichiers)} fichiers vérifiés.")
+    if not fautifs:
+        print("Aucune donnée propre au tenant détectée.")
+        return
+    for regle, nombre in par_regle.items():
+        print(f"::error::{nombre} fichier(s) : {regle}")
+    if not EN_CI:
+        for nom, trouves in fautifs:
+            print(f"  {nom} : {', '.join(trouves)}")
+    print("Publication bloquée. Lancer ce script en local pour voir les fichiers concernés, "
+          "puis ajouter leur ID dans exclure_ids de config.json.")
+    sys.exit(1)
 
 
 if __name__ == "__main__":

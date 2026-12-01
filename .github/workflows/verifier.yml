@@ -1,11 +1,11 @@
 name: Vérification des données
 
-# Filet de sécurité pour les pull requests ouvertes à la main (ex. depuis dev).
-# Les pull requests de la collecte sont déjà vérifiées dans collect.yml, avant le push.
+# Pour les pull requests ouvertes à la main (ex. depuis dev ou depuis un fork).
+# Déclencheur "pull_request" et non "pull_request_target" : le code d'un fork tourne
+# sans aucun secret et avec un jeton en lecture seule.
 on:
   pull_request:
     branches: [main]
-    paths: ["data/**"]
   workflow_dispatch:
 
 permissions:
@@ -14,12 +14,14 @@ permissions:
 jobs:
   verifier:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      # À épingler par SHA (voir README)
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
 
       - name: Rechercher des données propres au tenant
         env:
-          TENANT_ID: ${{ secrets.AZURE_TENANT_ID }} # vide pour une PR venant d'un fork : règles génériques seulement
+          TENANT_ID: ${{ secrets.AZURE_TENANT_ID }} # vide pour un fork : règles génériques seulement
           TENANT_DOMAINS: ${{ secrets.TENANT_DOMAINS }}
         run: python3 scripts/verifier_donnees.py
