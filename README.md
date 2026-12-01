@@ -16,9 +16,11 @@ Plateforme communautaire gratuite et bilingue (français / anglais) qui regroupe
 ```
 config.json                              Services et mots-clés à conserver, ID à exclure
 scripts/collect_message_center.py        Collecte et filtrage du Centre de messages (Python, sans dépendance)
+scripts/verifier_donnees.py              Recherche de données propres au tenant avant publication
 data/message-center/<ID>.json            Un fichier par message conservé (généré)
 data/message-center/_index.json          Index trié par date de modification (généré)
-.github/workflows/collect.yml            Collecte quotidienne + lancement manuel
+.github/workflows/collect.yml            Collecte quotidienne + vérification + pull request
+.github/workflows/verifier.yml           Vérification des pull requests ouvertes à la main
 ```
 
 ## Configuration
@@ -92,6 +94,17 @@ Dépôt → **Settings → Secrets and variables → Actions → New repository 
 ### 5. Lancer la première collecte
 
 **Actions → Collecte du Centre de messages → Run workflow**. Une pull request « Nouvelles annonces à valider » s'ouvre s'il y a des nouveautés.
+
+## Vérification automatique
+
+Le dépôt étant public, la branche de collecte est visible dès qu'elle est poussée. `scripts/verifier_donnees.py` tourne donc **avant** le push et bloque l'envoi s'il trouve :
+
+- l'ID ou un domaine du tenant ;
+- une adresse courriel (hors microsoft.com) ;
+- un nombre d'utilisateurs, de licences ou d'appareils ;
+- une formulation de constat (« we detected », « our records show », etc.).
+
+Les journaux n'affichent que l'ID du message et la règle déclenchée, jamais le texte trouvé. Le workflow `verifier.yml` applique la même vérification aux pull requests ouvertes à la main.
 
 ## Avant de fusionner une pull request
 

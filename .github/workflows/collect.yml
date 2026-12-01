@@ -38,6 +38,14 @@ jobs:
           echo "::add-mask::$GRAPH_TOKEN"
           GRAPH_TOKEN="$GRAPH_TOKEN" python3 scripts/collect_message_center.py
 
+      - name: Vérifier les données avant publication
+        # Le dépôt est public : la branche de collecte est visible dès le push.
+        # Cette étape bloque tout envoi si une donnée propre au tenant est détectée.
+        env:
+          TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          TENANT_DOMAINS: ${{ secrets.TENANT_DOMAINS }}
+        run: python3 scripts/verifier_donnees.py
+
       - name: Ouvrir une pull request si changement
         env:
           GH_TOKEN: ${{ github.token }}
