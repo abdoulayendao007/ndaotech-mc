@@ -1,0 +1,1256 @@
+[
+  {
+    "id": "MC1454378",
+    "title": "(Updated) Microsoft 365: The Next Generation of File & Folder Sharing",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-01T22:26:39.33Z"
+  },
+  {
+    "id": "MC1574656",
+    "title": "Sign in Improvements for Entra accounts using Authenticator App",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-01T16:48:06.327Z"
+  },
+  {
+    "id": "MC1574664",
+    "title": "eSignature for Microsoft 365 - Recipient groups",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-01T01:07:33.657Z"
+  },
+  {
+    "id": "MC1574657",
+    "title": "Microsoft Entra: Strengthening Seamless SSO security with Kerberos channel binding",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "stayInformed",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-01T01:04:43.97Z"
+  },
+  {
+    "id": "MC1520901",
+    "title": "(Updated) Insights Agent V2 Frontier",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-30T17:41:46.133Z"
+  },
+  {
+    "id": "MC1567262",
+    "title": "Microsoft 365 Backup: Up to 10-year recovery windows for SharePoint and OneDrive",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-24T22:45:25.463Z"
+  },
+  {
+    "id": "MC1478957",
+    "title": "(Updated) Microsoft 365 profile card: View dotted-line managers in the organization panel",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-24T17:20:28.767Z"
+  },
+  {
+    "id": "MC1530595",
+    "title": "(Updated) Microsoft Copilot Feedback UX update",
+    "services": [
+      "Microsoft 365 Copilot Chat"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-24T00:36:31.1Z"
+  },
+  {
+    "id": "MC1562269",
+    "title": "Sync between Copilot desktop app and Microsoft Edge",
+    "services": [
+      "Microsoft 365 Copilot Chat"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-20T23:31:47.16Z"
+  },
+  {
+    "id": "MC1545694",
+    "title": "(Updated) Microsoft Entra: Updated passkey registration experience in My Sign-ins",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "stayInformed",
+    "theme": "securite",
+    "audience": [
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-20T17:59:47.217Z"
+  },
+  {
+    "id": "MC1551151",
+    "title": "(Updated) Microsoft Entra ID: Risk-based anti-bot verification (CAPTCHA) for SMS and voice multi-factor authentication",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "preventOrFixIssue",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-19T21:12:52.093Z"
+  },
+  {
+    "id": "MC1387526",
+    "title": "(Updated) Microsoft 365 Backup: Full workload backup for SharePoint, OneDrive, and Exchange",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-18T22:42:48.957Z"
+  },
+  {
+    "id": "MC1558033",
+    "title": "Microsoft 365 Copilot: Copilot Managed Runtime expands app building at general availability",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-17T23:01:18.2Z"
+  },
+  {
+    "id": "MC1558024",
+    "title": "Microsoft 365 admin center: New multi-tenant management experiences",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-17T22:58:48.99Z"
+  },
+  {
+    "id": "MC1556092",
+    "title": "Changes to site logo URL metadata in SharePoint search results",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-16T22:24:43.733Z"
+  },
+  {
+    "id": "MC1556082",
+    "title": "Microsoft 365 admin center: Unified release preferences for Standard, Deferred, and Frontier",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-16T22:15:33.393Z"
+  },
+  {
+    "id": "MC1530611",
+    "title": "(Updated) Office in Copilot brings the full power of Office into the Microsoft Copilot app",
+    "services": [
+      "Microsoft 365 Copilot Chat"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-10T19:22:14.733Z"
+  },
+  {
+    "id": "MC1546411",
+    "title": "Retirement of Viva Insights (personal insights) and Viva Learning usage reports",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-10T00:04:10.567Z"
+  },
+  {
+    "id": "MC1478975",
+    "title": "(Updated) Microsoft 365 Copilot: Use Microsoft Agent 365 agents as connected agents in declarative agents",
+    "services": [
+      "Microsoft 365 Copilot Chat"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-09T17:50:16.753Z"
+  },
+  {
+    "id": "MC1146821",
+    "title": "(Updated) Rewrite with Microsoft 365 Copilot Chat coming soon to Edge for Business users",
+    "services": [
+      "Microsoft 365 Copilot Chat"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-09T17:27:07.923Z"
+  },
+  {
+    "id": "MC1545695",
+    "title": "App Blocks in M365 Copilot",
+    "services": [
+      "Microsoft 365 Copilot Chat"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-09T14:41:17.643Z"
+  },
+  {
+    "id": "MC1542066",
+    "title": "Microsoft 365 Copilot: Changes to custom organizational data in MODS for Workforce Insights",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": "2026-11-18T08:00:00Z",
+    "lastModifiedDateTime": "2026-11-06T21:34:19.983Z"
+  },
+  {
+    "id": "MC1538999",
+    "title": "Microsoft 365 Copilot: Copilot connectors in Work IQ APIs",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-05T00:08:30.25Z"
+  },
+  {
+    "id": "MC1537495",
+    "title": "Microsoft 365 Copilot: Discover featured AI Skills Navigator playlists in Learning Agent",
+    "services": [
+      "Microsoft 365 Copilot Chat"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-11-03T23:04:12.917Z"
+  },
+  {
+    "id": "MC1536049",
+    "title": "Microsoft Entra ID: Microsoft-provided SMS and voice authentication to retire for self-service password reset (SSPR)",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": "2027-03-22T07:00:00Z",
+    "lastModifiedDateTime": "2026-11-03T00:07:14.437Z"
+  },
+  {
+    "id": "MC1282568",
+    "title": "(Updated) General Availability: Microsoft Entra passkeys on Windows",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "stayInformed",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-30T23:22:34.16Z"
+  },
+  {
+    "id": "MC1221452",
+    "title": "(Update)Microsoft Entra ID: General Availability of passkey profiles and migration for existing Passkeys (FIDO2) tenants",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-30T23:17:03.347Z"
+  },
+  {
+    "id": "MC1521604",
+    "title": "(Updated) Microsoft Authenticator: Usability improvements for iOS and Android",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "stayInformed",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-29T20:51:10.513Z"
+  },
+  {
+    "id": "MC1069563",
+    "title": "Microsoft 365 admin center: Usage reports to manage metered consumption costs for Microsoft 365 Copilot Chat (preview)",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-28T18:20:34.333Z"
+  },
+  {
+    "id": "MC1528009",
+    "title": "Microsoft 365 admin center: Retirement of selected Search Analytics capabilities",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-27T23:24:31.847Z"
+  },
+  {
+    "id": "MC1528006",
+    "title": "Microsoft Authenticator: Improved backup and restore experience for Android",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "stayInformed",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-27T23:21:50.177Z"
+  },
+  {
+    "id": "MC1528000",
+    "title": "Microsoft Entra ID: Reminder to migrate from Microsoft-provided SMS and voice authentication",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": "2027-02-01T08:00:00Z",
+    "lastModifiedDateTime": "2026-10-27T23:17:02.053Z"
+  },
+  {
+    "id": "MC1450134",
+    "title": "(Updated) Microsoft Entra: Windows Hello for Business and macOS Platform SSO as standalone MFA factors",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-27T22:54:39.213Z"
+  },
+  {
+    "id": "MC1510951",
+    "title": "(Updated) Windows updates are available for 2026 time zone changes in Canada",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "preventOrFixIssue",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-27T21:03:37.547Z"
+  },
+  {
+    "id": "MC1526676",
+    "title": "Microsoft 365 admin center: Manage authoritative sources for Microsoft 365 Copilot Search",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-26T23:02:38.46Z"
+  },
+  {
+    "id": "MC1472028",
+    "title": "(Updated) Outlook: Change the organizer of meetings",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-26T22:51:48.777Z"
+  },
+  {
+    "id": "MC1492959",
+    "title": "(Updated) Audio Overview Updates",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-26T22:18:21.117Z"
+  },
+  {
+    "id": "MC1450133",
+    "title": "Microsoft Entra: Users can register a passkey or passwordless sign-in as their first multifactor authentication method",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "stayInformed",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-26T20:51:35.007Z"
+  },
+  {
+    "id": "MC1526468",
+    "title": "Update to MC1510951: Canada 2026 time zone changes — Microsoft 365 impact and required admin actions",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "preventOrFixIssue",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": "2026-11-01T07:00:00Z",
+    "lastModifiedDateTime": "2026-10-26T20:00:31.08Z"
+  },
+  {
+    "id": "MC1518032",
+    "title": "Microsoft 365 apps: Introducing Update Repair in Inventory",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-20T23:00:15.007Z"
+  },
+  {
+    "id": "MC1515930",
+    "title": "Cowork browser use setting renamed to Browser use in Microsoft Copilot",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-19T23:18:23.433Z"
+  },
+  {
+    "id": "MC1506727",
+    "title": "Microsoft Agent 365: Expanded access to Microsoft agent usage and activity insights in Microsoft 365 admin center",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-19T16:40:21.857Z"
+  },
+  {
+    "id": "MC1509789",
+    "title": "Microsoft Edge: Browser-native XSLT will be disabled by default",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-15T23:04:47.653Z"
+  },
+  {
+    "id": "MC1506733",
+    "title": "Action may be required: Review who can create agents in Microsoft Entra",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-13T22:14:34.21Z"
+  },
+  {
+    "id": "MC1506728",
+    "title": "Microsoft Entra: Changes to AgentIdentity.CreateAsManager permission for agent identities",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-13T22:12:41.56Z"
+  },
+  {
+    "id": "MC1440972",
+    "title": "(Updated) Microsoft Edge: Upgraded Copilot new tab page",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-13T20:46:08.683Z"
+  },
+  {
+    "id": "MC1469329",
+    "title": "Build apps in Microsoft Copilot Studio and Copilot Cowork",
+    "services": [
+      "Microsoft 365 Copilot Chat"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-13T18:25:32.097Z"
+  },
+  {
+    "id": "MC1437671",
+    "title": "(Updated) Microsoft Entra: Allow password change after secure sign-in with My Sign-Ins",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "stayInformed",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-13T16:45:08.037Z"
+  },
+  {
+    "id": "MC1505610",
+    "title": "Public CDN is becoming optional during Brand Center setup",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-12T23:06:21.557Z"
+  },
+  {
+    "id": "MC1462915",
+    "title": "(Updated) Allow connections to copilot.cloud.microsoft before the Copilot URL redirect",
+    "services": [
+      "Microsoft 365 Copilot Chat"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-08T18:57:24.387Z"
+  },
+  {
+    "id": "MC1459133",
+    "title": "(Updated) Microsoft Entra ID: Passkey support for B2B users",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "stayInformed",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-08T16:15:41.837Z"
+  },
+  {
+    "id": "MC1490911",
+    "title": "Microsoft Edge: Retiring legacy sign-in implementation on Windows",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-07T22:37:22.4Z"
+  },
+  {
+    "id": "MC1490899",
+    "title": "Microsoft 365: Targeted Release retirement",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": "2026-10-31T07:00:00Z",
+    "lastModifiedDateTime": "2026-10-07T22:22:55.063Z"
+  },
+  {
+    "id": "MC1480873",
+    "title": "(Updated) Connected Platforms - Agent 365 extends observability to third-party agents",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-06T19:56:23.85Z"
+  },
+  {
+    "id": "MC1485054",
+    "title": "Microsoft Entra App Gallery: Self-service onboarding for new applications",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "stayInformed",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-10-01T21:40:33.25Z"
+  },
+  {
+    "id": "MC1454397",
+    "title": "(Updated) Updates to Tenant External Recipient Rate Limit (TERRL) Quotas for New, Trial, and Education Tenants",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-09-29T16:28:22.46Z"
+  },
+  {
+    "id": "MC1481309",
+    "title": "Microsoft Entra ID: Enhance protection of the authentication experience by blocking external script injection",
+    "services": [
+      "Microsoft Entra",
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": "2026-10-19T07:00:00Z",
+    "lastModifiedDateTime": "2026-09-28T23:44:16.92Z"
+  },
+  {
+    "id": "MC1478969",
+    "title": "Deprecation of Citrix mVPN Support in Microsoft Edge for Android",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-09-24T23:49:20.04Z"
+  },
+  {
+    "id": "MC1477996",
+    "title": "Retirement of Viva Insights (personal insights) and Viva Learning usage reports",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-09-23T21:44:51.93Z"
+  },
+  {
+    "id": "MC1290821",
+    "title": "(Updated) eSignature for Microsoft 365 - Recipient groups",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-09-21T17:07:01.483Z"
+  },
+  {
+    "id": "MC1474455",
+    "title": "In-app browsing in Copilot app",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-09-21T15:33:28.597Z"
+  },
+  {
+    "id": "MC1474111",
+    "title": "Retirement of Microsoft 365 Companion apps",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-09-18T15:35:26.837Z"
+  },
+  {
+    "id": "MC1474104",
+    "title": "Microsoft Entra ID: Follow-up on SMS first-factor sign-in retirement and upcoming changes",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": "2027-02-01T08:00:00Z",
+    "lastModifiedDateTime": "2026-09-18T15:13:38.363Z"
+  },
+  {
+    "id": "MC1473151",
+    "title": "Microsoft Edge: IE mode is supported through at least the end of 2029, plan your migration",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-09-17T20:58:19.41Z"
+  },
+  {
+    "id": "MC1426371",
+    "title": "(Updated) Microsoft Entra: Passkeys by default and retirement of Microsoft-provided SMS and voice authentication",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-09-15T22:26:07.043Z"
+  },
+  {
+    "id": "MC1470425",
+    "title": "Microsoft Copilot Cost Management: September Updates",
+    "services": [
+      "Microsoft 365 Copilot Chat"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-09-10T23:05:21.783Z"
+  },
+  {
+    "id": "MC1467356",
+    "title": "Deprecation for Manifest V2 (MV2) browser extensions support in Microsoft Edge",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-09-04T22:42:23.89Z"
+  },
+  {
+    "id": "MC1462922",
+    "title": "Admin app retiring in Teams, Outlook and Microsoft365.com",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-08-27T22:17:43.887Z"
+  },
+  {
+    "id": "MC1462460",
+    "title": "Microsoft Entra: Domain update for My Account and identity self-service experiences",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-08-26T22:28:01.757Z"
+  },
+  {
+    "id": "MC1458474",
+    "title": "Microsoft Entra ID: Retirement of custom CSS layout and positioning properties in company branding",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": "2026-10-26T07:00:00Z",
+    "lastModifiedDateTime": "2026-08-21T00:38:16.937Z"
+  },
+  {
+    "id": "MC1443523",
+    "title": "Microsoft 365 Copilot: Planner capabilities in Copilot chat",
+    "services": [
+      "Microsoft 365 Copilot Chat"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-08-14T21:37:51.01Z"
+  },
+  {
+    "id": "MC1325414",
+    "title": "(Updated) Microsoft Entra ID SSPR will require registered authentication methods starting November 9, 2026",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": "2026-11-06T07:00:00Z",
+    "lastModifiedDateTime": "2026-08-04T16:34:28.88Z"
+  },
+  {
+    "id": "MC1435782",
+    "title": "Microsoft Entra ID: Retirement of custom CSS positioning properties in custom branding",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-07-31T17:35:58.477Z"
+  },
+  {
+    "id": "MC1422061",
+    "title": "Microsoft Entra ID: Retirement of Custom Controls in Conditional Access and migration to External MFA",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": "2027-04-30T07:00:00Z",
+    "lastModifiedDateTime": "2026-07-09T21:50:56.66Z"
+  },
+  {
+    "id": "MC1225192",
+    "title": "Microsoft Entra ID Governance: Azure subscription required to continue using guest governance features",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-04-16T17:18:52.797Z"
+  },
+  {
+    "id": "MC1215070",
+    "title": "Microsoft 365 admin center multifactor authentication enforcement",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-01-08T01:19:45.83Z"
+  },
+  {
+    "id": "MC1192661",
+    "title": "Workspaces in Edge: Upcoming migration to improved architecture",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2025-12-06T00:17:55.05Z"
+  },
+  {
+    "id": "MC1188230",
+    "title": "Microsoft Entra ID: Retirement of duplicative properties in passkey (FIDO2) authentication methods policy",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": "2027-10-14T07:00:00Z",
+    "lastModifiedDateTime": "2025-11-19T23:34:30.66Z"
+  },
+  {
+    "id": "MC1182696",
+    "title": "Microsoft Defender: Application Guard for Office is being removed",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2025-11-04T00:41:10.213Z"
+  },
+  {
+    "id": "MC985483",
+    "title": "Microsoft Graph: New default passcode in the Create Meeting API",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2025-01-22T02:05:30.777Z"
+  }
+]

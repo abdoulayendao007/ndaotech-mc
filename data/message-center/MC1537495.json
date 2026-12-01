@@ -1,0 +1,32 @@
+{
+  "id": "MC1537495",
+  "title": "Microsoft 365 Copilot: Discover featured AI Skills Navigator playlists in Learning Agent",
+  "category": "stayInformed",
+  "severity": "normal",
+  "services": [
+    "Microsoft 365 Copilot Chat"
+  ],
+  "tags": [
+    "New feature",
+    "User impact",
+    "Admin impact"
+  ],
+  "isMajorChange": false,
+  "startDateTime": "2026-11-03T23:04:09Z",
+  "endDateTime": "2026-12-16T08:00:00Z",
+  "lastModifiedDateTime": "2026-11-03T23:04:12.917Z",
+  "actionRequiredByDateTime": null,
+  "details": [
+    {
+      "name": "Summary",
+      "value": "Microsoft 365 Copilot's Learning Agent will feature AI Skills Navigator playlists, offering curated learning resources via natural language queries. Rolling out worldwide in mid-November 2026, this enhances skill-building for users where AI Skills Navigator is enabled, with no action required but settings review recommended."
+    }
+  ],
+  "body": "<p><b>[What and why]</b></p><p>Microsoft is bringing featured playlists from AI Skills Navigator into Learning Agent in Microsoft 365 Copilot. Featured playlists bring related learning resources together around a role, product, or skill. Users can discover these structured collections through natural language conversations in Learning Agent, helping them spend less time searching individual learning resources and more time building practical AI skills.</p><p></p><p>Users can discover featured playlists with prompts such as:</p><ul><li>What playlists can help me build AI skills for sales?</li><li>Find a playlist that helps me create better marketing campaigns with AI.</li><li>Recommend some playlists to help me do code reviews faster using AI.</li><li>Find me some playlists that help me manage my company's AI costs better.</li><li>Show me some playlists on how I can get more done at work using agents.</li></ul><p></p><p><b>[Rollout schedule]</b></p><ul><li><b>General Availability (Worldwide):</b> Beginning in <b>mid-November 2026</b> and expected to complete by <b>mid-November 2026</b></li></ul><p></p><p><b>[Impact on your organization]</b></p><p><i>Who is affected</i></p><ul><li>Users in organizations where AI Skills Navigator is enabled</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft 365 Copilot</li><li>Copilot Chat</li><li>Learning Agent</li><li>AI Skills Navigator</li></ul><p><i>What will happen</i></p><ul><li>Users can ask Learning Agent for featured playlist recommendations through natural language conversations:&nbsp;</li></ul><p class=\"ql-indent-1\"><img src=\"\nhttps://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/10/22387.png\" width=\"400\"></p><ul><li>Featured playlists provide curated sequences of related learning content aligned with a role, product, or skill</li><li>Featured playlists are included in Learning Agent when AI Skills Navigator is enabled for your organization</li><li>Playlist recommendations won't appear if either Credentials or Microsoft YouTube videos is turned off in your AI Skills Navigator settings</li></ul><p></p><p><b>[Action required and recommendations]</b></p><p>No action is required.</p><p>If your organization uses AI Skills Navigator, review your AI Skills Navigator settings. Playlist recommendations won't appear if either Credentials or Microsoft YouTube videos is turned off.</p><p></p><p><b>[Compliance considerations]</b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
+  "theme": "general",
+  "audience": [
+    "admins",
+    "utilisateurs"
+  ],
+  "fiche_action": false
+}

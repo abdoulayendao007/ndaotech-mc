@@ -1,0 +1,30 @@
+{
+  "id": "MC1528009",
+  "title": "Microsoft 365 admin center: Retirement of selected Search Analytics capabilities",
+  "category": "planForChange",
+  "severity": "normal",
+  "services": [
+    "Microsoft 365 suite"
+  ],
+  "tags": [
+    "Admin impact",
+    "Retirement"
+  ],
+  "isMajorChange": true,
+  "startDateTime": "2026-10-27T23:23:53Z",
+  "endDateTime": "2027-01-15T08:00:00Z",
+  "lastModifiedDateTime": "2026-10-27T23:24:31.847Z",
+  "actionRequiredByDateTime": null,
+  "details": [
+    {
+      "name": "Summary",
+      "value": "Selected Search Analytics capabilities for Microsoft/Bing, Teams, Outlook/WXP, Windows Search Work results, and Microsoft365.com will retire in late 2026. Summary, User/Query, and Answer Analytics in Microsoft 365 admin center will be removed, but search functions and other analytics remain unaffected. Administrators should review and export needed data."
+    }
+  ],
+  "body": "<p><b>[What and why]</b></p><p>We are retiring selected Search Analytics capabilities for the following search experiences:</p><ul><li>Microsoft/Bing Search, including Work Search</li><li>Teams Search</li><li>Outlook/WXP Search, including Word, Excel, and PowerPoint</li><li>Windows Search Work results</li><li>Microsoft365.com</li></ul><p>This retirement applies to Summary, User/Query, and Answer Analytics associated with these search experiences within <i>Search &amp; intelligence</i> &gt; <i>Insights </i>in the Microsoft 365 admin center. This change is limited to the analytics capabilities listed above. It does not:</p><ul><li>Retire the <i>Search &amp; intelligence</i> &gt; <i>Insights </i>experience as a whole</li><li>Affect SharePoint Search Analytics</li><li>Affect Connector Analytics</li><li>Change users' ability to search in any of the affected applications</li></ul><p><b>[Rollout schedule]</b></p><ul><li><b>Worldwide, GCC: </b>Rollout will begin in late November 2026 and is expected to complete by mid-December 2026.</li></ul><p><b>[Impact on your organization]</b></p><p><i>Who is affected</i></p><ul><li>Administrators who use Summary, User/Query, or Answer Analytics for the affected search experiences.</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft 365 admin center, <i>Search &amp; intelligence </i>&gt; <i>Insights</i></li><li>Microsoft/Bing Search, including Work Search</li><li>Teams Search</li><li>Outlook/WXP Search, including Word, Excel, and PowerPoint</li><li>Windows Search Work results</li><li>Microsoft365.com</li></ul><p><i>What will happen</i></p><ul><li>After the retirement reaches your tenant, administrators will no longer be able to access Summary, User/Query, or Answer Analytics for the affected search experiences.</li><li>Other Search Analytics capabilities not listed in this notice remain outside the scope of this retirement.</li><li>SharePoint Search Analytics and Connector Analytics are not affected.</li><li>Users' ability to search in the affected applications will not change.</li></ul><p><b>[Action required and recommendations]</b></p><p>No action is required if your organization does not use these analytics capabilities. Otherwise, we recommend that you:</p><ul><li>Review whether your organization relies on the affected Summary, User/Query, or Answer Analytics reports.</li><li>Identify administrators or reporting stakeholders who use these reports, filters, exports, or related reporting integrations.</li><li>Export or retain any required analytics data before retirement, subject to the confirmed historical-data availability.</li><li>Update any reporting processes or integrations that depend on the affected analytics capabilities.</li></ul>",
+  "theme": "general",
+  "audience": [
+    "admins"
+  ],
+  "fiche_action": false
+}
