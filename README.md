@@ -50,11 +50,21 @@ az ad app federated-credential create --id "$APP_ID" --parameters "{
 GRAPH_APP="00000003-0000-0000-c000-000000000000"
 PERM_ID=$(az ad sp show --id "$GRAPH_APP" --query "appRoles[?value=='ServiceMessage.Read.All'].id" -o tsv)
 az ad app permission add --id "$APP_ID" --api "$GRAPH_APP" --api-permissions "${PERM_ID}=Role"
-az ad app permission admin-consent --id "$APP_ID"
+
+# Consentement administrateur. "az ad app permission admin-consent" échoue dans Cloud Shell,
+# on attribue donc le rôle d'application directement :
+SP_OID=$(az ad sp show --id "$APP_ID" --query id -o tsv)
+GRAPH_SP=$(az ad sp show --id "$GRAPH_APP" --query id -o tsv)
+az rest --method POST \
+  --uri "https://graph.microsoft.com/v1.0/servicePrincipals/$GRAPH_SP/appRoleAssignedTo" \
+  --body "{\"principalId\":\"$SP_OID\",\"resourceId\":\"$GRAPH_SP\",\"appRoleId\":\"$PERM_ID\"}"
+# Autre option : portail Entra > Inscriptions d'applications > gh-radar365
+#   > Autorisations d'API > Accorder le consentement administrateur
 
 # Valeurs à copier dans GitHub
 echo "AZURE_CLIENT_ID=$APP_ID"
 echo "AZURE_TENANT_ID=$(az account show --query tenantId -o tsv)"
+echo "TENANT_DOMAINS=$(az rest --uri https://graph.microsoft.com/v1.0/domains --query 'value[].id' -o tsv | paste -sd, -)"
 ```
 
 Aucun abonnement Azure ni rôle Azure RBAC n'est nécessaire.
