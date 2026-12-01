@@ -9,7 +9,9 @@ Plateforme communautaire gratuite et bilingue (français / anglais) qui regroupe
 1. **Collecte** : chaque jour, une GitHub Action se connecte à Entra ID en OIDC et récupère le Centre de messages par Microsoft Graph.
 2. **Étiquetage et filtrage** : chaque message reçoit un thème, un public et l'indicateur `fiche_action` (voir `config.json`). Tout message qui contient une donnée propre au tenant est écarté.
 3. **Validation** : les nouveautés arrivent dans une pull request. On relit avant de fusionner dans `main`.
-4. **Publication** : à venir (site statique sur GitHub Pages, flux RSS, calendrier .ics).
+4. **Publication** : à chaque fusion sur `main`, le site bilingue est publié sur GitHub Pages, en français (`/fr/`) et en anglais (`/en/`), avec un calendrier `.ics` des dates limites dans chaque langue.
+
+**Site :** https://abdoulayendao007.github.io/radar365/
 
 ## Structure
 
@@ -18,10 +20,16 @@ config.json                              Services et mots-clés du thème sécur
 scripts/collect_message_center.py        Collecte et filtrage du Centre de messages (Python, sans dépendance)
 scripts/regles_tenant.py                 Règles de détection des données propres au tenant
 scripts/verifier_donnees.py              Barrière avant publication (bloque si une règle se déclenche)
+scripts/construire_site.py               Construit le site bilingue et les calendriers .ics dans _site/
+site/modele.html                         Modèle de page commun aux deux langues
+site/langues.json                        Textes de l'interface en français et en anglais
+site/accueil.html                        Page d'accueil : redirige vers /fr/ ou /en/
+site/assets/                             Styles, scripts (sans dépendance) et icône
 data/message-center/<ID>.json            Un fichier par message conservé (généré)
 data/message-center/_index.json          Index trié par date de modification (généré)
 .github/workflows/collect.yml            Collecte (job sans écriture) puis publication (job sans accès Entra)
 .github/workflows/verifier.yml           Vérification des pull requests ouvertes à la main
+.github/workflows/pages.yml              Vérification puis publication du site sur GitHub Pages
 .github/dependabot.yml                   Mises à jour des actions épinglées par SHA
 .github/CODEOWNERS                       Propriétaire des workflows, scripts et configuration
 SECURITY.md                              Scénarios d'attaque et protections
@@ -95,7 +103,11 @@ Dépôt → **Settings → Secrets and variables → Actions → New repository 
 
 Appliquer les réglages GitHub listés dans [SECURITY.md](SECURITY.md#réglages-github-à-faire-dans-linterface).
 
-### 5. Lancer la première collecte
+### 5. Activer GitHub Pages
+
+**Settings → Pages → Build and deployment → Source** : choisir **GitHub Actions**.
+
+### 6. Lancer la première collecte
 
 **Actions → Collecte du Centre de messages → Run workflow**. Une pull request « Nouvelles annonces à valider » s'ouvre s'il y a des nouveautés.
 
@@ -109,7 +121,17 @@ Le dépôt est public : branches, journaux et artefacts sont visibles par tous. 
 - Un message à ignorer définitivement : ajouter son ID dans `exclure_ids` de `config.json`.
 - Si la vérification bloque, lancer `python3 scripts/verifier_donnees.py` en local (avec `TENANT_ID` et `TENANT_DOMAINS`) pour voir les fichiers concernés : en ligne, seuls des compteurs sont affichés.
 
-## Tester en local
+## Tester le site en local
+
+```bash
+python3 scripts/construire_site.py
+cd _site && python3 -m http.server 8000
+# puis http://localhost:8000/fr/ ou http://localhost:8000/en/
+```
+
+Pour ajouter ou corriger un texte de l'interface : `site/langues.json` (les deux langues doivent avoir les mêmes clés, sinon la construction échoue).
+
+## Tester la collecte en local
 
 ```bash
 MC_INPUT=exemple.json TENANT_ID=<id> TENANT_DOMAINS=contoso.com python3 scripts/collect_message_center.py
