@@ -26,6 +26,12 @@ DOSSIER = RACINE / "data" / "message-center"
 URL = "https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&from=en&to=fr-CA&textType=html"
 LIMITE_REQUETE = 45_000  # le service accepte 50 000 caractères par requête
 ID_VALIDE = re.compile(r"^MC\d{1,10}$")
+AIDE = {
+    400: "requête refusée, vérifier TRANSLATOR_REGION",
+    401: "jeton refusé, vérifier TRANSLATOR_RESOURCE_ID et TRANSLATOR_REGION",
+    403: "accès refusé, vérifier le rôle Cognitive Services User (propagation jusqu'à 10 min)",
+    429: "quota ou débit dépassé",
+}
 
 
 def empreinte(message):
@@ -102,8 +108,16 @@ def main():
                 fichiers[i].write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
                 traduites += 1
                 caracteres += len(titre) + len(corps)
+    except urllib.error.HTTPError as erreur:
+        # Journaux publics : seulement le code HTTP et le code d'erreur du service, jamais le message complet.
+        code_service = ""
+        try:
+            code_service = str(json.load(erreur).get("error", {}).get("code", ""))[:12]
+        except (ValueError, AttributeError):
+            pass
+        print(f"::warning::Traduction interrompue (HTTP {erreur.code}{' / ' + code_service if code_service else ''}) : "
+              f"{AIDE.get(erreur.code, 'voir la documentation du Translator')}. Les annonces restantes restent en anglais.")
     except (urllib.error.URLError, KeyError, ValueError) as erreur:
-        # Pas de détail dans les journaux publics : seulement le type d'erreur.
         print(f"::warning::Traduction interrompue ({type(erreur).__name__}) : les annonces restantes restent en anglais.")
 
     # Ajoute les titres français à l'index utilisé par le site.
