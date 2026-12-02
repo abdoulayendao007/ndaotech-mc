@@ -19,6 +19,7 @@ Plateforme communautaire gratuite et bilingue (français / anglais) qui regroupe
 config.json                              Services et mots-clés du thème sécurité, ID à exclure
 scripts/collect_message_center.py        Collecte et filtrage du Centre de messages (Python, sans dépendance)
 scripts/regles_tenant.py                 Règles de détection des données propres au tenant
+scripts/traduire.py                      Traduction en français (Azure AI Translator), seulement ce qui a changé
 scripts/verifier_donnees.py              Barrière avant publication (bloque si une règle se déclenche)
 scripts/construire_site.py               Construit le site bilingue et les calendriers .ics dans _site/
 site/modele.html                         Modèle de page commun aux deux langues
@@ -83,7 +84,34 @@ echo "AZURE_TENANT_ID=$(az account show --query tenantId -o tsv)"
 echo "TENANT_DOMAINS=$(az rest --uri https://graph.microsoft.com/v1.0/domains --query 'value[].id' -o tsv | paste -sd, -)"
 ```
 
-Aucun abonnement Azure ni rôle Azure RBAC n'est nécessaire.
+Pour la collecte seule, aucun abonnement Azure ni rôle Azure RBAC n'est nécessaire. La traduction (étape 1 bis) ajoute un seul rôle, limité à la ressource Translator.
+
+### 1 bis. Créer le service de traduction (Azure AI Translator, niveau gratuit F0)
+
+Les annonces sont traduites en français (fr-CA). Le niveau F0 inclut 2 millions de caractères par mois, et seules les annonces nouvelles ou modifiées sont retraduites.
+
+```bash
+RG="rg-radar365"
+LOC="canadacentral"
+TR="tr-radar365"
+APP_ID="<AZURE_CLIENT_ID>"
+
+az group create -n "$RG" -l "$LOC"
+az cognitiveservices account create -n "$TR" -g "$RG" --kind TextTranslation --sku F0 -l "$LOC" --yes
+
+# Aucune clé : seule l'authentification Entra ID (OIDC) est permise
+az resource update -g "$RG" -n "$TR" --resource-type Microsoft.CognitiveServices/accounts \
+  --set properties.disableLocalAuth=true
+
+# Seul droit Azure de l'application : utiliser CE service de traduction
+TR_ID=$(az cognitiveservices account show -n "$TR" -g "$RG" --query id -o tsv)
+az role assignment create --assignee "$APP_ID" --role "Cognitive Services User" --scope "$TR_ID"
+
+echo "TRANSLATOR_RESOURCE_ID=$TR_ID"
+echo "TRANSLATOR_REGION=$LOC"
+```
+
+Sans ces deux secrets, la collecte fonctionne quand même : les annonces restent en anglais.
 
 ### 2. Ajouter les secrets dans GitHub
 
@@ -94,6 +122,8 @@ Dépôt → **Settings → Secrets and variables → Actions → New repository 
 | `AZURE_CLIENT_ID` | ID de l'application |
 | `AZURE_TENANT_ID` | ID du tenant |
 | `TENANT_DOMAINS` | Domaines du tenant séparés par des virgules (ex. `contoso.com,contoso.onmicrosoft.com`) |
+| `TRANSLATOR_RESOURCE_ID` | ID de la ressource Translator (étape 1 bis) |
+| `TRANSLATOR_REGION` | Région de la ressource Translator (ex. `canadacentral`) |
 
 ### 3. Autoriser la création de pull requests
 

@@ -97,6 +97,16 @@ def main():
     if not messages:
         sys.exit("Aucun message reçu de Graph : arrêt pour ne pas publier de données vides.")
 
+    # Garde les traductions existantes : traduire.py ne retraduit que ce qui a changé.
+    traductions = {}
+    for ancien in SORTIE.glob("MC*.json") if SORTIE.exists() else []:
+        try:
+            fr = json.loads(ancien.read_text(encoding="utf-8")).get("fr")
+        except ValueError:
+            fr = None
+        if fr:
+            traductions[ancien.stem] = fr
+
     # On repart de zéro : un message retiré du filtre ou de Microsoft disparaît aussi du dépôt.
     shutil.rmtree(SORTIE, ignore_errors=True)
     SORTIE.mkdir(parents=True)
@@ -110,6 +120,8 @@ def main():
         propre["theme"] = theme(msg, config)
         propre["audience"] = audience(msg)
         propre["fiche_action"] = propre["theme"] == "securite"
+        if msg["id"] in traductions:
+            propre["fr"] = traductions[msg["id"]]
         if problemes(json.dumps(propre, ensure_ascii=False), marqueurs):
             ecartes += 1
             continue

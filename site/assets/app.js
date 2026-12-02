@@ -13,9 +13,12 @@
       aucuneEcheance: "Aucune date limite à venir.",
       dateLimite: "Date limite",
       misAJour: "Mis à jour le",
-      voirDetail: "Voir le texte de Microsoft",
+      voirDetail: "Voir le texte complet",
       masquerDetail: "Masquer le texte",
       original: "Texte original de Microsoft (anglais)",
+      traduction: "Traduction automatique (Azure AI Translator). En cas de doute, l'original fait foi.",
+      voirOriginal: "Voir l'original en anglais",
+      voirTraduction: "Voir la traduction",
       dans: (j) => (j === 0 ? "aujourd'hui" : j === 1 ? "demain" : `dans ${j} jours`),
       categories: {
         planForChange: "Planifier un changement",
@@ -37,6 +40,9 @@
       voirDetail: "Show Microsoft's text",
       masquerDetail: "Hide text",
       original: "Original text from Microsoft",
+      traduction: "",
+      voirOriginal: "",
+      voirTraduction: "",
       dans: (j) => (j === 0 ? "today" : j === 1 ? "tomorrow" : `in ${j} days`),
       categories: {
         planForChange: "Plan for change",
@@ -124,6 +130,11 @@
   const date = (iso) => (iso ? formatDate.format(new Date(iso)) : "");
   const joursAvant = (iso) => Math.ceil((new Date(iso) - new Date(new Date().toISOString().slice(0, 10))) / 864e5);
 
+  // Titre dans la langue de la page : traduction française si elle existe, sinon l'original.
+  function titre(a) {
+    return LANGUE === "fr" && a.title_fr ? { texte: a.title_fr, lang: "fr" } : { texte: a.title || a.id, lang: "en" };
+  }
+
   function pastille(texte, classe) {
     return el("span", { class: `pastille ${classe}` }, texte);
   }
@@ -132,7 +143,7 @@
     const echeance = a.actionRequiredByDateTime;
     const detail = el("div", { class: "detail", hidden: "" });
     const bouton = el("button", { type: "button", class: "lien-bouton", "aria-expanded": "false" }, T.voirDetail);
-    bouton.addEventListener("click", () => basculerDetail(a.id, bouton, detail));
+    bouton.addEventListener("click", () => basculerDetail(a, bouton, detail));
 
     return el("li", { class: `carte theme-${a.theme}` },
       el("div", { class: "carte-tete" },
@@ -141,7 +152,7 @@
         ...(a.audience || []).map((p) => pastille(T.publics[p] || p, "p-public")),
         a.fiche_action ? pastille(T.ficheBientot, "p-fiche") : null,
       ),
-      el("h3", { lang: "en" }, a.title || a.id),
+      el("h3", { lang: titre(a).lang }, titre(a).texte),
       el("p", { class: "meta" },
         (a.services || []).join(" · "),
         a.category ? ` · ${T.categories[a.category] || a.category}` : "",
@@ -156,7 +167,8 @@
     );
   }
 
-  async function basculerDetail(id, bouton, zone) {
+  async function basculerDetail(a, bouton, zone) {
+    const id = a.id;
     const ouvert = bouton.getAttribute("aria-expanded") === "true";
     bouton.setAttribute("aria-expanded", String(!ouvert));
     bouton.textContent = ouvert ? T.voirDetail : T.masquerDetail;
@@ -168,10 +180,27 @@
       const rep = await fetch(`${DONNEES}${id}.json`, { cache: "no-cache" });
       if (!rep.ok) throw new Error(rep.status);
       const message = await rep.json();
-      zone.replaceChildren(
+      const original = [
         el("p", { class: "etiquette-original" }, T.original),
         el("div", { class: "texte-microsoft", lang: "en" }, assainir(message.body || "")),
-      );
+      ];
+      const fr = message.fr;
+      if (LANGUE !== "fr" || !a.title_fr || !fr || !fr.body) {
+        zone.replaceChildren(...original);
+        return;
+      }
+      const traduction = [
+        el("p", { class: "etiquette-original" }, T.traduction),
+        el("div", { class: "texte-microsoft", lang: "fr" }, assainir(fr.body)),
+      ];
+      const contenu = el("div", {}, ...traduction);
+      const bascule = el("button", { type: "button", class: "lien-bouton" }, T.voirOriginal);
+      bascule.addEventListener("click", () => {
+        const versOriginal = bascule.textContent === T.voirOriginal;
+        contenu.replaceChildren(...(versOriginal ? original : traduction));
+        bascule.textContent = versOriginal ? T.voirTraduction : T.voirOriginal;
+      });
+      zone.replaceChildren(contenu, bascule);
     } catch (_) {
       zone.replaceChildren(el("p", { class: "erreur" }, T.erreur));
       delete zone.dataset.charge;
@@ -194,7 +223,7 @@
       return el("li", { class: j <= 30 ? "proche" : "" },
         el("time", { datetime: a.actionRequiredByDateTime.slice(0, 10) }, date(a.actionRequiredByDateTime)),
         el("span", { class: "dans" }, T.dans(j)),
-        el("span", { class: "titre-echeance", lang: "en" }, a.title),
+        el("span", { class: "titre-echeance", lang: titre(a).lang }, titre(a).texte),
         el("span", { class: "identifiant" }, a.id),
       );
     }));
@@ -210,7 +239,7 @@
       (!theme || a.theme === theme) &&
       (!pub || (a.audience || []).includes(pub)) &&
       (!avecEcheance || a.actionRequiredByDateTime) &&
-      (!texte || `${a.id} ${a.title} ${(a.services || []).join(" ")}`.toLowerCase().includes(texte)));
+      (!texte || `${a.id} ${a.title} ${a.title_fr || ""} ${(a.services || []).join(" ")}`.toLowerCase().includes(texte)));
 
     $("compteur").textContent = T.compteur(resultat.length, etat.annonces.length);
     $("liste-annonces").replaceChildren(

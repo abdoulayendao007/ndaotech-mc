@@ -51,7 +51,9 @@ les mises à jour sous forme de pull requests à relire.
 
 - Le jeton Graph n'a qu'une permission : `ServiceMessage.Read.All`, en lecture. Il ne donne accès ni aux
   utilisateurs, ni aux courriels, ni à la configuration.
-- Aucun abonnement Azure ni rôle Azure RBAC n'est attribué.
+- Un seul rôle Azure RBAC : `Cognitive Services User`, limité à la ressource Translator. Il permet de
+  traduire du texte, rien d'autre. Les clés de cette ressource sont désactivées (`disableLocalAuth`) :
+  seul un jeton Entra ID obtenu par OIDC depuis `main` peut l'utiliser.
 - `main` est protégée (voir « Réglages GitHub ») et `CODEOWNERS` couvre les workflows et les scripts.
 
 ### Récupérer le jeton GitHub depuis un script compromis
@@ -133,6 +135,10 @@ l'identité fédérée, il ne peut donc pas se connecter à Entra ID.
 
 - `gh-radar365` : aucun secret client ni certificat, une seule identité fédérée, un seul propriétaire.
 - Permission unique : `ServiceMessage.Read.All` (application), consentement administrateur accordé.
+- Rôle Azure unique : `Cognitive Services User` sur la ressource Translator, sans clé d'accès.
+- La traduction se fait dans le job `collecte`, avant les barrières : le texte traduit est vérifié
+  comme le reste. Le service ne reçoit que le texte des annonces (déjà filtré), jamais de donnée
+  du tenant.
 - Surveiller les connexions du principal de service : Entra ID → Journaux de connexion →
   *Connexions de principal de service*.
 
