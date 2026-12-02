@@ -40,6 +40,18 @@ jobs:
           GRAPH_TOKEN=$(az account get-access-token --resource-type ms-graph --query accessToken -o tsv)
           echo "::add-mask::$GRAPH_TOKEN"
           GRAPH_TOKEN="$GRAPH_TOKEN" python3 scripts/collect_message_center.py
+
+      - name: Traduire en français (Azure AI Translator)
+        env:
+          TRANSLATOR_RESOURCE_ID: ${{ secrets.TRANSLATOR_RESOURCE_ID }}
+          TRANSLATOR_REGION: ${{ secrets.TRANSLATOR_REGION }}
+        run: |
+          if [ -n "$TRANSLATOR_RESOURCE_ID" ]; then
+            TRANSLATOR_TOKEN=$(az account get-access-token --resource https://cognitiveservices.azure.com --query accessToken -o tsv)
+            echo "::add-mask::$TRANSLATOR_TOKEN"
+            export TRANSLATOR_TOKEN
+          fi
+          python3 scripts/traduire.py
           az logout
 
       - name: Vérifier les données (1re barrière)

@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Traduit en français (fr-CA) le titre et le texte des annonces, avec Azure AI Translator.
+
+Variables d'environnement :
+  TRANSLATOR_TOKEN        jeton Entra ID (az account get-access-token --resource https://cognitiveservices.azure.com)
+  TRANSLATOR_RESOURCE_ID  ID de la ressource Translator (/subscriptions/.../accounts/<nom>)
+  TRANSLATOR_REGION       région de la ressource (ex. canadacentral)
+
+Seules les annonces nouvelles ou modifiées sont traduites : chaque traduction garde l'empreinte
+du texte anglais dont elle vient. Si le service n'est pas configuré ou échoue, le script ne bloque
+rien : le site affiche alors le texte original.
+"""
+import hashlib
+import html
+import json
+import os
+import pathlib
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+DOSSIER = RACINE / "data" / "message-center"
+URL = "https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&from=en&to=fr-CA&textType=html"
+LIMITE_REQUETE = 45_000  # le service accepte 50 000 caractères par requête
+ID_VALIDE = re.compile(r"^MC\d{1,10}$")
+
+
+def empreinte(message):
+    return hashlib.sha256((message.get("title", "") + "\n" + message.get("body", "")).encode("utf-8")).hexdigest()
+
+
+def proteger(corps):
+    """Empêche la traduction du code (commandes PowerShell, noms de paramètres)."""
+    return re.sub(r"<(code|pre)(\s|>)", r'<\1 class="notranslate"\2', corps, flags=re.I)
+
+
+def appeler(textes, entetes):
+    requete = urllib.request.Request(
+        URL, data=json.dumps([{"Text": t} for t in textes]).encode("utf-8"), headers=entetes, method="POST")
+    for essai in range(3):
+        try:
+            with urllib.request.urlopen(requete, timeout=60) as rep:
+                return [r["translations"][0]["text"] for r in json.load(rep)]
+        except urllib.error.HTTPError as erreur:
+            if erreur.code in (429, 500, 503) and essai < 2:
+                time.sleep(10 * (essai + 1))
+                continue
+            raise
+
+
+def main():
+    jeton = os.environ.get("TRANSLATOR_TOKEN")
+    ressource = os.environ.get("TRANSLATOR_RESOURCE_ID")
+    if not (jeton and ressource):
+        print("Traduction non configurée : textes laissés en anglais.")
+        return
+    entetes = {
+        "Authorization": f"Bearer {jeton}",
+        "Ocp-Apim-ResourceId": ressource,
+        "Content-Type": "application/json; charset=UTF-8",
+    }
+    if os.environ.get("TRANSLATOR_REGION"):
+        entetes["Ocp-Apim-Subscription-Region"] = os.environ["TRANSLATOR_REGION"]
+
+    fichiers = {p.stem: p for p in DOSSIER.glob("MC*.json") if ID_VALIDE.match(p.stem)}
+    messages = {i: json.loads(p.read_text(encoding="utf-8")) for i, p in fichiers.items()}
+    a_traduire = [i for i, m in messages.items() if (m.get("fr") or {}).get("empreinte") != empreinte(m)]
+
+    # Regroupe les textes en requêtes de moins de LIMITE_REQUETE caractères.
+    lots, lot, taille = [], [], 0
+    for i in a_traduire:
+        titre = html.escape(messages[i].get("title", ""))
+        corps = proteger(messages[i].get("body", ""))
+        n = len(titre) + len(corps)
+        if n > LIMITE_REQUETE:
+            print("1 annonce trop longue pour une requête : laissée en anglais.")
+            continue
+        if lot and taille + n > LIMITE_REQUETE:
+            lots.append(lot)
+            lot, taille = [], 0
+        lot.append((i, titre, corps))
+        taille += n
+    if lot:
+        lots.append(lot)
+
+    traduites, caracteres = 0, 0
+    try:
+        for lot in lots:
+            textes = [t for _, titre, corps in lot for t in (titre, corps)]
+            resultats = appeler(textes, entetes)
+            for k, (i, titre, corps) in enumerate(lot):
+                m = messages[i]
+                m["fr"] = {
+                    "title": html.unescape(resultats[2 * k]),
+                    "body": resultats[2 * k + 1],
+                    "empreinte": empreinte(m),
+                    "source": "Azure AI Translator",
+                }
+                fichiers[i].write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                traduites += 1
+                caracteres += len(titre) + len(corps)
+    except (urllib.error.URLError, KeyError, ValueError) as erreur:
+        # Pas de détail dans les journaux publics : seulement le type d'erreur.
+        print(f"::warning::Traduction interrompue ({type(erreur).__name__}) : les annonces restantes restent en anglais.")
+
+    # Ajoute les titres français à l'index utilisé par le site.
+    chemin_index = DOSSIER / "_index.json"
+    index = json.loads(chemin_index.read_text(encoding="utf-8"))
+    for entree in index:
+        fr = (messages.get(entree["id"]) or {}).get("fr") or {}
+        if fr.get("empreinte") == empreinte(messages.get(entree["id"], {})):
+            entree["title_fr"] = fr["title"]
+        else:
+            entree.pop("title_fr", None)
+    chemin_index.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    print(f"{len(a_traduire)} annonce(s) à traduire, {traduites} traduite(s) ({caracteres} caractères), "
+          f"{len(messages) - len(a_traduire)} déjà à jour.")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
