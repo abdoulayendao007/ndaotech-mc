@@ -25,7 +25,11 @@
     "pied_source": "Source : Centre de messages Microsoft 365. Projet indépendant, non affilié à Microsoft. Toujours vérifier dans votre centre d'administration.",
     "noscript": "Ce site a besoin de JavaScript pour afficher les annonces.",
     "courant_fr": " aria-current=\"page\"",
-    "courant_en": ""
+    "courant_en": "",
+    "par_produit": "Filtrer par produit",
+    "affichage": "Affichage",
+    "vue_produit": "Par produit",
+    "vue_date": "Par date"
   },
   "en": {
     "titre_page": "Radar 365 · Microsoft 365 change tracker",
@@ -53,6 +57,10 @@
     "pied_source": "Source: Microsoft 365 Message Center. Independent project, not affiliated with Microsoft. Always check your own admin center.",
     "noscript": "This site needs JavaScript to display the announcements.",
     "courant_fr": "",
-    "courant_en": " aria-current=\"page\""
+    "courant_en": " aria-current=\"page\"",
+    "par_produit": "Filter by product",
+    "affichage": "View",
+    "vue_produit": "By product",
+    "vue_date": "By date"
   }
 }

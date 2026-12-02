@@ -28,6 +28,9 @@
       themes: { securite: "Sécurité", general: "Général" },
       publics: { admins: "Admins", utilisateurs: "Utilisateurs" },
       ficheBientot: "Fiche d'action à venir",
+      tousProduits: "Tous",
+      nAnnonces: (n) => `${n} annonce${n > 1 ? "s" : ""}`,
+      nEcheances: (n) => `${n} date${n > 1 ? "s" : ""} limite${n > 1 ? "s" : ""}`,
     },
     en: {
       chargement: "Loading announcements…",
@@ -52,6 +55,9 @@
       themes: { securite: "Security", general: "General" },
       publics: { admins: "Admins", utilisateurs: "Users" },
       ficheBientot: "Action sheet coming soon",
+      tousProduits: "All",
+      nAnnonces: (n) => `${n} announcement${n > 1 ? "s" : ""}`,
+      nEcheances: (n) => `${n} deadline${n > 1 ? "s" : ""}`,
     },
   }[LANGUE];
 
@@ -124,7 +130,27 @@
   }
 
   // ---------- Affichage ----------
-  const etat = { annonces: [] };
+  const parametres = new URLSearchParams(location.search);
+  const etat = {
+    annonces: [],
+    produits: [],
+    produit: parametres.get("produit") || "",
+    vue: parametres.get("vue") === "date" ? "date" : "produit",
+    ouverts: new Set(),
+  };
+  const nomProduit = (id) => {
+    const p = etat.produits.find((x) => x.id === id);
+    return p ? p[LANGUE] || p.fr : id;
+  };
+
+  // Garde le produit et la vue dans l'adresse, pour pouvoir partager un lien filtré.
+  function memoriserAdresse() {
+    const p = new URLSearchParams(location.search);
+    if (etat.produit) p.set("produit", etat.produit); else p.delete("produit");
+    if (etat.vue === "date") p.set("vue", "date"); else p.delete("vue");
+    const q = p.toString();
+    history.replaceState(null, "", q ? `?${q}` : location.pathname);
+  }
   const $ = (id) => document.getElementById(id);
 
   const date = (iso) => (iso ? formatDate.format(new Date(iso)) : "");
@@ -148,6 +174,7 @@
     return el("li", { class: `carte theme-${a.theme}` },
       el("div", { class: "carte-tete" },
         el("span", { class: "identifiant" }, a.id),
+        etat.vue === "date" && a.produit ? pastille(nomProduit(a.produit), "p-produit") : null,
         pastille(T.themes[a.theme] || a.theme, `p-${a.theme}`),
         ...(a.audience || []).map((p) => pastille(T.publics[p] || p, "p-public")),
         a.fiche_action ? pastille(T.ficheBientot, "p-fiche") : null,
@@ -229,30 +256,91 @@
     }));
   }
 
+  function afficherProduits(base) {
+    const compte = {};
+    base.forEach((a) => { compte[a.produit] = (compte[a.produit] || 0) + 1; });
+    const ordre = etat.produits.filter((p) => compte[p.id]).sort((x, y) => compte[y.id] - compte[x.id]);
+    const bouton = (id, libelle, n) => {
+      const b = el("button", { type: "button", class: "puce", "aria-pressed": String(etat.produit === id) },
+        libelle, el("span", { class: "nombre" }, String(n)));
+      b.addEventListener("click", () => {
+        etat.produit = etat.produit === id && id ? "" : id;
+        memoriserAdresse();
+        afficherAnnonces();
+      });
+      return b;
+    };
+    $("produits").replaceChildren(
+      bouton("", T.tousProduits, base.length),
+      ...ordre.map((p) => bouton(p.id, nomProduit(p.id), compte[p.id])));
+  }
+
+  function groupe(p, annonces, ouvrir) {
+    const echeances = annonces.filter((a) => a.actionRequiredByDateTime).length;
+    const details = el("details", { class: "groupe", "data-produit": p.id },
+      el("summary", {},
+        el("span", { class: "nom-groupe" }, nomProduit(p.id)),
+        el("span", { class: "infos-groupe" },
+          T.nAnnonces(annonces.length),
+          echeances ? el("span", { class: "echeance" }, ` · ${T.nEcheances(echeances)}`) : null)),
+      el("ul", { class: "liste-annonces" }, ...annonces.map(carte)));
+    if (ouvrir || etat.ouverts.has(p.id)) details.open = true;
+    details.addEventListener("toggle", () => {
+      if (details.open) etat.ouverts.add(p.id); else etat.ouverts.delete(p.id);
+    });
+    return details;
+  }
+
   function afficherAnnonces() {
     const texte = $("recherche").value.trim().toLowerCase();
     const theme = $("filtre-theme").value;
     const pub = $("filtre-public").value;
     const avecEcheance = $("filtre-echeance").checked;
 
-    const resultat = etat.annonces.filter((a) =>
+    // Filtres hors produit : servent aussi à compter les annonces de chaque produit.
+    const base = etat.annonces.filter((a) =>
       (!theme || a.theme === theme) &&
       (!pub || (a.audience || []).includes(pub)) &&
       (!avecEcheance || a.actionRequiredByDateTime) &&
-      (!texte || `${a.id} ${a.title} ${a.title_fr || ""} ${(a.services || []).join(" ")}`.toLowerCase().includes(texte)));
+      (!texte || `${a.id} ${a.title} ${a.title_fr || ""} ${nomProduit(a.produit)}`.toLowerCase().includes(texte)));
+    if (etat.produit && !base.some((a) => a.produit === etat.produit)) etat.produit = "";
+    const resultat = etat.produit ? base.filter((a) => a.produit === etat.produit) : base;
 
+    afficherProduits(base);
+    document.querySelectorAll(".vue button").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.vue === etat.vue)));
     $("compteur").textContent = T.compteur(resultat.length, etat.annonces.length);
-    $("liste-annonces").replaceChildren(
-      ...(resultat.length ? resultat.map(carte) : [el("li", { class: "vide" }, T.aucune)]));
+
+    const zone = $("liste-annonces");
+    if (!resultat.length) {
+      zone.replaceChildren(el("p", { class: "vide" }, T.aucune));
+      return;
+    }
+    if (etat.vue === "date") {
+      zone.replaceChildren(el("ul", { class: "liste-annonces" }, ...resultat.map(carte)));
+      return;
+    }
+    const parProduit = {};
+    resultat.forEach((a) => { (parProduit[a.produit] = parProduit[a.produit] || []).push(a); });
+    const ordre = etat.produits.filter((p) => parProduit[p.id])
+      .sort((x, y) => parProduit[y.id].length - parProduit[x.id].length);
+    // Groupes ouverts d'office quand un produit est choisi ou qu'une recherche est en cours.
+    const ouvrir = Boolean(etat.produit || texte || ordre.length === 1);
+    zone.replaceChildren(...ordre.map((p) => groupe(p, parProduit[p.id], ouvrir)));
   }
 
   async function demarrer() {
     $("compteur").textContent = T.chargement;
     try {
-      const rep = await fetch(`${DONNEES}_index.json`, { cache: "no-cache" });
-      if (!rep.ok) throw new Error(rep.status);
+      const [rep, repProduits] = await Promise.all([
+        fetch(`${DONNEES}_index.json`, { cache: "no-cache" }),
+        fetch("../data/produits.json", { cache: "no-cache" }),
+      ]);
+      if (!rep.ok || !repProduits.ok) throw new Error(rep.status);
       const donnees = await rep.json();
       etat.annonces = (Array.isArray(donnees) ? donnees : []).filter((a) => ID_VALIDE.test(a.id));
+      const produits = await repProduits.json();
+      etat.produits = (Array.isArray(produits) ? produits : []).filter((p) => p && typeof p.id === "string");
     } catch (_) {
       $("compteur").textContent = T.erreur;
       return;
@@ -262,6 +350,11 @@
     ["recherche", "filtre-theme", "filtre-public", "filtre-echeance"].forEach((id) =>
       $(id).addEventListener("input", afficherAnnonces));
     $("filtres").addEventListener("submit", (e) => e.preventDefault());
+    document.querySelectorAll(".vue button").forEach((b) => b.addEventListener("click", () => {
+      etat.vue = b.dataset.vue;
+      memoriserAdresse();
+      afficherAnnonces();
+    }));
   }
 
   demarrer();

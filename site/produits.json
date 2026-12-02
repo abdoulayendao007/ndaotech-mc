@@ -1,0 +1,30 @@
+{
+  "_commentaire": "Familles de produits, dans l'ordre de priorité : une annonce va dans la première famille dont un mot-clé apparaît dans son titre (puis dans ses services). Mots-clés sans tenir compte des majuscules.",
+  "familles": [
+    {"id": "entra", "fr": "Entra ID et identité", "en": "Entra ID and identity",
+     "mots_cles": ["Entra", "Authenticator", "SSPR", "Conditional Access", "multifactor", "multi-factor", "MFA", "passkey", "FIDO2", "passwordless", "Windows Hello", "sign-in", "sign in"]},
+    {"id": "defender", "fr": "Defender", "en": "Defender",
+     "mots_cles": ["Defender", "Sentinel", "phishing", "malware"]},
+    {"id": "purview", "fr": "Purview et conformité", "en": "Purview and compliance",
+     "mots_cles": ["Purview", "eDiscovery", "retention", "sensitivity label", "DLP", "compliance"]},
+    {"id": "teams", "fr": "Teams", "en": "Teams",
+     "mots_cles": ["Teams"]},
+    {"id": "exchange", "fr": "Outlook et Exchange", "en": "Outlook and Exchange",
+     "mots_cles": ["Outlook", "Exchange", "mailbox", "TERRL", "Recipient Rate", "email"]},
+    {"id": "sharepoint", "fr": "SharePoint et OneDrive", "en": "SharePoint and OneDrive",
+     "mots_cles": ["SharePoint", "OneDrive", "Brand Center", "eSignature", "File & Folder Sharing", "file sharing"]},
+    {"id": "viva", "fr": "Viva", "en": "Viva",
+     "mots_cles": ["Viva"]},
+    {"id": "edge", "fr": "Edge", "en": "Edge",
+     "mots_cles": ["Edge"]},
+    {"id": "windows", "fr": "Windows", "en": "Windows",
+     "mots_cles": ["Windows", "Intune", "Autopatch"]},
+    {"id": "admin", "fr": "Centre d'administration", "en": "Admin center",
+     "mots_cles": ["admin center", "Admin app", "profile card", "Backup"]},
+    {"id": "copilot", "fr": "Copilot et agents", "en": "Copilot and agents",
+     "mots_cles": ["Copilot", "Agent 365", "agent", "Frontier", "Cowork", "Audio Overview", "Insights Agent"]},
+    {"id": "apps", "fr": "Applications Microsoft 365", "en": "Microsoft 365 apps",
+     "mots_cles": ["Microsoft 365 apps", "Office", "Word", "Excel", "PowerPoint", "Loop", "Planner", "Forms", "Search", "Graph"]}
+  ],
+  "autres": {"id": "autres", "fr": "Autres", "en": "Other"}
+}

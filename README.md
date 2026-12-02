@@ -24,6 +24,7 @@ scripts/verifier_donnees.py              Barrière avant publication (bloque si 
 scripts/construire_site.py               Construit le site bilingue et les calendriers .ics dans _site/
 site/modele.html                         Modèle de page commun aux deux langues
 site/langues.json                        Textes de l'interface en français et en anglais
+site/produits.json                       Familles de produits et leurs mots-clés (classement des annonces)
 site/accueil.html                        Page d'accueil : redirige vers /fr/ ou /en/
 site/assets/                             Styles, scripts (sans dépendance) et icône
 data/message-center/<ID>.json            Un fichier par message conservé (généré)
@@ -158,6 +159,8 @@ python3 scripts/construire_site.py
 cd _site && python3 -m http.server 8000
 # puis http://localhost:8000/fr/ ou http://localhost:8000/en/
 ```
+
+Pour corriger le classement par produit : ajouter un mot-clé dans `site/produits.json` (la première famille trouvée l'emporte).
 
 Pour ajouter ou corriger un texte de l'interface : `site/langues.json` (les deux langues doivent avoir les mêmes clés, sinon la construction échoue).
 
