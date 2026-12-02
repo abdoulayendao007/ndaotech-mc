@@ -111,3 +111,32 @@ input:focus-visible, select:focus-visible, a:focus-visible, button:focus-visible
   .filtres label:not(.champ-recherche):not(.case) { flex: 1 1 45%; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+
+/* Produits */
+.produits { display: flex; gap: .45rem; overflow-x: auto; padding: .1rem 0 .8rem; scrollbar-width: thin; }
+.puce {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: .45rem; cursor: pointer;
+  font: inherit; font-size: .88rem; font-weight: 600; color: var(--texte);
+  background: var(--surface); border: 1px solid var(--bord); border-radius: 999px; padding: .38rem .8rem;
+}
+.puce[aria-pressed="true"] { background: var(--marque); border-color: var(--marque); color: var(--surface); }
+.puce .nombre { font-size: .78rem; opacity: .75; }
+.barre-resultats { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.vue { display: flex; border: 1px solid var(--bord); border-radius: 8px; overflow: hidden; }
+.vue button { font: inherit; font-size: .85rem; font-weight: 600; border: 0; background: var(--surface); color: var(--doux); padding: .35rem .75rem; cursor: pointer; }
+.vue button[aria-pressed="true"] { background: var(--general-fond); color: var(--texte); }
+#liste-annonces { margin-bottom: 3rem; display: grid; gap: .6rem; }
+#liste-annonces > .liste-annonces { margin: 0; }
+.groupe { background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); }
+.groupe > summary {
+  list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: space-between; gap: .3rem 1rem; padding: .85rem 1.1rem;
+}
+.groupe > summary::-webkit-details-marker { display: none; }
+.groupe > summary::before { content: "▸"; color: var(--doux); margin-right: .5rem; transition: transform .15s; display: inline-block; }
+.groupe[open] > summary::before { transform: rotate(90deg); }
+.nom-groupe { font-weight: 700; font-size: 1.05rem; flex: 1 1 auto; }
+.infos-groupe { font-size: .88rem; color: var(--doux); }
+.groupe .liste-annonces { padding: 0 .8rem .8rem; margin: 0; }
+.groupe .carte { padding: .75rem .95rem; }
+.p-produit { background: var(--fond); color: var(--doux); border: 1px solid var(--bord); }

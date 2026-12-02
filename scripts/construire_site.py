@@ -96,6 +96,25 @@ def calendriers(annonces):
             "\r\n".join(plier(l) for l in lignes) + "\r\n", encoding="utf-8", newline="")
 
 
+def classifier(annonces):
+    """Ajoute à chaque annonce sa famille de produits (champ "produit"), d'après site/produits.json."""
+    config = json.loads((SITE / "produits.json").read_text(encoding="utf-8"))
+    familles = config["familles"]
+    motifs = [
+        (f["id"], re.compile(r"(?<![\w-])(" + "|".join(re.escape(m) for m in f["mots_cles"]) + r")(?![\w-])", re.I))
+        for f in familles
+    ]
+    for a in annonces:
+        a["produit"] = config["autres"]["id"]
+        for source in (a.get("title", ""), " ".join(a.get("services") or [])):
+            trouve = next((ident for ident, motif in motifs if motif.search(source)), None)
+            if trouve:
+                a["produit"] = trouve
+                break
+    noms = [{"id": f["id"], "fr": f["fr"], "en": f["en"]} for f in familles] + [config["autres"]]
+    return noms
+
+
 def main():
     shutil.rmtree(SORTIE, ignore_errors=True)
     SORTIE.mkdir(parents=True)
@@ -111,13 +130,19 @@ def main():
     annonces = [a for a in index if ID_VALIDE.match(str(a.get("id", "")))]
     cible = SORTIE / "data" / "message-center"
     cible.mkdir(parents=True)
-    shutil.copy(source / "_index.json", cible / "_index.json")
+    produits = classifier(annonces)
+    (cible / "_index.json").write_text(json.dumps(annonces, ensure_ascii=False) + "\n", encoding="utf-8")
+    (SORTIE / "data" / "produits.json").write_text(json.dumps(produits, ensure_ascii=False) + "\n", encoding="utf-8")
     for a in annonces:
         shutil.copy(source / f"{a['id']}.json", cible / f"{a['id']}.json")
     calendriers(annonces)
 
     avec_date = sum(1 for a in annonces if a.get("actionRequiredByDateTime"))
+    repartition = {}
+    for a in annonces:
+        repartition[a["produit"]] = repartition.get(a["produit"], 0) + 1
     print(f"Site construit dans {SORTIE} : {len(annonces)} annonces, {avec_date} dates limites, langues {', '.join(langues)}.")
+    print("Par produit : " + ", ".join(f"{k} {v}" for k, v in sorted(repartition.items(), key=lambda x: -x[1])))
 
 
 if __name__ == "__main__":
