@@ -68,12 +68,13 @@ est fermée (`az logout`) juste après la collecte.
 
 ### Lire des données du tenant dans le dépôt, une branche, un artefact ou les journaux
 
-**Protection : trois couches, avant toute publication.**
+**Protection : quatre couches, avant toute publication.**
 
 1. **Le collecteur** (`collect_message_center.py`) ne garde que des champs choisis (pas d'état de lecture
    par utilisateur) et écarte tout message qui déclenche une règle de `regles_tenant.py`.
 2. **1re barrière** (`verifier_donnees.py`), dans le job `collecte`, avant la création de l'artefact.
 3. **2e barrière**, dans le job `publication`, juste avant le push.
+4. **3e barrière**, dans `pages.yml`, juste avant la mise en ligne du site.
 
 Règles appliquées : ID ou domaine du tenant, adresse courriel (hors microsoft.com), GUID, nombre
 d'utilisateurs, de licences ou d'appareils, formulations de constat (« we detected », « our records show »).
@@ -89,6 +90,25 @@ obligatoire avant la fusion.
 ### Injecter un chemin de fichier via un ID de message
 
 **Protection :** seuls les ID au format `MC` suivi de chiffres sont acceptés comme nom de fichier.
+
+### Injecter du code dans le site via le texte d'une annonce
+
+**Protection : assainissement et CSP.**
+Le texte HTML de Microsoft est analysé dans un `<template>` (contenu inerte), puis reconstruit élément par
+élément avec une liste blanche de balises. Tous les attributs sont supprimés, sauf `href` des liens en
+`https://` (ouverts avec `rel="noopener noreferrer"`). Les scripts, images, iframes et formulaires sont
+retirés. Le reste du site n'insère que du texte (`textContent`), jamais de HTML.
+
+En dernier recours, une Content Security Policy interdit tout script qui ne vient pas du site lui-même,
+tout script en ligne et tout gestionnaire d'événement (`onclick`, `onerror`...). Le site n'utilise aucune
+bibliothèque ni police externe.
+
+### Publier des données non vérifiées sur le site
+
+**Protection : 3e barrière.** Le workflow `pages.yml` relance `verifier_donnees.py` avant chaque mise en
+ligne. Son job de déploiement a un jeton OIDC (exigé par GitHub Pages), mais il tourne dans
+l'environnement `github-pages` : son subject (`...:environment:github-pages`) ne correspond pas à
+l'identité fédérée, il ne peut donc pas se connecter à Entra ID.
 
 ### Prendre le contrôle du compte GitHub
 

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{{titre_page}}</title>
+<meta name="description" content="{{description}}">
+<link rel="alternate" hreflang="fr" href="../fr/">
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="x-default" href="../">
+<link rel="alternate" type="text/calendar" title="{{calendrier}}" href="../calendrier-{{lang}}.ics">
+<link rel="icon" href="../assets/radar.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<a class="evitement" href="#annonces">{{aller_annonces}}</a>
+<header class="entete">
+  <div class="entete-int">
+    <a class="marque" href="./" aria-label="Radar 365">
+      <img src="../assets/radar.svg" alt="" width="28" height="28">
+      <span>Radar 365</span>
+    </a>
+    <nav class="langues" aria-label="{{choix_langue}}">
+      <a href="../fr/" hreflang="fr" lang="fr" data-langue="fr"{{courant_fr}}>FR</a>
+      <a href="../en/" hreflang="en" lang="en" data-langue="en"{{courant_en}}>EN</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>{{titre}}</h1>
+    <p class="accroche">{{accroche}}</p>
+    <p class="note">{{note_phase}}</p>
+  </section>
+
+  <section class="echeances" aria-labelledby="titre-echeances">
+    <div class="section-tete">
+      <h2 id="titre-echeances">{{prochaines_echeances}}</h2>
+      <a class="bouton-secondaire" href="../calendrier-{{lang}}.ics" download>{{ajouter_calendrier}}</a>
+    </div>
+    <ol id="liste-echeances" class="liste-echeances"></ol>
+  </section>
+
+  <section id="annonces" class="annonces" aria-labelledby="titre-annonces">
+    <h2 id="titre-annonces">{{toutes_annonces}}</h2>
+    <form class="filtres" id="filtres" role="search">
+      <label class="champ-recherche">
+        <span class="visuellement-cache">{{rechercher}}</span>
+        <input type="search" id="recherche" placeholder="{{rechercher_exemple}}" autocomplete="off">
+      </label>
+      <label>
+        <span>{{theme}}</span>
+        <select id="filtre-theme">
+          <option value="">{{tous}}</option>
+          <option value="securite">{{theme_securite}}</option>
+          <option value="general">{{theme_general}}</option>
+        </select>
+      </label>
+      <label>
+        <span>{{public}}</span>
+        <select id="filtre-public">
+          <option value="">{{tous}}</option>
+          <option value="admins">{{public_admins}}</option>
+          <option value="utilisateurs">{{public_utilisateurs}}</option>
+        </select>
+      </label>
+      <label class="case">
+        <input type="checkbox" id="filtre-echeance">
+        <span>{{avec_echeance}}</span>
+      </label>
+    </form>
+    <p id="compteur" class="compteur" aria-live="polite"></p>
+    <ul id="liste-annonces" class="liste-annonces"></ul>
+  </section>
+</main>
+
+<footer class="pied">
+  <p>{{pied_auteur}}</p>
+  <p>{{pied_source}}</p>
+  <p><a href="https://github.com/abdoulayendao007/radar365" rel="noopener">GitHub</a> · <a href="../calendrier-{{lang}}.ics">{{calendrier}}</a></p>
+</footer>
+<noscript><p class="note">{{noscript}}</p></noscript>
+</body>
+</html>
