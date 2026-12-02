@@ -24,7 +24,10 @@ import urllib.request
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 DOSSIER = RACINE / "data" / "message-center"
 URL = "https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&from=en&to=fr-CA&textType=html"
-LIMITE_REQUETE = 45_000  # le service accepte 50 000 caractères par requête
+# Niveau F0 : 2 millions de caractères par heure, à consommer régulièrement (environ 33 000 par minute).
+LIMITE_REQUETE = 9_000  # caractères par requête (le service en accepte 50 000)
+DEBIT_PAR_MINUTE = 20_000  # bonne marge sous la limite F0
+MAX_PAR_EXECUTION = 200_000  # le reste sera traduit à la prochaine collecte
 ID_VALIDE = re.compile(r"^MC\d{1,10}$")
 AIDE = {
     400: "requête refusée, vérifier TRANSLATOR_REGION",
@@ -52,7 +55,8 @@ def appeler(textes, entetes):
                 return [r["translations"][0]["text"] for r in json.load(rep)]
         except urllib.error.HTTPError as erreur:
             if erreur.code in (429, 500, 503) and essai < 2:
-                time.sleep(10 * (essai + 1))
+                attente = int(erreur.headers.get("Retry-After") or 0) or 30 * (essai + 1)
+                time.sleep(min(attente, 90))
                 continue
             raise
 
@@ -82,7 +86,7 @@ def main():
         corps = proteger(messages[i].get("body", ""))
         n = len(titre) + len(corps)
         if n > LIMITE_REQUETE:
-            print("1 annonce trop longue pour une requête : laissée en anglais.")
+            lots.append([(i, titre, corps)])  # annonce longue : envoyée seule
             continue
         if lot and taille + n > LIMITE_REQUETE:
             lots.append(lot)
@@ -95,6 +99,11 @@ def main():
     traduites, caracteres = 0, 0
     try:
         for lot in lots:
+            taille_lot = sum(len(titre) + len(corps) for _, titre, corps in lot)
+            if caracteres and caracteres + taille_lot > MAX_PAR_EXECUTION:
+                print(f"Limite de {MAX_PAR_EXECUTION} caractères par exécution atteinte : la suite à la prochaine collecte.")
+                break
+            debut = time.monotonic()
             textes = [t for _, titre, corps in lot for t in (titre, corps)]
             resultats = appeler(textes, entetes)
             for k, (i, titre, corps) in enumerate(lot):
@@ -108,6 +117,10 @@ def main():
                 fichiers[i].write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
                 traduites += 1
                 caracteres += len(titre) + len(corps)
+            # Débit régulier : pause proportionnelle à la taille du lot envoyé.
+            pause = taille_lot / DEBIT_PAR_MINUTE * 60 - (time.monotonic() - debut)
+            if pause > 0:
+                time.sleep(pause)
     except urllib.error.HTTPError as erreur:
         # Journaux publics : seulement le code HTTP et le code d'erreur du service, jamais le message complet.
         code_service = ""

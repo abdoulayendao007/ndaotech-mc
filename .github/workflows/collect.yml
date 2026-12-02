@@ -16,7 +16,7 @@ jobs:
   collecte:
     if: github.ref == 'refs/heads/main' # seule branche reconnue par l'identité fédérée
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20 # la traduction est volontairement lente (débit F0)
     permissions:
       id-token: write # jeton OIDC pour azure/login (aucun secret client stocké)
       contents: read
