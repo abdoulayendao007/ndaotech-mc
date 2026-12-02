@@ -88,7 +88,7 @@ Pour la collecte seule, aucun abonnement Azure ni rôle Azure RBAC n'est nécess
 
 ### 1 bis. Créer le service de traduction (Azure AI Translator, niveau gratuit F0)
 
-Les annonces sont traduites en français (fr-CA). Le niveau F0 inclut 2 millions de caractères par mois, et seules les annonces nouvelles ou modifiées sont retraduites.
+Les annonces sont traduites en français (fr-CA). Les noms de produits listés dans `noms_proteges` de `config.json` (Microsoft Entra ID, Intune, Defender…) ne sont jamais traduits. Le niveau F0 inclut 2 millions de caractères par mois, et seules les annonces nouvelles ou modifiées sont retraduites.
 
 ```bash
 RG="rg-radar365"

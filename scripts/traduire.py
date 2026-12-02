@@ -37,13 +37,45 @@ AIDE = {
 }
 
 
+# À changer quand la méthode de traduction change : toutes les annonces seront retraduites.
+VERSION_TRADUCTION = "2"
+
+
 def empreinte(message):
-    return hashlib.sha256((message.get("title", "") + "\n" + message.get("body", "")).encode("utf-8")).hexdigest()
+    source = VERSION_TRADUCTION + "\n" + message.get("title", "") + "\n" + message.get("body", "")
+    return hashlib.sha256(source.encode("utf-8")).hexdigest()
+
+
+def charger_noms():
+    config = json.loads((RACINE / "config.json").read_text(encoding="utf-8"))
+    noms = sorted(set(config.get("noms_proteges", [])), key=len, reverse=True)  # les plus longs d'abord
+    if not noms:
+        return None
+    return re.compile(r"(?<![\w-])(" + "|".join(re.escape(n) for n in noms) + r")(?![\w-])")
+
+
+NOMS = None
+
+
+def proteger_noms(texte_html):
+    """Entoure les noms de produits d'une balise notranslate, dans le texte seulement (jamais dans les balises)."""
+    if NOMS is None:
+        return texte_html
+    morceaux = re.split(r"(<[^>]*>)", texte_html)
+    for k, morceau in enumerate(morceaux):
+        if morceau and not morceau.startswith("<"):
+            morceaux[k] = NOMS.sub(r'<span class="notranslate">\1</span>', morceau)
+    return "".join(morceaux)
+
+
+def retirer_protection(texte_html):
+    return re.sub(r'<span class="notranslate">(.*?)</span>', r"\1", texte_html, flags=re.S)
 
 
 def proteger(corps):
-    """Empêche la traduction du code (commandes PowerShell, noms de paramètres)."""
-    return re.sub(r"<(code|pre)(\s|>)", r'<\1 class="notranslate"\2', corps, flags=re.I)
+    """Empêche la traduction du code (commandes PowerShell, noms de paramètres) et des noms de produits."""
+    corps = re.sub(r"<(code|pre)(\s|>)", r'<\1 class="notranslate"\2', corps, flags=re.I)
+    return proteger_noms(corps)
 
 
 def appeler(textes, entetes):
@@ -75,6 +107,8 @@ def main():
     if os.environ.get("TRANSLATOR_REGION"):
         entetes["Ocp-Apim-Subscription-Region"] = os.environ["TRANSLATOR_REGION"]
 
+    global NOMS
+    NOMS = charger_noms()
     fichiers = {p.stem: p for p in DOSSIER.glob("MC*.json") if ID_VALIDE.match(p.stem)}
     messages = {i: json.loads(p.read_text(encoding="utf-8")) for i, p in fichiers.items()}
     a_traduire = [i for i, m in messages.items() if (m.get("fr") or {}).get("empreinte") != empreinte(m)]
@@ -82,7 +116,7 @@ def main():
     # Regroupe les textes en requêtes de moins de LIMITE_REQUETE caractères.
     lots, lot, taille = [], [], 0
     for i in a_traduire:
-        titre = html.escape(messages[i].get("title", ""))
+        titre = proteger_noms(html.escape(messages[i].get("title", "")))
         corps = proteger(messages[i].get("body", ""))
         n = len(titre) + len(corps)
         if n > LIMITE_REQUETE:
@@ -109,8 +143,8 @@ def main():
             for k, (i, titre, corps) in enumerate(lot):
                 m = messages[i]
                 m["fr"] = {
-                    "title": html.unescape(resultats[2 * k]),
-                    "body": resultats[2 * k + 1],
+                    "title": html.unescape(retirer_protection(resultats[2 * k])),
+                    "body": retirer_protection(resultats[2 * k + 1]),
                     "empreinte": empreinte(m),
                     "source": "Azure AI Translator",
                 }
