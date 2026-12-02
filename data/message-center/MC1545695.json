@@ -25,5 +25,11 @@
   "audience": [
     "admins"
   ],
-  "fiche_action": false
+  "fiche_action": false,
+  "fr": {
+    "title": "Blocs d’applications dans M365 Copilot",
+    "body": "<p><b>[Quoi et pourquoi :]</b></p><p>App Blocks permet aux utilisateurs de M365 Copilot Chat de transformer leurs demandes et données en expériences riches et interactives directement au sein de la conversation, incluant calculatrices, tableaux de bord, formulaires, planificateurs, visualisations, simulations, outils de comparaison et autres applications interactives. Il aide les utilisateurs à aller au-delà des réponses statiques pour explorer les données, ajuster les entrées, visualiser les résultats et simuler des flux de travail sur place, tout en soutenant des scénarios ancrés où l’information actuelle peut être récupérée puis transformée en une expérience interactive.</p><p><b>[Calendrier de déploiement :]</b></p><p>Disponibilité générale (mondiale) : Nous commencerons le déploiement à la fin octobre 2026 et nous attendons à être complétés d’ici début novembre 2026.</p><p><b>[Impact sur votre organisation :]</b></p><p><b>Qui est affecté :</b></p><ul><li>Utilisateurs de Microsoft 365 Copilot (Premium) et Copilot Chat (Basic).</li></ul><p><b>Plateformes/Services :</b></p><ul><li>Microsoft 365 Copilot Chat</li></ul><p><b>Ce qui va se passer :</b></p><ul><li>Les blocs d’application s’afficheront directement dans les conversations de Copilot.</li><li>Les utilisateurs peuvent prévisualiser les applications sans ouvrir une canevas d’application séparée.</li><li>La mise à jour simplifie l’expérience Copilot en maintenant le contenu généré et les aperçus dans le flux de conversation.</li><li>Les flux de travail et les prompts existants de Copilot continuent de fonctionner comme prévu.</li></ul><p><b>[Action requise/Recommandations :]</b></p><p>Aucune action n’est requise. Vous pourriez vouloir informer vos utilisateurs de cette mise à jour de l’expérience et mettre à jour tout matériel interne de formation ou d’adoption faisant référence à l’expérience Canvas de l’application côte à côte.</p><p><b>[Considérations de conformité :]</b></p><p>Aucune considération de conformité identifiée. Révisez selon les besoins de votre organisation.</p>",
+    "empreinte": "b3dbde269c7f01b3a72ee03709f973c8dafe7adbe3a4df2cd4fe2a911b5f9d4a",
+    "source": "Azure AI Translator"
+  }
 }

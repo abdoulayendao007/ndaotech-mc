@@ -13,7 +13,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-12-02T00:54:12.447Z"
+    "lastModifiedDateTime": "2026-12-02T00:54:12.447Z",
+    "title_fr": "Centre d’administration Microsoft 365 : l’option Courriel de bienvenue sera supprimée de l’attribution de licence Copilot"
   },
   {
     "id": "MC1575960",
@@ -44,7 +45,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-12-01T22:26:39.33Z"
+    "lastModifiedDateTime": "2026-12-01T22:26:39.33Z",
+    "title_fr": "(Mise à jour) Microsoft 365 : La prochaine génération de partage de fichiers et dossiers"
   },
   {
     "id": "MC1574656",
@@ -75,7 +77,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-12-01T01:07:33.657Z"
+    "lastModifiedDateTime": "2026-12-01T01:07:33.657Z",
+    "title_fr": "eSignature pour Microsoft 365 - Groupes de destinataires"
   },
   {
     "id": "MC1574657",
@@ -91,7 +94,8 @@
     ],
     "fiche_action": true,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-12-01T01:04:43.97Z"
+    "lastModifiedDateTime": "2026-12-01T01:04:43.97Z",
+    "title_fr": "Microsoft Entra : Renforcer une sécurité SSO sans faille grâce à la liaison de canaux Kerberos"
   },
   {
     "id": "MC1520901",
@@ -121,7 +125,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-11-24T22:45:25.463Z"
+    "lastModifiedDateTime": "2026-11-24T22:45:25.463Z",
+    "title_fr": "Sauvegarde Microsoft 365 : fenêtres de restauration jusqu’à 10 ans pour SharePoint et OneDrive"
   },
   {
     "id": "MC1478957",
@@ -151,7 +156,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-11-24T00:36:31.1Z"
+    "lastModifiedDateTime": "2026-11-24T00:36:31.1Z",
+    "title_fr": "(Mise à jour) Mise à jour de l’expérience utilisateur des retours de Microsoft Copilot"
   },
   {
     "id": "MC1562269",
@@ -167,7 +173,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-11-20T23:31:47.16Z"
+    "lastModifiedDateTime": "2026-11-20T23:31:47.16Z",
+    "title_fr": "Synchronisation entre l’application de bureau Copilot et Microsoft Edge"
   },
   {
     "id": "MC1545694",
@@ -182,7 +189,8 @@
     ],
     "fiche_action": true,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-11-20T17:59:47.217Z"
+    "lastModifiedDateTime": "2026-11-20T17:59:47.217Z",
+    "title_fr": "(Mise à jour) Microsoft Entra : Expérience d’enregistrement de la clé d’accès mise à jour dans Mes connexions"
   },
   {
     "id": "MC1551151",
@@ -198,7 +206,8 @@
     ],
     "fiche_action": true,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-11-19T21:12:52.093Z"
+    "lastModifiedDateTime": "2026-11-19T21:12:52.093Z",
+    "title_fr": "(Mise à jour) ID Microsoft Entra : Vérification antibot basée sur les risques (CAPTCHA) pour l’authentification multifacteur SMS et vocale"
   },
   {
     "id": "MC1387526",
@@ -213,7 +222,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-11-18T22:42:48.957Z"
+    "lastModifiedDateTime": "2026-11-18T22:42:48.957Z",
+    "title_fr": "(Mise à jour) Sauvegarde Microsoft 365 : Sauvegarde complète de la charge de travail pour SharePoint, OneDrive et Exchange"
   },
   {
     "id": "MC1558033",
@@ -229,7 +239,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-11-17T23:01:18.2Z"
+    "lastModifiedDateTime": "2026-11-17T23:01:18.2Z",
+    "title_fr": "Microsoft 365 Copilot : Copilot Managed Runtime étend la création d’applications en disponibilité générale"
   },
   {
     "id": "MC1558024",
@@ -275,7 +286,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-11-16T22:15:33.393Z"
+    "lastModifiedDateTime": "2026-11-16T22:15:33.393Z",
+    "title_fr": "Centre d’administration Microsoft 365 : préférences de version unifiées pour Standard, Différé et Frontier"
   },
   {
     "id": "MC1530611",
@@ -290,7 +302,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-11-10T19:22:14.733Z"
+    "lastModifiedDateTime": "2026-11-10T19:22:14.733Z",
+    "title_fr": "(Mise à jour) Office dans Copilot apporte toute la puissance d’Office à l’application Microsoft Copilot"
   },
   {
     "id": "MC1546411",
@@ -352,7 +365,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-11-09T14:41:17.643Z"
+    "lastModifiedDateTime": "2026-11-09T14:41:17.643Z",
+    "title_fr": "Blocs d’applications dans M365 Copilot"
   },
   {
     "id": "MC1542066",
@@ -368,7 +382,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": "2026-11-18T08:00:00Z",
-    "lastModifiedDateTime": "2026-11-06T21:34:19.983Z"
+    "lastModifiedDateTime": "2026-11-06T21:34:19.983Z",
+    "title_fr": "Microsoft 365 Copilot : Modifications apportées aux données organisationnelles personnalisées dans MODS pour Workforce Insights"
   },
   {
     "id": "MC1538999",
@@ -384,7 +399,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-11-05T00:08:30.25Z"
+    "lastModifiedDateTime": "2026-11-05T00:08:30.25Z",
+    "title_fr": "Microsoft 365 Copilot : Connecteurs Copilot dans les API Work IQ"
   },
   {
     "id": "MC1537495",
@@ -400,7 +416,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-11-03T23:04:12.917Z"
+    "lastModifiedDateTime": "2026-11-03T23:04:12.917Z",
+    "title_fr": "Microsoft 365 Copilot : découvrez les listes de lecture vedettes du Navigateur de compétences IA dans Learning Agent"
   },
   {
     "id": "MC1536049",
@@ -432,7 +449,8 @@
     ],
     "fiche_action": true,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-30T23:22:34.16Z"
+    "lastModifiedDateTime": "2026-10-30T23:22:34.16Z",
+    "title_fr": "(Mise à jour) Disponibilité générale : clés d’accès Microsoft Entra sous Windows"
   },
   {
     "id": "MC1221452",
@@ -464,7 +482,8 @@
     ],
     "fiche_action": true,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-29T20:51:10.513Z"
+    "lastModifiedDateTime": "2026-10-29T20:51:10.513Z",
+    "title_fr": "(Mise à jour) Microsoft Authenticator : Améliorations de l’ergonomie pour iOS et Android"
   },
   {
     "id": "MC1069563",
@@ -479,7 +498,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-28T18:20:34.333Z"
+    "lastModifiedDateTime": "2026-10-28T18:20:34.333Z",
+    "title_fr": "Centre d’administration Microsoft 365 : Rapports d’utilisation pour gérer les coûts de consommation mesurés pour Microsoft 365 Copilot Chat (aperçu)"
   },
   {
     "id": "MC1528009",
@@ -494,7 +514,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-27T23:24:31.847Z"
+    "lastModifiedDateTime": "2026-10-27T23:24:31.847Z",
+    "title_fr": "Centre d’administration Microsoft 365 : Retrait des capacités sélectionnées d’analyse de recherche"
   },
   {
     "id": "MC1528006",
@@ -510,7 +531,8 @@
     ],
     "fiche_action": true,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-27T23:21:50.177Z"
+    "lastModifiedDateTime": "2026-10-27T23:21:50.177Z",
+    "title_fr": "Microsoft Authenticator : expérience améliorée de sauvegarde et de restauration pour Android"
   },
   {
     "id": "MC1528000",
@@ -526,7 +548,8 @@
     ],
     "fiche_action": true,
     "actionRequiredByDateTime": "2027-02-01T08:00:00Z",
-    "lastModifiedDateTime": "2026-10-27T23:17:02.053Z"
+    "lastModifiedDateTime": "2026-10-27T23:17:02.053Z",
+    "title_fr": "ID Microsoft Entra : Rappel pour migrer depuis l’authentification SMS et vocale fournie par Microsoft"
   },
   {
     "id": "MC1450134",
@@ -557,7 +580,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-27T21:03:37.547Z"
+    "lastModifiedDateTime": "2026-10-27T21:03:37.547Z",
+    "title_fr": "(Mise à jour) Les mises à jour Windows sont disponibles pour les changements de fuseau horaire de 2026 au Canada"
   },
   {
     "id": "MC1526676",
@@ -587,7 +611,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-26T22:51:48.777Z"
+    "lastModifiedDateTime": "2026-10-26T22:51:48.777Z",
+    "title_fr": "(Mise à jour) Outlook : Changer l’organisateur des réunions"
   },
   {
     "id": "MC1492959",
@@ -602,7 +627,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-26T22:18:21.117Z"
+    "lastModifiedDateTime": "2026-10-26T22:18:21.117Z",
+    "title_fr": "(Mise à jour) Mises à jour de l’aperçu audio"
   },
   {
     "id": "MC1450133",
@@ -618,7 +644,8 @@
     ],
     "fiche_action": true,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-26T20:51:35.007Z"
+    "lastModifiedDateTime": "2026-10-26T20:51:35.007Z",
+    "title_fr": "Microsoft Entra : Les utilisateurs peuvent enregistrer une clé d’accès ou une connexion sans mot de passe comme première méthode d’authentification multifacteur"
   },
   {
     "id": "MC1526468",
@@ -634,7 +661,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": "2026-11-01T07:00:00Z",
-    "lastModifiedDateTime": "2026-10-26T20:00:31.08Z"
+    "lastModifiedDateTime": "2026-10-26T20:00:31.08Z",
+    "title_fr": "Mise à jour de MC1510951 : Changements de fuseau horaire Canada 2026 — impact sur Microsoft 365 et actions administratives requises"
   },
   {
     "id": "MC1518032",
@@ -650,7 +678,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-20T23:00:15.007Z"
+    "lastModifiedDateTime": "2026-10-20T23:00:15.007Z",
+    "title_fr": "Applications Microsoft 365 : présentation de la réparation des mises à jour dans l’inventaire"
   },
   {
     "id": "MC1515930",
@@ -681,7 +710,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-19T16:40:21.857Z"
+    "lastModifiedDateTime": "2026-10-19T16:40:21.857Z",
+    "title_fr": "Microsoft Agent 365 : Accès élargi aux informations sur l’utilisation et l’activité des agents Microsoft dans le centre d’administration Microsoft 365"
   },
   {
     "id": "MC1509789",
@@ -761,7 +791,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-13T18:25:32.097Z"
+    "lastModifiedDateTime": "2026-10-13T18:25:32.097Z",
+    "title_fr": "Créer des applications dans Microsoft Copilot Studio et Copilot Cowork"
   },
   {
     "id": "MC1437671",
@@ -777,7 +808,8 @@
     ],
     "fiche_action": true,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-13T16:45:08.037Z"
+    "lastModifiedDateTime": "2026-10-13T16:45:08.037Z",
+    "title_fr": "(Mise à jour) Microsoft Entra : Autoriser le changement de mot de passe après une connexion sécurisée avec Mes connexions"
   },
   {
     "id": "MC1505610",
@@ -807,7 +839,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-08T18:57:24.387Z"
+    "lastModifiedDateTime": "2026-10-08T18:57:24.387Z",
+    "title_fr": "(Mise à jour) Autoriser les connexions vers copilot.cloud.microsoft avant la redirection de l’URL de Copilot"
   },
   {
     "id": "MC1459133",
@@ -839,7 +872,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-07T22:37:22.4Z"
+    "lastModifiedDateTime": "2026-10-07T22:37:22.4Z",
+    "title_fr": "Microsoft Edge : Retrait de l’implémentation de connexion legacy sur Windows"
   },
   {
     "id": "MC1490899",
@@ -854,7 +888,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": "2026-10-31T07:00:00Z",
-    "lastModifiedDateTime": "2026-10-07T22:22:55.063Z"
+    "lastModifiedDateTime": "2026-10-07T22:22:55.063Z",
+    "title_fr": "Microsoft 365 : Mise hors service ciblée"
   },
   {
     "id": "MC1480873",
@@ -869,7 +904,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-06T19:56:23.85Z"
+    "lastModifiedDateTime": "2026-10-06T19:56:23.85Z",
+    "title_fr": "(Mise à jour) Plateformes connectées - L’agent 365 étend l’observabilité aux agents tiers"
   },
   {
     "id": "MC1485054",
@@ -885,7 +921,8 @@
     ],
     "fiche_action": true,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-01T21:40:33.25Z"
+    "lastModifiedDateTime": "2026-10-01T21:40:33.25Z",
+    "title_fr": "Galerie d’applications Microsoft Entra : Intégration en libre-service pour les nouvelles applications"
   },
   {
     "id": "MC1454397",
@@ -949,7 +986,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-09-23T21:44:51.93Z"
+    "lastModifiedDateTime": "2026-09-23T21:44:51.93Z",
+    "title_fr": "Retrait des rapports d’utilisation de Viva Insights (analyses personnelles) et d’utilisation de Viva Learning"
   },
   {
     "id": "MC1290821",
@@ -965,7 +1003,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-09-21T17:07:01.483Z"
+    "lastModifiedDateTime": "2026-09-21T17:07:01.483Z",
+    "title_fr": "(Mise à jour) Signature électronique pour Microsoft 365 - Groupes de destinataires"
   },
   {
     "id": "MC1474455",
@@ -981,7 +1020,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-09-21T15:33:28.597Z"
+    "lastModifiedDateTime": "2026-09-21T15:33:28.597Z",
+    "title_fr": "Navigation intégrée à l’application Copilot"
   },
   {
     "id": "MC1474111",
@@ -997,7 +1037,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-09-18T15:35:26.837Z"
+    "lastModifiedDateTime": "2026-09-18T15:35:26.837Z",
+    "title_fr": "Retrait des applications Microsoft 365 Companion"
   },
   {
     "id": "MC1474104",
@@ -1013,7 +1054,8 @@
     ],
     "fiche_action": true,
     "actionRequiredByDateTime": "2027-02-01T08:00:00Z",
-    "lastModifiedDateTime": "2026-09-18T15:13:38.363Z"
+    "lastModifiedDateTime": "2026-09-18T15:13:38.363Z",
+    "title_fr": "Microsoft Entra ID : Suivi de la retraite de la connexion par SMS en premier facteur et des changements à venir"
   },
   {
     "id": "MC1473151",
@@ -1029,7 +1071,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-09-17T20:58:19.41Z"
+    "lastModifiedDateTime": "2026-09-17T20:58:19.41Z",
+    "title_fr": "Microsoft Edge : le mode IE est pris en charge au moins jusqu’à la fin de 2029, planifiez votre migration"
   },
   {
     "id": "MC1426371",
@@ -1060,7 +1103,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-09-10T23:05:21.783Z"
+    "lastModifiedDateTime": "2026-09-10T23:05:21.783Z",
+    "title_fr": "Gestion des coûts Microsoft Copilot : mises à jour de septembre"
   },
   {
     "id": "MC1467356",
@@ -1076,7 +1120,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-09-04T22:42:23.89Z"
+    "lastModifiedDateTime": "2026-09-04T22:42:23.89Z",
+    "title_fr": "Support de la dépréciation pour les extensions de navigateur Manifest V2 (MV2) dans Microsoft Edge"
   },
   {
     "id": "MC1462922",
@@ -1107,7 +1152,8 @@
     ],
     "fiche_action": true,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-08-26T22:28:01.757Z"
+    "lastModifiedDateTime": "2026-08-26T22:28:01.757Z",
+    "title_fr": "Microsoft Entra : mise à jour du domaine pour les expériences en libre-service Mon compte et identité"
   },
   {
     "id": "MC1458474",
@@ -1123,7 +1169,8 @@
     ],
     "fiche_action": true,
     "actionRequiredByDateTime": "2026-10-26T07:00:00Z",
-    "lastModifiedDateTime": "2026-08-21T00:38:16.937Z"
+    "lastModifiedDateTime": "2026-08-21T00:38:16.937Z",
+    "title_fr": "Microsoft Entra ID : Retrait des propriétés personnalisées de mise en page CSS et de positionnement dans l’image de marque de l’entreprise"
   },
   {
     "id": "MC1443523",
@@ -1139,7 +1186,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-08-14T21:37:51.01Z"
+    "lastModifiedDateTime": "2026-08-14T21:37:51.01Z",
+    "title_fr": "Microsoft 365 Copilot : Fonctionnalités du planificateur dans le chat Copilot"
   },
   {
     "id": "MC1325414",
@@ -1155,7 +1203,8 @@
     ],
     "fiche_action": true,
     "actionRequiredByDateTime": "2026-11-06T07:00:00Z",
-    "lastModifiedDateTime": "2026-08-04T16:34:28.88Z"
+    "lastModifiedDateTime": "2026-08-04T16:34:28.88Z",
+    "title_fr": "(Mise à jour) Microsoft Entra ID SSPR exigera des méthodes d’authentification enregistrées à partir du 9 novembre 2026"
   },
   {
     "id": "MC1435782",
@@ -1219,7 +1268,8 @@
     ],
     "fiche_action": true,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-01-08T01:19:45.83Z"
+    "lastModifiedDateTime": "2026-01-08T01:19:45.83Z",
+    "title_fr": "Application de l’authentification multifacteur du centre d’administration Microsoft 365"
   },
   {
     "id": "MC1192661",
@@ -1250,7 +1300,8 @@
     ],
     "fiche_action": true,
     "actionRequiredByDateTime": "2027-10-14T07:00:00Z",
-    "lastModifiedDateTime": "2025-11-19T23:34:30.66Z"
+    "lastModifiedDateTime": "2025-11-19T23:34:30.66Z",
+    "title_fr": "Microsoft Entra ID : Retrait des propriétés dupliquées dans la politique des méthodes d’authentification par clé d’accès (FIDO2)"
   },
   {
     "id": "MC1182696",
@@ -1266,7 +1317,8 @@
     ],
     "fiche_action": false,
     "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2025-11-04T00:41:10.213Z"
+    "lastModifiedDateTime": "2025-11-04T00:41:10.213Z",
+    "title_fr": "Microsoft Defender : Application Guard for Office est supprimé"
   },
   {
     "id": "MC985483",
