@@ -1,5 +1,36 @@
 [
   {
+    "id": "MC1575964",
+    "title": "Microsoft 365 admin center: Welcome email option will be removed from Copilot license assignment",
+    "services": [
+      "Microsoft 365 Copilot Chat"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-02T00:54:12.447Z"
+  },
+  {
+    "id": "MC1575960",
+    "title": "We’re retiring the legacy Connector Analytics experience in the Search",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-02T00:51:11.347Z"
+  },
+  {
     "id": "MC1454378",
     "title": "(Updated) Microsoft 365: The Next Generation of File & Folder Sharing",
     "services": [
