@@ -143,3 +143,4 @@ input:focus-visible, select:focus-visible, a:focus-visible, button:focus-visible
 
 .slogan { font-weight: 400; font-size: .85rem; color: var(--doux); padding-left: .6rem; border-left: 1px solid var(--bord); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 720px) { .slogan { display: none; } }
+.echeance.passee { color: var(--doux); }

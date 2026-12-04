@@ -27,7 +27,7 @@
       },
       themes: { securite: "Sécurité", general: "Général" },
       publics: { admins: "Admins", utilisateurs: "Utilisateurs" },
-      ficheBientot: "Fiche d'action à venir",
+      dateLimitePassee: "Date limite dépassée",
       tousProduits: "Tous",
       nAnnonces: (n) => `${n} annonce${n > 1 ? "s" : ""}`,
       nEcheances: (n) => `${n} date${n > 1 ? "s" : ""} limite${n > 1 ? "s" : ""}`,
@@ -54,7 +54,7 @@
       },
       themes: { securite: "Security", general: "General" },
       publics: { admins: "Admins", utilisateurs: "Users" },
-      ficheBientot: "Action sheet coming soon",
+      dateLimitePassee: "Deadline passed",
       tousProduits: "All",
       nAnnonces: (n) => `${n} announcement${n > 1 ? "s" : ""}`,
       nEcheances: (n) => `${n} deadline${n > 1 ? "s" : ""}`,
@@ -161,6 +161,8 @@
     return LANGUE === "fr" && a.title_fr ? { texte: a.title_fr, lang: "fr" } : { texte: a.title || a.id, lang: "en" };
   }
 
+  const passee = (iso) => iso.slice(0, 10) < new Date().toISOString().slice(0, 10);
+
   function pastille(texte, classe) {
     return el("span", { class: `pastille ${classe}` }, texte);
   }
@@ -177,7 +179,6 @@
         etat.vue === "date" && a.produit ? pastille(nomProduit(a.produit), "p-produit") : null,
         pastille(T.themes[a.theme] || a.theme, `p-${a.theme}`),
         ...(a.audience || []).map((p) => pastille(T.publics[p] || p, "p-public")),
-        a.fiche_action ? pastille(T.ficheBientot, "p-fiche") : null,
       ),
       el("h3", { lang: titre(a).lang }, titre(a).texte),
       el("p", { class: "meta" },
@@ -185,7 +186,8 @@
         a.category ? ` · ${T.categories[a.category] || a.category}` : "",
       ),
       el("p", { class: "dates" },
-        echeance ? el("strong", { class: "echeance" }, `${T.dateLimite} : ${date(echeance)}`) : null,
+        echeance ? el("strong", { class: passee(echeance) ? "echeance passee" : "echeance" },
+          `${passee(echeance) ? T.dateLimitePassee : T.dateLimite} : ${date(echeance)}`) : null,
         echeance ? " · " : null,
         `${T.misAJour} ${date(a.lastModifiedDateTime)}`,
       ),
