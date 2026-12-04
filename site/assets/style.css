@@ -15,8 +15,26 @@
   --rayon: 10px;
   color-scheme: light dark;
 }
+/* Thème sombre : choisi par le bouton (data-theme), sinon celui du système */
+:root[data-theme="dark"] {
+    --fond: #0e171c;
+    --surface: #152229;
+    --texte: #e4ecef;
+    --doux: #9aaab2;
+    --bord: #263840;
+    --marque: #5fd4c4;
+    --accent: #5fd4c4;
+    --securite: #ff8a94;
+    --securite-fond: #3a1a1e;
+    --general: #a9c3d6;
+    --general-fond: #1d2f3a;
+    --echeance: #ffc266;
+    --echeance-fond: #3a2a10;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --fond: #0e171c;
     --surface: #152229;
     --texte: #e4ecef;
@@ -186,3 +204,12 @@ a.identifiant:hover, a.identifiant:focus-visible { text-decoration: underline; c
   .produits { flex-wrap: wrap; overflow-x: visible; }
 }
 .page-annonce { max-width: 980px; }
+
+/* Bouton jour / nuit */
+.outils { display: flex; align-items: center; gap: .5rem; }
+.bouton-theme { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; padding: 0; border: 1px solid var(--bord); border-radius: 999px; background: var(--surface); color: var(--texte); cursor: pointer; }
+.bouton-theme:hover, .bouton-theme:focus-visible { border-color: var(--accent); }
+.bouton-theme svg { width: 1.1rem; height: 1.1rem; }
+.bouton-theme .lune { display: none; }
+:root[data-theme="dark"] .bouton-theme .soleil { display: none; }
+:root[data-theme="dark"] .bouton-theme .lune { display: block; }
