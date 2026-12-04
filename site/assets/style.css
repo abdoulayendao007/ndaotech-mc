@@ -67,7 +67,11 @@ h2 { font-size: 1.3rem; margin: 0; }
 
 .echeances { margin: 1.5rem 0 2.5rem; }
 .liste-echeances { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .75rem; }
-.liste-echeances li { background: var(--surface); border: 1px solid var(--bord); border-top: 3px solid var(--bord); border-radius: var(--rayon); padding: .8rem .95rem; display: grid; gap: .2rem; }
+.liste-echeances li { background: var(--surface); border: 1px solid var(--bord); border-top: 3px solid var(--bord); border-radius: var(--rayon); display: grid; transition: border-color .15s, box-shadow .15s; }
+.liste-echeances li.vide { padding: .8rem .95rem; }
+.lien-echeance { display: grid; gap: .2rem; padding: .8rem .95rem; color: inherit; text-decoration: none; border-radius: var(--rayon); }
+.liste-echeances li:hover { border-color: var(--accent); box-shadow: 0 2px 8px rgb(0 0 0 / .08); }
+.lien-echeance:hover .titre-echeance, .lien-echeance:focus-visible .titre-echeance { text-decoration: underline; }
 .liste-echeances li.proche { border-top-color: var(--echeance); }
 .liste-echeances time { font-weight: 700; }
 .dans { font-size: .85rem; color: var(--echeance); font-weight: 600; }
@@ -167,8 +171,6 @@ input:focus-visible, select:focus-visible, a:focus-visible, button:focus-visible
 /* Liens vers la page d'une annonce */
 a.identifiant { text-decoration: none; }
 a.identifiant:hover, a.identifiant:focus-visible { text-decoration: underline; color: var(--accent); }
-a.titre-echeance { color: inherit; text-decoration: none; }
-a.titre-echeance:hover, a.titre-echeance:focus-visible { text-decoration: underline; }
 .boutons-tete { display: flex; flex-wrap: wrap; gap: .5rem; }
 
 /* Page d'une annonce */

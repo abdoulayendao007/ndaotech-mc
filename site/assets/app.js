@@ -246,7 +246,8 @@
   }
   const $ = (id) => document.getElementById(id);
 
-  const date = (iso) => (iso ? formatDate.format(new Date(iso)) : "");
+  // En français, le premier du mois s'écrit « 1er ».
+  const date = (iso) => (iso ? formatDate.format(new Date(iso)).replace(/^1 /, LANGUE === "fr" ? "1er " : "1 ") : "");
   const joursAvant = (iso) => Math.ceil((new Date(iso) - new Date(new Date().toISOString().slice(0, 10))) / 864e5);
 
   // Titre dans la langue de la page : traduction française si elle existe, sinon l'original.
@@ -359,11 +360,14 @@
     }
     liste.replaceChildren(...prochaines.map((a) => {
       const j = joursAvant(a.actionRequiredByDateTime);
+      // Toute la carte mène à la page de l'annonce.
       return el("li", { class: j <= 30 ? "proche" : "" },
-        el("time", { datetime: a.actionRequiredByDateTime.slice(0, 10) }, date(a.actionRequiredByDateTime)),
-        el("span", { class: "dans" }, T.dans(j)),
-        el("a", { class: "titre-echeance", lang: titre(a).lang, href: `${a.id}/` }, titre(a).texte),
-        el("span", { class: "identifiant" }, a.id),
+        el("a", { class: "lien-echeance", href: `${a.id}/` },
+          el("time", { datetime: a.actionRequiredByDateTime.slice(0, 10) }, date(a.actionRequiredByDateTime)),
+          el("span", { class: "dans" }, T.dans(j)),
+          el("span", { class: "titre-echeance", lang: titre(a).lang }, titre(a).texte),
+          el("span", { class: "identifiant" }, a.id),
+        ),
       );
     }));
   }
