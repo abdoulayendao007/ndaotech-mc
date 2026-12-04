@@ -26,5 +26,11 @@
   "audience": [
     "admins"
   ],
-  "fiche_action": false
+  "fiche_action": false,
+  "fr": {
+    "title": "Le paramètre d’utilisation du navigateur de Cowork a été renommé en Utilisation du navigateur dans Microsoft Copilot",
+    "body": "<p>[Introduction]</p><p>Nous renommons le panneau des paramètres Cowork dans Copilot Paramètres en Utilisation du navigateur dans Microsoft Copilot. Ce panneau contient le paramètre qui permet aux administrateurs de gérer si les applications Copilot peuvent utiliser le navigateur Microsoft Edge pour effectuer des tâches au nom des utilisateurs.</p>\n<p>Ce changement facilite la recherche et la gestion du paramètre d’utilisation du navigateur pour les administrateurs, car nous organisons les contrôles liés à Cowork en des paramètres plus accessibles et spécifiques à chaque capacité.</p>\n<p>Il n’y a aucun changement dans la fonctionnalité du paramètre ni dans la configuration existante dans le cadre de ce renommage.</p><br><p>[Quand cela arrivera :]</p><p>Disponibilité générale (mondiale) : Nous commencerons le déploiement à la mi-octobre 2026 et nous attendons à nous terminer d’ici la mi-octobre 2026.</p><br><p>[Comment cela affectera votre organisation :]</p><p>Le panneau des paramètres de Cowork sera renommé en Utilisation du navigateur dans Microsoft Copilot. Le nouveau nom facilite l’identification et la découverte par les administrateurs du paramètre qui contrôle si Copilot applications peuvent utiliser le navigateur Microsoft Edge pour effectuer des tâches au nom des utilisateurs.</p>\n<p>Il n’y a aucun changement dans la fonctionnalité ou la configuration existante du paramètre à la suite de ce renom.</p><br><p>[Ce que vous devez faire pour vous préparer :]</p><p>Aucune action n’est requise. Les configurations existantes resteront inchangées.</p>\n<p>Les administrateurs doivent savoir que le paramètre précédemment trouvé sous Cowork apparaîtra maintenant comme Utilisation du navigateur dans Microsoft Copilot dans Copilot Paramètres.</p><br>",
+    "empreinte": "2e2b9b0f0f00c3cae1e2426f78c824f712fca811327824f41be4c48b39b55bfe",
+    "source": "Azure AI Translator"
+  }
 }
