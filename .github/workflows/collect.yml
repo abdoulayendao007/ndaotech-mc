@@ -25,6 +25,18 @@ jobs:
         with:
           persist-credentials: false # aucun jeton GitHub laissé sur le disque
 
+      - name: Récupérer les traductions de la collecte en attente
+        # Sans ça, tant que la pull request de collecte n'est pas fusionnée,
+        # chaque collecte retraduirait les mêmes annonces et gaspillerait le quota.
+        run: |
+          mkdir -p /tmp/en-attente
+          if git fetch --depth=1 origin collecte/auto 2>/dev/null; then
+            git archive FETCH_HEAD data/message-center | tar -x -C /tmp/en-attente
+            echo "Traductions en attente récupérées."
+          else
+            echo "Aucune collecte en attente."
+          fi
+
       - name: Connexion Entra ID (OIDC)
         uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
         with:
@@ -36,6 +48,7 @@ jobs:
         env:
           TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
           TENANT_DOMAINS: ${{ secrets.TENANT_DOMAINS }}
+          TRADUCTIONS_EN_ATTENTE: /tmp/en-attente/data/message-center
         run: |
           GRAPH_TOKEN=$(az account get-access-token --resource-type ms-graph --query accessToken -o tsv)
           echo "::add-mask::$GRAPH_TOKEN"

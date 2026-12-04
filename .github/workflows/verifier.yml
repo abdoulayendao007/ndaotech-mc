@@ -13,6 +13,8 @@ permissions:
 
 jobs:
   verifier:
+    # La pull request du robot de collecte est déjà vérifiée deux fois dans collect.yml.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.ref != 'collecte/auto'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
