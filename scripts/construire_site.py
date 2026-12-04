@@ -56,7 +56,7 @@ def referencement(langues):
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + "\n".join(entrees) + "\n</urlset>\n", encoding="utf-8")
     (SORTIE / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\n\nSitemap: {URL_SITE}/sitemap.xml\n", encoding="utf-8")
+        f"User-agent: *\nAllow: /\nDisallow: /apercu/\n\nSitemap: {URL_SITE}/sitemap.xml\n", encoding="utf-8")
 
 
 def echapper_ics(texte):

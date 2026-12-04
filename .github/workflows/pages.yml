@@ -1,10 +1,12 @@
 name: Publication du site
 
-# Publie le site bilingue sur GitHub Pages à chaque changement sur main
-# (fusion d'une pull request de collecte, ou modification du site).
+# Publie le site sur GitHub Pages :
+#   - la branche main à la racine (mc.ndaotech.com) ;
+#   - la branche dev dans /apercu/ (mc.ndaotech.com/apercu/), pour voir une modification avant de la fusionner.
+# Les deux versions utilisent les mêmes données : celles de main, déjà vérifiées.
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
     paths:
       - "data/**"
       - "site/**"
@@ -29,16 +31,45 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
+          path: main
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        continue-on-error: true # pas de branche dev : pas d'aperçu
+        with:
+          ref: dev
+          path: dev
           persist-credentials: false
 
       - name: Vérifier les données (3e barrière, avant mise en ligne)
         env:
           TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
           TENANT_DOMAINS: ${{ secrets.TENANT_DOMAINS }}
-        run: python3 scripts/verifier_donnees.py
+        run: python3 main/scripts/verifier_donnees.py
 
-      - name: Construire le site
-        run: python3 scripts/construire_site.py _site
+      - name: Construire le site public (main)
+        run: python3 main/scripts/construire_site.py _site
+
+      - name: Construire l'aperçu (dev)
+        run: |
+          if [ ! -f dev/scripts/construire_site.py ]; then
+            echo "Pas de branche dev : pas d'aperçu."
+            exit 0
+          fi
+          # Code de dev, données de main (vérifiées)
+          rm -rf dev/data && cp -r main/data dev/data
+          python3 dev/scripts/construire_site.py _site/apercu
+          rm -f _site/apercu/robots.txt _site/apercu/sitemap.xml _site/apercu/CNAME
+          # Bandeau visible et page exclue des moteurs de recherche
+          python3 - <<'PY'
+          import pathlib
+          for page in pathlib.Path("_site/apercu").rglob("*.html"):
+              html = page.read_text(encoding="utf-8")
+              html = html.replace("<head>", '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
+              html = html.replace("<body>", '<body>\n<p class="note apercu">Aperçu de la version en développement (branche dev) · Preview of the development version · <a href="/fr/">Site public</a></p>', 1)
+              page.write_text(html, encoding="utf-8")
+          PY
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
