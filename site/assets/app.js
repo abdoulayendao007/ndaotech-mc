@@ -1,7 +1,10 @@
 "use strict";
 (() => {
   const LANGUE = document.documentElement.lang === "en" ? "en" : "fr";
-  const DONNEES = "../data/message-center/";
+  // Chemin vers la racine du site : "../" sur /fr/, "../../" sur /fr/MCxxxx/.
+  const PRINCIPAL = document.querySelector("main");
+  const RACINE = PRINCIPAL && PRINCIPAL.dataset.racine === "../../" ? "../../" : "../";
+  const DONNEES = `${RACINE}data/message-center/`;
   const ID_VALIDE = /^MC\d{1,10}$/;
 
   const T = {
@@ -243,7 +246,8 @@
   }
   const $ = (id) => document.getElementById(id);
 
-  const date = (iso) => (iso ? formatDate.format(new Date(iso)) : "");
+  // En français, le premier du mois s'écrit « 1er ».
+  const date = (iso) => (iso ? formatDate.format(new Date(iso)).replace(/^1 /, LANGUE === "fr" ? "1er " : "1 ") : "");
   const joursAvant = (iso) => Math.ceil((new Date(iso) - new Date(new Date().toISOString().slice(0, 10))) / 864e5);
 
   // Titre dans la langue de la page : traduction française si elle existe, sinon l'original.
@@ -265,7 +269,7 @@
 
     return el("li", { class: `carte theme-${a.theme}` },
       el("div", { class: "carte-tete" },
-        el("span", { class: "identifiant" }, a.id),
+        el("a", { class: "identifiant", href: `${a.id}/` }, a.id),
         etat.vue === "date" && a.produit ? pastille(nomProduit(a.produit), "p-produit") : null,
         a.fiche ? pastille(T.fiche, "p-fiche") : null,
         pastille(T.themes[a.theme] || a.theme, `p-${a.theme}`),
@@ -294,6 +298,12 @@
     bouton.textContent = ouvert ? T.voirDetail : T.masquerDetail;
     zone.hidden = ouvert;
     if (ouvert || zone.dataset.charge || !ID_VALIDE.test(id)) return;
+    await chargerDetail(a, zone);
+  }
+
+  // Texte complet d'une annonce (et sa fiche d'action) dans la zone donnée.
+  async function chargerDetail(a, zone) {
+    const id = a.id;
     zone.dataset.charge = "1";
     zone.append(el("p", { class: "compteur" }, T.chargement));
     try {
@@ -303,7 +313,7 @@
       let fiche = null;
       if (a.fiche) {
         try {
-          const repFiche = await fetch(`../data/fiches/${id}.json`, { cache: "no-cache" });
+          const repFiche = await fetch(`${RACINE}data/fiches/${id}.json`, { cache: "no-cache" });
           if (repFiche.ok) fiche = await repFiche.json();
         } catch (_) { /* la fiche est un plus : on affiche le reste sans elle */ }
       }
@@ -350,11 +360,14 @@
     }
     liste.replaceChildren(...prochaines.map((a) => {
       const j = joursAvant(a.actionRequiredByDateTime);
+      // Toute la carte mène à la page de l'annonce.
       return el("li", { class: j <= 30 ? "proche" : "" },
-        el("time", { datetime: a.actionRequiredByDateTime.slice(0, 10) }, date(a.actionRequiredByDateTime)),
-        el("span", { class: "dans" }, T.dans(j)),
-        el("span", { class: "titre-echeance", lang: titre(a).lang }, titre(a).texte),
-        el("span", { class: "identifiant" }, a.id),
+        el("a", { class: "lien-echeance", href: `${a.id}/` },
+          el("time", { datetime: a.actionRequiredByDateTime.slice(0, 10) }, date(a.actionRequiredByDateTime)),
+          el("span", { class: "dans" }, T.dans(j)),
+          el("span", { class: "titre-echeance", lang: titre(a).lang }, titre(a).texte),
+          el("span", { class: "identifiant" }, a.id),
+        ),
       );
     }));
   }
@@ -432,12 +445,31 @@
     zone.replaceChildren(...ordre.map((p) => groupe(p, parProduit[p.id], ouvrir)));
   }
 
+  // Page d'une annonce (/fr/MCxxxx/) : l'en-tête est déjà dans la page, on charge le texte.
+  async function demarrerAnnonce(id) {
+    const zone = $("detail-annonce");
+    let a = { id };
+    try {
+      const rep = await fetch(`${DONNEES}_index.json`, { cache: "no-cache" });
+      if (rep.ok) {
+        const donnees = await rep.json();
+        a = (Array.isArray(donnees) ? donnees : []).find((x) => x && x.id === id) || a;
+      }
+    } catch (_) { /* on tente quand même le texte de l'annonce */ }
+    await chargerDetail(a, zone);
+  }
+
   async function demarrer() {
+    const annonce = PRINCIPAL && PRINCIPAL.dataset.annonce;
+    if (annonce) {
+      if (ID_VALIDE.test(annonce)) demarrerAnnonce(annonce);
+      return;
+    }
     $("compteur").textContent = T.chargement;
     try {
       const [rep, repProduits] = await Promise.all([
         fetch(`${DONNEES}_index.json`, { cache: "no-cache" }),
-        fetch("../data/produits.json", { cache: "no-cache" }),
+        fetch(`${RACINE}data/produits.json`, { cache: "no-cache" }),
       ]);
       if (!rep.ok || !repProduits.ok) throw new Error(rep.status);
       const donnees = await rep.json();
