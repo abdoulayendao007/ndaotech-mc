@@ -42,6 +42,10 @@
       nAnnonces: (n) => `${n} annonce${n > 1 ? "s" : ""}`,
       nEcheances: (n) => `${n} date${n > 1 ? "s" : ""} limite${n > 1 ? "s" : ""}`,
       colId: "Numéro", colTitre: "Annonce", colProduit: "Produit", colMaj: "Mise à jour",
+      archive: "Archivée",
+      archiveAide: "Microsoft a retiré cette annonce du Centre de messages. Elle reste ici pour référence.",
+      absente: (id) => `${id} n'a pas été publiée pour notre tenant (elle vise peut-être un autre type de tenant, comme Éducation ou Gouvernement). Vous pouvez la consulter dans votre propre centre d'administration :`,
+      ouvrirAdmin: "Ouvrir dans le centre d'administration Microsoft 365",
     },
     en: {
       chargement: "Loading announcements…",
@@ -77,6 +81,10 @@
       nAnnonces: (n) => `${n} announcement${n > 1 ? "s" : ""}`,
       nEcheances: (n) => `${n} deadline${n > 1 ? "s" : ""}`,
       colId: "ID", colTitre: "Announcement", colProduit: "Product", colMaj: "Updated",
+      archive: "Archived",
+      archiveAide: "Microsoft removed this announcement from the Message Center. It stays here for reference.",
+      absente: (id) => `${id} was not published to our tenant (it may target another tenant type, such as Education or Government). You can look it up in your own admin center:`,
+      ouvrirAdmin: "Open in the Microsoft 365 admin center",
     },
   }[LANGUE];
 
@@ -275,6 +283,7 @@
         el("a", { class: "identifiant", href: `${a.id}/` }, a.id),
         etat.vue === "date" && a.produit ? pastille(nomProduit(a.produit), "p-produit") : null,
         a.fiche ? pastille(T.fiche, "p-fiche") : null,
+        a.archive ? pastille(T.archive, "p-archive") : null,
         pastille(T.themes[a.theme] || a.theme, `p-${a.theme}`),
         ...(a.audience || []).map((p) => pastille(T.publics[p] || p, "p-public")),
       ),
@@ -422,7 +431,8 @@
           el("a", { class: "titre-ligne", href: `${a.id}/`, lang: titre(a).lang }, titre(a).texte),
           el("span", { class: "pastilles-ligne" },
             a.fiche ? pastille(T.fiche, "p-fiche") : null,
-            a.theme === "securite" ? pastille(T.themes.securite, "p-securite") : null)),
+            a.theme === "securite" ? pastille(T.themes.securite, "p-securite") : null,
+            a.archive ? pastille(T.archive, "p-archive") : null)),
         el("td", { class: "col-produit" }, a.produit ? nomProduit(a.produit) : ""),
         el("td", { class: "col-echeance" }, echeance
           ? el("span", {},
@@ -462,6 +472,17 @@
 
     const zone = $("liste-annonces");
     if (!resultat.length) {
+      // Recherche d'un numéro MC absent : on explique pourquoi et on renvoie vers le centre d'administration.
+      const numero = $("recherche").value.trim().toUpperCase();
+      if (ID_VALIDE.test(numero) && !etat.annonces.some((a) => a.id === numero)) {
+        zone.replaceChildren(el("div", { class: "note absente" },
+          el("p", {}, T.absente(numero)),
+          el("p", {}, el("a", {
+            href: `https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/${numero}`,
+            rel: "noopener",
+          }, T.ouvrirAdmin))));
+        return;
+      }
       zone.replaceChildren(el("p", { class: "vide" }, T.aucune));
       return;
     }

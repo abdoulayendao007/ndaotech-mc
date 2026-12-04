@@ -256,3 +256,9 @@ a.identifiant:hover, a.identifiant:focus-visible { text-decoration: underline; c
   .col-maj { grid-column: 1 / -1; }
   .etiquette-mobile { display: inline; color: var(--doux); }
 }
+
+/* Annonces archivées et numéro absent */
+.p-archive { background: var(--bord); color: var(--doux); }
+.note.absente { max-width: none; }
+.note.absente p { margin: .3rem 0; }
+.note.archive-page { max-width: none; margin: .6rem 0 0; }

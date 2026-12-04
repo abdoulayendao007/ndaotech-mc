@@ -14,6 +14,7 @@ Tous les messages sont conservés et étiquetés :
   fiche_action  true pour le thème sécurité : une fiche d'action sera rédigée
 Tout message qui déclenche une règle de regles_tenant.py est écarté.
 """
+import datetime
 import json
 import os
 import pathlib
@@ -100,7 +101,9 @@ def main():
     # Garde les traductions existantes : traduire.py ne retraduit que ce qui a changé.
     # Sources : les données publiées (main), puis la collecte en attente de validation
     # (TRADUCTIONS_EN_ATTENTE), plus récente, qui l'emporte.
-    traductions = {}
+    # Les anciennes annonces sont aussi gardées en mémoire : celles que Microsoft retire
+    # du Centre de messages restent publiées, marquées comme archivées.
+    traductions, anciennes = {}, {}
     dossiers = [SORTIE]
     if os.environ.get("TRADUCTIONS_EN_ATTENTE"):
         dossiers.append(pathlib.Path(os.environ["TRADUCTIONS_EN_ATTENTE"]))
@@ -109,13 +112,16 @@ def main():
             if not ID_VALIDE.match(ancien.stem):
                 continue
             try:
-                fr = json.loads(ancien.read_text(encoding="utf-8")).get("fr")
+                contenu = json.loads(ancien.read_text(encoding="utf-8"))
             except ValueError:
-                fr = None
-            if isinstance(fr, dict):
-                traductions[ancien.stem] = fr
+                continue
+            if not isinstance(contenu, dict):
+                continue
+            anciennes[ancien.stem] = contenu
+            if isinstance(contenu.get("fr"), dict):
+                traductions[ancien.stem] = contenu["fr"]
 
-    # On repart de zéro : un message retiré du filtre ou de Microsoft disparaît aussi du dépôt.
+    # On repart de zéro, puis on réécrit les annonces reçues et les archivées.
     shutil.rmtree(SORTIE, ignore_errors=True)
     SORTIE.mkdir(parents=True)
     gardes, ecartes = [], 0
@@ -138,6 +144,27 @@ def main():
         )
         gardes.append(propre)
 
+    # Annonces retirées par Microsoft : gardées, marquées comme archivées, et revérifiées
+    # (une règle ou une exclusion ajoutée depuis s'applique aussi à elles).
+    recues = {m["id"] for m in gardes}
+    aujourd_hui = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+    archivees = 0
+    for ident, ancienne in sorted(anciennes.items()):
+        if ident in recues or ident in config["exclure_ids"] or ancienne.get("id") != ident:
+            continue
+        propre = {k: ancienne.get(k) for k in CHAMPS + ["body", "theme", "audience", "fiche_action", "fr"]
+                  if k in ancienne}
+        propre["archive"] = True
+        propre["archive_depuis"] = ancienne.get("archive_depuis") or aujourd_hui
+        if problemes(json.dumps(propre, ensure_ascii=False), marqueurs):
+            ecartes += 1
+            continue
+        (SORTIE / f"{ident}.json").write_text(
+            json.dumps(propre, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        gardes.append(propre)
+        archivees += 1
+
     index = sorted(
         (
             {
@@ -150,6 +177,7 @@ def main():
                 "fiche_action": m["fiche_action"],
                 "actionRequiredByDateTime": m["actionRequiredByDateTime"],
                 "lastModifiedDateTime": m["lastModifiedDateTime"],
+                **({"archive": True} if m.get("archive") else {}),
             }
             for m in gardes
         ),
@@ -161,9 +189,9 @@ def main():
     )
 
     # Journaux publics : uniquement des compteurs, jamais d'ID ni de contenu écarté.
-    securite = sum(m["fiche_action"] for m in gardes)
-    print(f"{len(messages)} messages reçus, {len(gardes)} conservés dont {securite} en sécurité, "
-          f"{ecartes} écartés par les règles de protection.")
+    securite = sum(bool(m.get("fiche_action")) for m in gardes)
+    print(f"{len(messages)} messages reçus, {len(gardes)} conservés dont {securite} en sécurité "
+          f"et {archivees} archivés, {ecartes} écartés par les règles de protection.")
 
 
 if __name__ == "__main__":
