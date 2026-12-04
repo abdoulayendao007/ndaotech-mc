@@ -26,5 +26,11 @@
   "audience": [
     "admins"
   ],
-  "fiche_action": false
+  "fiche_action": false,
+  "fr": {
+    "title": "Modifications des métadonnées de l’URL du logo du site dans SharePoint résultats de recherche",
+    "body": "<p><b>[Quoi et pourquoi :]</b></p><p>Nous modifions la façon dont les URL de SharePoint logo de site sont maintenues dans les métadonnées de recherche afin d’améliorer l’efficacité et la fiabilité de l’indexation des recherches.</p><p>Dorénavant, les modifications de l’URL du logo d’un site SharePoint ne mettront plus automatiquement à jour la propriété SiteLogoUrl sur les fichiers individuels et autres éléments de ce site.</p><p><b>[Calendrier de déploiement :]</b></p><p>Disponibilité générale (mondiale) : Nous commencerons le déploiement au début décembre 2026 et nous prévoyons être complétés d’ici début mars 2027.</p><p><b>[Impact sur votre organisation :]</b></p><p>La propriété SiteLogoUrl continuera d’être conservée pour SharePoint sites. Les éléments individuels peuvent conserver une valeur SiteLogoUrl précédemment indexée, même après que le logo du site ait changé. Les applications ou solutions personnalisées qui récupèrent cette propriété à partir d’éléments individuels via des API de recherche peuvent recevoir une valeur obsolète.</p><p><b>[Action requise/Recommandations :]</b></p><p>Dans le cas peu probable où votre organisation utilise la propriété SiteLogoUrl à partir de résultats de recherche individuels, nous recommandons plutôt de récupérer le logo du site actuel directement à partir du site SharePoint associé. Aucune action n’est requise si votre organisation ne s’appuie pas sur cette propriété.</p><p><b>[Considérations de conformité :]</b></p><p>Aucune considération de conformité identifiée. Révisez selon les besoins de votre organisation.</p>",
+    "empreinte": "ac8b56db7437e189579fab20c65ebd5eb8ffe53f3a288cac34ee1acd6b2753ec",
+    "source": "Azure AI Translator"
+  }
 }

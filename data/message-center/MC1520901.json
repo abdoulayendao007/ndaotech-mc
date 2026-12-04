@@ -27,5 +27,11 @@
   "audience": [
     "admins"
   ],
-  "fiche_action": false
+  "fiche_action": false,
+  "fr": {
+    "title": "(Mise à jour) Insight Agent V2 Frontier",
+    "body": "<p>Mis à jour le 30 novembre 2026 : Nous avons mis à jour le contenu.&nbsp;</p><p><b>Insights, l’utilisation de l’agent : l’analyse et les commentaires sont maintenant généralement disponibles&nbsp;</b></p><p></p><p>Insights Agent permet aux propriétaires d’agents d’examiner les évaluations et commentaires partagés en faveur d’un « pouce en l’air » et du pouce vers le bas pour comprendre ce qui fonctionne et identifier les points d’amélioration.&nbsp;</p><p></p><p>Il offre également <b>des analyses d’usage</b>, permettant aux propriétaires d’agents, aux administrateurs TI et aux parties prenantes d’affaires de poser directement des questions sur les utilisateurs actifs, les tendances, la croissance, les comparaisons et la fonctionnalité fixe directement dans Microsoft 365 Copilot Chat.&nbsp;</p><p></p><p>Pour commencer, ouvrez Microsoft 365 Copilot Chat, recherchez <b>Insights Agent</b> dans le sélecteur d’agents, puis sélectionnez <b>Ajouter</b>. L’aperçu<b> d’Insights Agent V2 (Frontier) </b>a été retiré du service et n’est plus disponible.&nbsp;</p><p></p><p><b>Action administrative requise :</b>&nbsp;</p><p>Dans le centre d’administration Microsoft 365, activez <b>les paramètres des agents &gt; &gt; le partage des commentaires des agents</b> pour permettre le partage des commentaires avec les propriétaires d’agents au sein de votre locataire.</p>",
+    "empreinte": "acc97cffa2731b53adf7d45124f5269d8391ba6bdc37d4fbe15acb3832016a7c",
+    "source": "Azure AI Translator"
+  }
 }
