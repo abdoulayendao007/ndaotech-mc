@@ -68,7 +68,7 @@
   // Mémorise le choix de langue (stockage local optionnel : ignoré s'il est indisponible).
   document.querySelectorAll("[data-langue]").forEach((lien) => {
     lien.addEventListener("click", () => {
-      try { localStorage.setItem("radar365-langue", lien.dataset.langue); } catch (_) { /* rien */ }
+      try { localStorage.setItem("ndaotech-mc-langue", lien.dataset.langue); } catch (_) { /* rien */ }
     });
   });
 

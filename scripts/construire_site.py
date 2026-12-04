@@ -21,11 +21,11 @@ RACINE = pathlib.Path(__file__).resolve().parent.parent
 SITE = RACINE / "site"
 SORTIE = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else RACINE / "_site"
 ID_VALIDE = re.compile(r"^MC\d{1,10}$")
-URL_SITE = "https://abdoulayendao007.github.io/radar365"
+URL_SITE = "https://mc.ndaotech.com"
 
 ICS_TEXTES = {
-    "fr": {"nom": "Radar 365 : dates limites Microsoft 365", "prefixe": "Date limite", "voir": "Détails"},
-    "en": {"nom": "Radar 365: Microsoft 365 deadlines", "prefixe": "Deadline", "voir": "Details"},
+    "fr": {"nom": "NdaoTech MC : dates limites Microsoft 365", "prefixe": "Date limite", "voir": "Détails"},
+    "en": {"nom": "NdaoTech MC: Microsoft 365 deadlines", "prefixe": "Deadline", "voir": "Details"},
 }
 
 
@@ -69,7 +69,7 @@ def calendriers(annonces):
     horodatage = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     for langue, t in ICS_TEXTES.items():
         lignes = [
-            "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Radar 365//FR-EN//",
+            "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NdaoTech MC//FR-EN//",
             "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
             f"X-WR-CALNAME:{echapper_ics(t['nom'])}", "REFRESH-INTERVAL;VALUE=DURATION:P1D",
         ]
@@ -81,7 +81,7 @@ def calendriers(annonces):
             lien = f"{URL_SITE}/{langue}/"
             lignes += [
                 "BEGIN:VEVENT",
-                f"UID:{a['id']}@radar365",
+                f"UID:{a['id']}@mc.ndaotech.com",
                 f"DTSTAMP:{horodatage}",
                 f"DTSTART;VALUE=DATE:{jour:%Y%m%d}",
                 f"DTEND;VALUE=DATE:{jour + datetime.timedelta(days=1):%Y%m%d}",
