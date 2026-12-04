@@ -1,0 +1,13 @@
+{
+  "commande": "# Lecture seule. Module : Microsoft.Graph\nConnect-MgGraph -Scopes \"Policy.Read.All\"\n\n# Stratégies d'accès conditionnel qui utilisent encore un contrôle personnalisé\nGet-MgIdentityConditionalAccessPolicy -All |\n  Where-Object { $_.GrantControls.CustomAuthenticationFactors } |\n  Select-Object DisplayName, State,\n    @{ n = \"ControlesPersonnalises\"; e = { $_.GrantControls.CustomAuthenticationFactors -join \", \" } } |\n  Format-Table -AutoSize",
+  "fr": {
+    "resume": "Les contrôles personnalisés (Custom Controls) de l'accès conditionnel, qui servaient à brancher une MFA tierce comme Duo ou RSA, seront retirés en mai 2027. Depuis septembre 2026, on ne peut déjà plus les créer ni les modifier. Il faut passer à la MFA externe (External MFA), la nouvelle intégration standard.",
+    "verifier": "Cette commande, en lecture seule, liste les stratégies d'accès conditionnel qui utilisent encore un contrôle personnalisé, avec leur état (activée, désactivée ou en mode rapport seulement). Si elle ne renvoie rien, vous n'êtes pas concerné.",
+    "conseil": "Si une stratégie ressort, contactez votre fournisseur de MFA tierce pour obtenir sa configuration External MFA. Ajoutez-le comme méthode d'authentification externe, remplacez le contrôle personnalisé par « Exiger l'authentification multifacteur » dans la stratégie, puis testez avec un compte pilote avant de basculer tout le monde. Ne supprimez le contrôle personnalisé qu'une fois la nouvelle méthode validée."
+  },
+  "en": {
+    "resume": "Conditional Access Custom Controls, used to plug in a third-party MFA such as Duo or RSA, will be retired in May 2027. Since September 2026, they can no longer be created or edited. You need to move to External MFA, the new standard integration.",
+    "verifier": "This read-only command lists the Conditional Access policies that still use a custom control, with their state (enabled, disabled or report-only). If it returns nothing, you are not affected.",
+    "conseil": "If a policy shows up, ask your third-party MFA vendor for its External MFA setup. Add it as an external authentication method, replace the custom control with \"Require multifactor authentication\" in the policy, then test with a pilot account before switching everyone. Remove the custom control only once the new method is validated."
+  }
+}
