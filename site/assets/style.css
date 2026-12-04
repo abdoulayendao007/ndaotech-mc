@@ -217,3 +217,48 @@ a.identifiant:hover, a.identifiant:focus-visible { text-decoration: underline; c
 /* Introduction sur toute la largeur */
 .intro .accroche { max-width: none; }
 .intro .note { max-width: none; }
+
+/* Vue liste compacte */
+.tableau-conteneur { background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); overflow: hidden; }
+.tableau-annonces { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.tableau-annonces th { text-align: left; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--doux); font-weight: 600; padding: .65rem .8rem; border-bottom: 1px solid var(--bord); background: var(--fond); }
+.tableau-annonces td { padding: .6rem .8rem; border-bottom: 1px solid var(--bord); vertical-align: top; }
+.tableau-annonces tbody tr:last-child td { border-bottom: 0; }
+.tableau-annonces tbody tr:hover { background: var(--general-fond); }
+.tableau-annonces tr.theme-securite td.col-id { box-shadow: inset 3px 0 0 var(--securite); }
+.col-id, .col-echeance, .col-maj { white-space: nowrap; }
+.col-produit { color: var(--doux); white-space: nowrap; }
+.col-maj { color: var(--doux); }
+.titre-ligne { color: var(--texte); text-decoration: none; font-weight: 500; }
+.titre-ligne:hover, .titre-ligne:focus-visible { color: var(--accent); text-decoration: underline; }
+.pastilles-ligne { display: inline-flex; gap: .3rem; margin-left: .45rem; vertical-align: middle; }
+.pastilles-ligne:empty { display: none; }
+.tableau-annonces .echeance { color: var(--echeance); font-weight: 600; }
+.tableau-annonces .echeance.passee { color: var(--doux); text-decoration: line-through; font-weight: 400; }
+.tableau-annonces .sans { color: var(--bord); }
+
+.etiquette-mobile { display: none; }
+
+/* Sur téléphone : chaque ligne devient un bloc */
+@media (max-width: 760px) {
+  .tableau-annonces thead { display: none; }
+  .tableau-annonces, .tableau-annonces tbody, .tableau-annonces tr, .tableau-annonces td { display: block; }
+  .tableau-annonces tr { padding: .7rem .85rem; border-bottom: 1px solid var(--bord); display: grid; grid-template-columns: auto 1fr; gap: .15rem .6rem; }
+  .tableau-annonces td { padding: 0; border: 0; }
+  .tableau-annonces tr.theme-securite td.col-id { box-shadow: none; }
+  .tableau-annonces tr.theme-securite { box-shadow: inset 3px 0 0 var(--securite); }
+  .col-titre { grid-column: 1 / -1; order: -1; }
+  .col-id { font-size: .8rem; }
+  .col-produit, .col-maj { font-size: .82rem; }
+  .tableau-annonces .col-produit { white-space: normal; }
+  .col-echeance { font-size: .85rem; grid-column: 1 / -1; }
+  .col-echeance:has(.sans) { display: none; }
+  .col-maj { grid-column: 1 / -1; }
+  .etiquette-mobile { display: inline; color: var(--doux); }
+}
+
+/* Annonces archivées et numéro absent */
+.p-archive { background: var(--bord); color: var(--doux); }
+.note.absente { max-width: none; }
+.note.absente p { margin: .3rem 0; }
+.note.archive-page { max-width: none; margin: .6rem 0 0; }

@@ -175,6 +175,8 @@ TEXTES_ANNONCE = {
         "themes": {"securite": "Sécurité", "general": "Général"},
         "publics": {"admins": "Admins", "utilisateurs": "Utilisateurs"},
         "fiche": "Fiche d'action",
+        "archive": "Archivée",
+        "archive_aide": "Microsoft a retiré cette annonce du Centre de messages. Elle reste ici pour référence.",
         "date_limite": "Date limite", "date_passee": "Date limite dépassée", "mis_a_jour": "Mis à jour le",
         "ouvrir_admin": "Ouvrir dans le centre d'administration Microsoft 365",
         "flux_titre": "NdaoTech MC : annonces Microsoft 365",
@@ -188,6 +190,8 @@ TEXTES_ANNONCE = {
         "themes": {"securite": "Security", "general": "General"},
         "publics": {"admins": "Admins", "utilisateurs": "Users"},
         "fiche": "Action sheet",
+        "archive": "Archived",
+        "archive_aide": "Microsoft removed this announcement from the Message Center. It stays here for reference.",
         "date_limite": "Deadline", "date_passee": "Deadline passed", "mis_a_jour": "Updated",
         "ouvrir_admin": "Open in the Microsoft 365 admin center",
         "flux_titre": "NdaoTech MC: Microsoft 365 announcements",
@@ -251,6 +255,8 @@ def entete_annonce(a, langue):
     pastilles = []
     if a.get("fiche"):
         pastilles.append(f'<span class="pastille p-fiche">{e(t["fiche"])}</span>')
+    if a.get("archive"):
+        pastilles.append(f'<span class="pastille p-archive">{e(t["archive"])}</span>')
     theme = a.get("theme", "general")
     pastilles.append(f'<span class="pastille p-{e(theme)}">{e(t["themes"].get(theme, theme))}</span>')
     pastilles += [f'<span class="pastille p-public">{e(t["publics"].get(p, p))}</span>' for p in a.get("audience") or []]
@@ -269,7 +275,8 @@ def entete_annonce(a, langue):
     return (f'    <div class="carte-tete"><span class="identifiant">{e(a["id"])}</span>{"".join(pastilles)}</div>\n'
             f'    <h1 lang="{lang_titre}">{e(titre_annonce(a, langue))}</h1>\n'
             f'    <p class="meta">{e(meta)}</p>\n'
-            f'    <p class="dates">{" · ".join(dates)}</p>')
+            f'    <p class="dates">{" · ".join(dates)}</p>'
+            + (f'\n    <p class="note archive-page">{e(t["archive_aide"])}</p>' if a.get("archive") else ""))
 
 
 def pages_annonces(langues, annonces, source):

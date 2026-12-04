@@ -33,7 +33,8 @@
     "slogan": "La veille du Centre de messages Microsoft 365",
     "og_locale": "fr_CA",
     "flux": "Flux RSS",
-    "theme_bouton": "Mode jour ou nuit"
+    "theme_bouton": "Mode jour ou nuit",
+    "vue_liste": "Liste"
   },
   "en": {
     "titre_page": "NdaoTech MC · Microsoft 365 Message Center, simplified",
@@ -69,6 +70,7 @@
     "slogan": "Microsoft 365 Message Center, simplified",
     "og_locale": "en_CA",
     "flux": "RSS feed",
-    "theme_bouton": "Light or dark mode"
+    "theme_bouton": "Light or dark mode",
+    "vue_liste": "List"
   }
 }
