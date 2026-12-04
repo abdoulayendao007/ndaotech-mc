@@ -88,7 +88,8 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write # pousser la branche de collecte
-      pull-requests: write # ouvrir la pull request de validation
+      pull-requests: write # ouvrir et fusionner la pull request de collecte
+      actions: write # relancer la publication du site après la fusion
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -120,8 +121,20 @@ jobs:
           git switch -c "$BRANCHE"
           git commit -m "Collecte du Centre de messages du $(date -u +%F)"
           git push --force origin "$BRANCHE"
-          if [ -z "$(gh pr list --head "$BRANCHE" --state open --json number -q '.[].number')" ]; then
+          PR=$(gh pr list --head "$BRANCHE" --state open --json number -q '.[].number')
+          if [ -z "$PR" ]; then
             gh pr create --base main --head "$BRANCHE" \
-              --title "Nouvelles annonces à valider" \
-              --body "Collecte automatique, vérifiée deux fois avant publication. Relire avant de fusionner."
+              --title "Nouvelles annonces" \
+              --body "Collecte automatique, vérifiée deux fois avant publication. Fusionnée automatiquement."
+            PR=$(gh pr list --head "$BRANCHE" --state open --json number -q '.[].number')
+          fi
+
+          # Fusion automatique : les données ont passé les vérifications ci-dessus.
+          # En cas d'échec, la pull request reste ouverte pour une fusion manuelle.
+          if gh pr merge "$PR" --squash --subject "Collecte du Centre de messages du $(date -u +%F)"; then
+            # Une fusion faite par le jeton du workflow ne déclenche pas les autres
+            # workflows : on relance la publication explicitement.
+            gh workflow run pages.yml --ref main
+          else
+            echo "::warning::Fusion automatique impossible, pull request #$PR laissée ouverte."
           fi
