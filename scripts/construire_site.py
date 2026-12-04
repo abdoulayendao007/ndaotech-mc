@@ -8,9 +8,13 @@
   _site/data/message-center/  annonces (copiées depuis data/)
   _site/calendrier-fr.ics     dates limites, en français
   _site/calendrier-en.ics     dates limites, en anglais
+  _site/fr/MCxxxx/index.html  une page par annonce (et /en/MCxxxx/)
+  _site/fr/flux.xml           flux RSS des annonces (et /en/flux.xml)
 """
 import datetime
+import email.utils
 import html
+import html.parser
 import json
 import pathlib
 import re
@@ -44,13 +48,17 @@ def pages(langues):
         (dossier / "index.html").write_text(page, encoding="utf-8")
 
 
-def referencement(langues):
+def referencement(langues, annonces):
     """sitemap.xml et robots.txt, pour les moteurs de recherche."""
     entrees = []
-    for langue in langues:
-        alternatives = "".join(
-            f'\n    <xhtml:link rel="alternate" hreflang="{autre}" href="{URL_SITE}/{autre}/"/>' for autre in langues)
-        entrees.append(f"  <url>\n    <loc>{URL_SITE}/{langue}/</loc>{alternatives}\n    <changefreq>daily</changefreq>\n  </url>")
+    chemins = [("", None)] + [(f"{a['id']}/", a.get("lastModifiedDateTime")) for a in annonces]
+    for chemin, modifie in chemins:
+        for langue in langues:
+            alternatives = "".join(
+                f'\n    <xhtml:link rel="alternate" hreflang="{autre}" href="{URL_SITE}/{autre}/{chemin}"/>'
+                for autre in langues)
+            date_modif = f"\n    <lastmod>{modifie[:10]}</lastmod>" if modifie else "\n    <changefreq>daily</changefreq>"
+            entrees.append(f"  <url>\n    <loc>{URL_SITE}/{langue}/{chemin}</loc>{alternatives}{date_modif}\n  </url>")
     (SORTIE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
@@ -93,7 +101,7 @@ def calendriers(annonces):
             if not limite:
                 continue
             jour = datetime.date.fromisoformat(limite[:10])
-            lien = f"{URL_SITE}/{langue}/"
+            lien = f"{URL_SITE}/{langue}/{a['id']}/"
             lignes += [
                 "BEGIN:VEVENT",
                 f"UID:{a['id']}@mc.ndaotech.com",
@@ -156,6 +164,182 @@ def fiches(annonces):
                 a["fiche"] = True
 
 
+# ---------- Pages par annonce et flux RSS ----------
+
+TEXTES_ANNONCE = {
+    "fr": {
+        "mois": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+                 "septembre", "octobre", "novembre", "décembre"],
+        "categories": {"planForChange": "Planifier un changement",
+                       "preventOrFixIssue": "Prévenir ou corriger un problème", "stayInformed": "Pour information"},
+        "themes": {"securite": "Sécurité", "general": "Général"},
+        "publics": {"admins": "Admins", "utilisateurs": "Utilisateurs"},
+        "fiche": "Fiche d'action",
+        "date_limite": "Date limite", "date_passee": "Date limite dépassée", "mis_a_jour": "Mis à jour le",
+        "ouvrir_admin": "Ouvrir dans le centre d'administration Microsoft 365",
+        "flux_titre": "NdaoTech MC : annonces Microsoft 365",
+        "flux_description": "Les dernières annonces du Centre de messages Microsoft 365, traduites en français.",
+    },
+    "en": {
+        "mois": ["January", "February", "March", "April", "May", "June", "July", "August",
+                 "September", "October", "November", "December"],
+        "categories": {"planForChange": "Plan for change",
+                       "preventOrFixIssue": "Prevent or fix issue", "stayInformed": "Stay informed"},
+        "themes": {"securite": "Security", "general": "General"},
+        "publics": {"admins": "Admins", "utilisateurs": "Users"},
+        "fiche": "Action sheet",
+        "date_limite": "Deadline", "date_passee": "Deadline passed", "mis_a_jour": "Updated",
+        "ouvrir_admin": "Open in the Microsoft 365 admin center",
+        "flux_titre": "NdaoTech MC: Microsoft 365 announcements",
+        "flux_description": "The latest Microsoft 365 Message Center announcements.",
+    },
+}
+NB_FLUX = 50
+
+
+class _Texte(html.parser.HTMLParser):
+    """Extrait le texte brut d'un HTML (pour la description), sans jamais le réinjecter comme HTML."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.morceaux = []
+
+    def handle_data(self, data):
+        self.morceaux.append(data)
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("p", "br", "li", "div"):
+            self.morceaux.append(" ")
+
+
+def texte_brut(fragment):
+    lecteur = _Texte()
+    lecteur.feed(fragment or "")
+    texte = " ".join(lecteur.morceaux)
+    texte = re.sub(r"\[[^\]]{1,60}\]", " ", texte)  # titres de section entre crochets
+    return re.sub(r"\s+", " ", texte).strip()
+
+
+def couper(texte, longueur=200):
+    if len(texte) <= longueur:
+        return texte
+    return texte[:longueur].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def titre_annonce(a, langue):
+    return a.get("title_fr") if langue == "fr" and a.get("title_fr") else a.get("title") or a["id"]
+
+
+def description_annonce(message, langue):
+    if langue == "fr" and (message.get("fr") or {}).get("body"):
+        return couper(texte_brut(message["fr"]["body"]))
+    resume = next((d.get("value") for d in message.get("details") or [] if d.get("name") == "Summary"), "")
+    return couper(re.sub(r"\s+", " ", str(resume)).strip() or texte_brut(message.get("body")))
+
+
+def date_lisible(iso, langue):
+    d = datetime.date.fromisoformat(iso[:10])
+    mois = TEXTES_ANNONCE[langue]["mois"][d.month - 1]
+    if langue == "fr":
+        return f"{'1er' if d.day == 1 else d.day} {mois} {d.year}"
+    return f"{mois} {d.day}, {d.year}"
+
+
+def entete_annonce(a, langue):
+    t = TEXTES_ANNONCE[langue]
+    e = html.escape
+    pastilles = []
+    if a.get("fiche"):
+        pastilles.append(f'<span class="pastille p-fiche">{e(t["fiche"])}</span>')
+    theme = a.get("theme", "general")
+    pastilles.append(f'<span class="pastille p-{e(theme)}">{e(t["themes"].get(theme, theme))}</span>')
+    pastilles += [f'<span class="pastille p-public">{e(t["publics"].get(p, p))}</span>' for p in a.get("audience") or []]
+    meta = " · ".join(a.get("services") or [])
+    if a.get("category"):
+        meta += f" · {t['categories'].get(a['category'], a['category'])}"
+    dates = []
+    limite = a.get("actionRequiredByDateTime")
+    if limite:
+        passee = limite[:10] < datetime.date.today().isoformat()
+        dates.append(f'<strong class="echeance{" passee" if passee else ""}">'
+                     f'{e(t["date_passee"] if passee else t["date_limite"])} : {e(date_lisible(limite, langue))}</strong>')
+    if a.get("lastModifiedDateTime"):
+        dates.append(e(f"{t['mis_a_jour']} {date_lisible(a['lastModifiedDateTime'], langue)}"))
+    lang_titre = "fr" if langue == "fr" and a.get("title_fr") else "en"
+    return (f'    <div class="carte-tete"><span class="identifiant">{e(a["id"])}</span>{"".join(pastilles)}</div>\n'
+            f'    <h1 lang="{lang_titre}">{e(titre_annonce(a, langue))}</h1>\n'
+            f'    <p class="meta">{e(meta)}</p>\n'
+            f'    <p class="dates">{" · ".join(dates)}</p>')
+
+
+def pages_annonces(langues, annonces, source):
+    modele = (SITE / "annonce.html").read_text(encoding="utf-8")
+    descriptions = {}
+    for a in annonces:
+        message = json.loads((source / f"{a['id']}.json").read_text(encoding="utf-8"))
+        for langue, textes in langues.items():
+            description = description_annonce(message, langue)
+            descriptions[(a["id"], langue)] = description
+            url = f"{URL_SITE}/{langue}/{a['id']}/"
+            valeurs = {k: (v if k.startswith("courant_") else html.escape(v)) for k, v in textes.items()}
+            valeurs.update({
+                "lang": langue, "id": a["id"], "url_site": URL_SITE, "url": url,
+                "url_fr": f"{URL_SITE}/fr/{a['id']}/", "url_en": f"{URL_SITE}/en/{a['id']}/",
+                "titre": html.escape(titre_annonce(a, langue)), "description": html.escape(description),
+                "theme": html.escape(a.get("theme", "general")), "modifie": html.escape(a.get("lastModifiedDateTime") or ""),
+                "ouvrir_admin": html.escape(TEXTES_ANNONCE[langue]["ouvrir_admin"]),
+                "entete": entete_annonce(a, langue),
+            })
+            # Un seul passage : un texte de Microsoft contenant {{...}} n'est jamais réinterprété.
+            manquants = set()
+
+            def remplacer(m):
+                if m.group(1) not in valeurs:
+                    manquants.add(m.group(1))
+                    return m.group(0)
+                return valeurs[m.group(1)]
+
+            page = re.sub(r"\{\{([a-z_]+)\}\}", remplacer, modele)
+            if manquants:
+                sys.exit(f"Texte manquant pour les pages d'annonce ({langue}) : {', '.join(sorted(manquants))}")
+            dossier = SORTIE / langue / a["id"]
+            dossier.mkdir(parents=True, exist_ok=True)
+            (dossier / "index.html").write_text(page, encoding="utf-8")
+    return descriptions
+
+
+def flux_rss(langues, annonces, descriptions):
+    """Flux RSS par langue : les dernières annonces modifiées. Une mise à jour d'annonce y réapparaît."""
+    recentes = sorted((a for a in annonces if a.get("lastModifiedDateTime")),
+                      key=lambda a: a["lastModifiedDateTime"], reverse=True)[:NB_FLUX]
+    e = html.escape
+    for langue in langues:
+        t = TEXTES_ANNONCE[langue]
+        items = []
+        for a in recentes:
+            modifie = datetime.datetime.fromisoformat(a["lastModifiedDateTime"].replace("Z", "+00:00"))
+            url = f"{URL_SITE}/{langue}/{a['id']}/"
+            items.append(
+                "    <item>\n"
+                f"      <title>{e(a['id'] + ' · ' + titre_annonce(a, langue))}</title>\n"
+                f"      <link>{url}</link>\n"
+                f'      <guid isPermaLink="false">{e(a["id"] + "@" + a["lastModifiedDateTime"])}</guid>\n'
+                f"      <pubDate>{email.utils.format_datetime(modifie)}</pubDate>\n"
+                f"      <description>{e(descriptions.get((a['id'], langue), ''))}</description>\n"
+                "    </item>")
+        lien_flux = f"{URL_SITE}/{langue}/flux.xml"
+        (SORTIE / langue / "flux.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n'
+            f"    <title>{e(t['flux_titre'])}</title>\n"
+            f"    <link>{URL_SITE}/{langue}/</link>\n"
+            f"    <description>{e(t['flux_description'])}</description>\n"
+            f"    <language>{'fr-CA' if langue == 'fr' else 'en-CA'}</language>\n"
+            f'    <atom:link href="{lien_flux}" rel="self" type="application/rss+xml"/>\n'
+            "    <ttl>360</ttl>\n"
+            + "\n".join(items) + "\n  </channel>\n</rss>\n", encoding="utf-8")
+
+
 def main():
     shutil.rmtree(SORTIE, ignore_errors=True)
     SORTIE.mkdir(parents=True)
@@ -165,7 +349,6 @@ def main():
 
     langues = json.loads((SITE / "langues.json").read_text(encoding="utf-8"))
     pages(langues)
-    referencement(langues)
 
     source = RACINE / "data" / "message-center"
     index = json.loads((source / "_index.json").read_text(encoding="utf-8"))
@@ -179,6 +362,9 @@ def main():
     for a in annonces:
         shutil.copy(source / f"{a['id']}.json", cible / f"{a['id']}.json")
     calendriers(annonces)
+    descriptions = pages_annonces(langues, annonces, source)
+    flux_rss(langues, annonces, descriptions)
+    referencement(langues, annonces)
 
     avec_date = sum(1 for a in annonces if a.get("actionRequiredByDateTime"))
     repartition = {}

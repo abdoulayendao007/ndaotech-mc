@@ -22,6 +22,7 @@
 <meta property="og:image:alt" content="{{titre_page}}">
 <meta property="og:locale" content="{{og_locale}}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="{{flux}}" href="flux.xml">
 <link rel="alternate" type="text/calendar" title="{{calendrier}}" href="../calendrier-{{lang}}.ics">
 <link rel="icon" href="../assets/radar.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -53,7 +54,10 @@
   <section class="echeances" aria-labelledby="titre-echeances">
     <div class="section-tete">
       <h2 id="titre-echeances">{{prochaines_echeances}}</h2>
-      <a class="bouton-secondaire" href="../calendrier-{{lang}}.ics" download>{{ajouter_calendrier}}</a>
+      <div class="boutons-tete">
+        <a class="bouton-secondaire" href="../calendrier-{{lang}}.ics" download>{{ajouter_calendrier}}</a>
+        <a class="bouton-secondaire" href="flux.xml">{{flux}}</a>
+      </div>
     </div>
     <ol id="liste-echeances" class="liste-echeances"></ol>
   </section>
@@ -101,7 +105,7 @@
 <footer class="pied">
   <p>{{pied_auteur}}</p>
   <p>{{pied_source}}</p>
-  <p><a href="https://github.com/abdoulayendao007/ndaotech-mc" rel="noopener">GitHub</a> · <a href="../calendrier-{{lang}}.ics">{{calendrier}}</a></p>
+  <p><a href="https://github.com/abdoulayendao007/ndaotech-mc" rel="noopener">GitHub</a> · <a href="../calendrier-{{lang}}.ics">{{calendrier}}</a> · <a href="flux.xml">{{flux}}</a></p>
 </footer>
 <noscript><p class="note">{{noscript}}</p></noscript>
 </body>

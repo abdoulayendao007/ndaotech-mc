@@ -163,3 +163,18 @@ input:focus-visible, select:focus-visible, a:focus-visible, button:focus-visible
 .copier { position: absolute; top: .45rem; right: .6rem; font-size: .8rem; }
 .auteur-fiche { font-size: .8rem !important; color: var(--doux); margin-top: .6rem !important; }
 .note.apercu { max-width: none; margin: 0; border-radius: 0; text-align: center; background: var(--echeance-fond); border-left: 0; border-bottom: 2px solid var(--echeance); color: var(--texte); }
+
+/* Liens vers la page d'une annonce */
+a.identifiant { text-decoration: none; }
+a.identifiant:hover, a.identifiant:focus-visible { text-decoration: underline; color: var(--accent); }
+a.titre-echeance { color: inherit; text-decoration: none; }
+a.titre-echeance:hover, a.titre-echeance:focus-visible { text-decoration: underline; }
+.boutons-tete { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* Page d'une annonce */
+.retour { margin: 1.5rem 0 .8rem; font-size: .92rem; }
+.retour a { text-decoration: none; }
+.page-annonce { margin-bottom: 2rem; }
+.page-annonce h1 { font-size: clamp(1.25rem, 3vw, 1.6rem); margin: .5rem 0 .4rem; line-height: 1.3; }
+.page-annonce .detail { margin-top: 1rem; }
+.lien-admin { margin-top: 1.2rem; font-size: .9rem; }
