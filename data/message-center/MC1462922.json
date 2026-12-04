@@ -26,5 +26,11 @@
   "audience": [
     "admins"
   ],
-  "fiche_action": false
+  "fiche_action": false,
+  "fr": {
+    "title": "Application d’administration mise hors service en Teams, Outlook et Microsoft365.com",
+    "body": "<p>[Quoi et pourquoi :]</p><p>L’application Admin est une application conçue pour aider les très petites entreprises à gérer directement les tâches administratives en Teams, Outlook et Microsoft365.com.&nbsp; À partir d’octobre 2026, l’application Admin ne sera plus prise en charge ni disponible.</p><p>[Calendrier de déploiement :]</p><p>Nous commencerons le déploiement à la mi-août 2026 et nous prévoyons de nous achever d’ici la mi-octobre 2026.</p><p>[Impact sur votre organisation :]</p><p></p><p></p><ul><li>Qui est affecté? <ul><li>Administrateurs utilisant <a href=\"https://aka.ms/TeamsClientAdminApp\">l’application Admin</a> dans Teams, Outlook ou Microsoft365.com</li></ul></li><li>Que va-t-il arriver? <ul><li>À partir d’août 2026, l’application Admin ne sera plus préépinglée ni préinstallée dans Teams pour les nouveaux administrateurs de très petites entreprises. Les administrateurs pourront toujours accéder à l’application si elle est installée dans Teams.&nbsp; </li><li>À partir d’octobre 2026, l’application Admin ne sera plus prise en charge ni disponible pour les clients en Teams, Outlookou Microsoft365.com.</li></ul></li></ul><p></p><p>[Action requise / Recommandations :]</p><p></p><p></p><ul><li>Les administrateurs peuvent continuer d’utiliser le Centre d’administration Microsoft et Teams Centre d’administration pour gérer leurs environnements Teams . </li><li>Les administrateurs peuvent également utiliser <a href=\"https://learn.microsoft.com/en-gb/microsoft-365/copilot/copilot-ai-admin-agent\">l’Agent d’administration Microsoft 365</a> pour les aider dans les tâches administratives</li></ul><p></p>",
+    "empreinte": "ba217260a62e5b32cbc4c8ef7a21ccf70d6c4ba1c7e76985897d8dfb9c3a8179",
+    "source": "Azure AI Translator"
+  }
 }
