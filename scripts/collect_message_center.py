@@ -98,14 +98,22 @@ def main():
         sys.exit("Aucun message reçu de Graph : arrêt pour ne pas publier de données vides.")
 
     # Garde les traductions existantes : traduire.py ne retraduit que ce qui a changé.
+    # Sources : les données publiées (main), puis la collecte en attente de validation
+    # (TRADUCTIONS_EN_ATTENTE), plus récente, qui l'emporte.
     traductions = {}
-    for ancien in SORTIE.glob("MC*.json") if SORTIE.exists() else []:
-        try:
-            fr = json.loads(ancien.read_text(encoding="utf-8")).get("fr")
-        except ValueError:
-            fr = None
-        if fr:
-            traductions[ancien.stem] = fr
+    dossiers = [SORTIE]
+    if os.environ.get("TRADUCTIONS_EN_ATTENTE"):
+        dossiers.append(pathlib.Path(os.environ["TRADUCTIONS_EN_ATTENTE"]))
+    for dossier in dossiers:
+        for ancien in dossier.glob("MC*.json") if dossier.exists() else []:
+            if not ID_VALIDE.match(ancien.stem):
+                continue
+            try:
+                fr = json.loads(ancien.read_text(encoding="utf-8")).get("fr")
+            except ValueError:
+                fr = None
+            if isinstance(fr, dict):
+                traductions[ancien.stem] = fr
 
     # On repart de zéro : un message retiré du filtre ou de Microsoft disparaît aussi du dépôt.
     shutil.rmtree(SORTIE, ignore_errors=True)
