@@ -1,0 +1,13 @@
+{
+  "commande": "# Lecture seule. Module : Microsoft.Graph\nConnect-MgGraph -Scopes \"Policy.Read.All\"\n\n# 1. Valeurs actuelles des deux propriétés qui seront retirées\n$fido2 = Get-MgPolicyAuthenticationMethodPolicyAuthenticationMethodConfiguration -AuthenticationMethodConfigurationId \"Fido2\"\n$fido2.AdditionalProperties.isAttestationEnforced\n$fido2.AdditionalProperties.keyRestrictions | ConvertTo-Json -Depth 5\n\n# 2. Vos scripts qui utilisent encore ces propriétés (à lancer dans le dossier de vos scripts)\nGet-ChildItem -Recurse -Include *.ps1,*.psm1,*.json,*.tf,*.bicep |\n  Select-String -Pattern \"isAttestationEnforced|keyRestrictions\" |\n  Select-Object Path, LineNumber, Line",
+  "fr": {
+    "resume": "Dans la stratégie des clés d'accès (FIDO2), les propriétés isAttestationEnforced et keyRestrictions seront retirées de l'API Graph entre la mi-octobre et le début de novembre 2027. Elles sont remplacées par les profils de clés d'accès. La configuration dans le portail ne change pas : seuls les scripts et les outils qui lisent ou écrivent ces propriétés cesseront de fonctionner.",
+    "verifier": "La première commande, en lecture seule, affiche les valeurs actuelles des deux propriétés. La seconde cherche, dans un dossier de scripts, les fichiers PowerShell, JSON, Terraform ou Bicep qui les utilisent encore.",
+    "conseil": "Rien d'urgent si vous gérez les clés d'accès seulement dans le portail. Si vous utilisez Terraform, une solution de sauvegarde de configuration (Microsoft365DSC, par exemple) ou un outil tiers, vérifiez auprès de son éditeur qu'il passe au nouveau schéma avant octobre 2027. Notez les valeurs actuelles pour pouvoir les recréer dans le profil par défaut si besoin."
+  },
+  "en": {
+    "resume": "In the passkey (FIDO2) policy, the isAttestationEnforced and keyRestrictions properties will be removed from the Graph API between mid-October and early November 2027. They are replaced by passkey profiles. Portal settings do not change: only scripts and tools that read or write these properties will stop working.",
+    "verifier": "The first read-only command shows the current values of both properties. The second searches a scripts folder for PowerShell, JSON, Terraform or Bicep files that still use them.",
+    "conseil": "Nothing urgent if you manage passkeys only in the portal. If you use Terraform, a configuration backup tool (Microsoft365DSC, for example) or a third-party tool, check with its vendor that it moves to the new schema before October 2027. Write down the current values so you can recreate them in the default profile if needed."
+  }
+}
