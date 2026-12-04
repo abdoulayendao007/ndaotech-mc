@@ -49,7 +49,7 @@ h1, h2, h3 { line-height: 1.25; }
 .visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 .entete { background: var(--surface); border-bottom: 1px solid var(--bord); position: sticky; top: 0; z-index: 5; }
-.entete-int, main, .pied { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
+.entete-int, main, .pied { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
 .entete-int { display: flex; align-items: center; justify-content: space-between; height: 60px; }
 .marque { display: flex; align-items: center; gap: .6rem; min-width: 0; color: var(--texte); text-decoration: none; font-weight: 700; font-size: 1.1rem; }
 .langues { display: flex; border: 1px solid var(--bord); border-radius: 999px; overflow: hidden; }
@@ -69,7 +69,7 @@ h2 { font-size: 1.3rem; margin: 0; }
 .liste-echeances { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .75rem; }
 .liste-echeances li { background: var(--surface); border: 1px solid var(--bord); border-top: 3px solid var(--bord); border-radius: var(--rayon); display: grid; transition: border-color .15s, box-shadow .15s; }
 .liste-echeances li.vide { padding: .8rem .95rem; }
-.lien-echeance { display: grid; gap: .2rem; padding: .8rem .95rem; color: inherit; text-decoration: none; border-radius: var(--rayon); }
+.lien-echeance { display: grid; gap: .2rem; align-content: start; padding: .8rem .95rem; color: inherit; text-decoration: none; border-radius: var(--rayon); }
 .liste-echeances li:hover { border-color: var(--accent); box-shadow: 0 2px 8px rgb(0 0 0 / .08); }
 .lien-echeance:hover .titre-echeance, .lien-echeance:focus-visible .titre-echeance { text-decoration: underline; }
 .liste-echeances li.proche { border-top-color: var(--echeance); }
@@ -180,3 +180,9 @@ a.identifiant:hover, a.identifiant:focus-visible { text-decoration: underline; c
 .page-annonce h1 { font-size: clamp(1.25rem, 3vw, 1.6rem); margin: .5rem 0 .4rem; line-height: 1.3; }
 .page-annonce .detail { margin-top: 1rem; }
 .lien-admin { margin-top: 1.2rem; font-size: .9rem; }
+
+/* Grand écran : on profite de la largeur, sans lignes de texte trop longues */
+@media (min-width: 900px) {
+  .produits { flex-wrap: wrap; overflow-x: visible; }
+}
+.page-annonce { max-width: 980px; }
