@@ -28,5 +28,11 @@
     "admins",
     "utilisateurs"
   ],
-  "fiche_action": false
+  "fiche_action": false,
+  "fr": {
+    "title": "Microsoft Graph: Nouveau code d’accès par défaut dans l’API de création de réunion",
+    "body": "<p>Avant cette retraite, lors <a href=\"https://learn.microsoft.com/graph/api/application-post-onlinemeetings?view=graph-rest-1.0&amp;tabs=http#example-3-create-an-online-meeting-that-doesnt-require-a-passcode\" target=\"_blank\">de la création d’une réunion en ligne à l’aide de l’API Microsoft Graph</a>, les administrateurs ou les utilisateurs peuvent choisir s’ils souhaitent exiger un code d’accès. Si aucune valeur n’est spécifiée, le comportement par défaut ne requiert pas de code d’accès.</p><p>Après cette mise à jour : Pour une sécurité accrue, les utilisateurs auront toujours l’option de spécifier si un code d’accès est requis lors de la création d’une réunion. Si aucune valeur n’est spécifiée, le comportement par défaut nécessitera un code d’accès pour la réunion.</p><p>À compter du 24 février 2025, la valeur par défaut de la <code class=\"notranslate\">isPasscodeRequired</code> propriété changera de <code class=\"notranslate\">false </code>à <code class=\"notranslate\">true</code>.</p><p><i>Mettez à jour vos applications</i>\n</p><p>Examinez et mettez à jour toutes les applications utilisant l’API Create onlineMeeting et le code d’accès pour vous assurer qu’elles tiennent compte du nouveau comportement par défaut.</p><p><i>En regardant vers l’avenir</i>\n</p><p>En octobre 2027, nous retirerons l’option permettant de spécifier le besoin de codes d’accès. Ce changement garantira que toutes les réunions soient systématiquement sécurisées avec des codes d’accès. Cette dernière étape simplifiera le processus de création de réunion et offrira une couche supplémentaire de protection aux utilisateurs. Nous supprimerons la <code class=\"notranslate\">isPasscodeRequired</code> propriété de la ressource <a href=\"https://learn.microsoft.com/graph/api/resources/joinmeetingidsettings?view=graph-rest-1.0\" target=\"_blank\">joinMeetingIdSettings</a> de l’API des réunions en ligne Microsoft Graph .</p>",
+    "empreinte": "42061232612992afba0285044e640de89139df279475acd54eeeb09fb85c198e",
+    "source": "Azure AI Translator"
+  }
 }
