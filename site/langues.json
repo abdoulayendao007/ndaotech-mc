@@ -1,6 +1,6 @@
 {
   "fr": {
-    "titre_page": "Radar 365 · Veille Microsoft 365 en français",
+    "titre_page": "NdaoTech MC · La veille du Centre de messages Microsoft 365",
     "description": "Les annonces Microsoft 365 et Entra ID regroupées en un seul endroit, avec les dates limites et les actions à faire.",
     "aller_annonces": "Aller aux annonces",
     "choix_langue": "Choix de la langue",
@@ -29,10 +29,11 @@
     "par_produit": "Filtrer par produit",
     "affichage": "Affichage",
     "vue_produit": "Par produit",
-    "vue_date": "Par date"
+    "vue_date": "Par date",
+    "slogan": "La veille du Centre de messages Microsoft 365"
   },
   "en": {
-    "titre_page": "Radar 365 · Microsoft 365 change tracker",
+    "titre_page": "NdaoTech MC · Microsoft 365 Message Center, simplified",
     "description": "Microsoft 365 and Entra ID announcements in one place, with deadlines and the actions to take.",
     "aller_annonces": "Skip to announcements",
     "choix_langue": "Language",
@@ -61,6 +62,7 @@
     "par_produit": "Filter by product",
     "affichage": "View",
     "vue_produit": "By product",
-    "vue_date": "By date"
+    "vue_date": "By date",
+    "slogan": "Microsoft 365 Message Center, simplified"
   }
 }

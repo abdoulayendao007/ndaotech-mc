@@ -51,7 +51,7 @@ h1, h2, h3 { line-height: 1.25; }
 .entete { background: var(--surface); border-bottom: 1px solid var(--bord); position: sticky; top: 0; z-index: 5; }
 .entete-int, main, .pied { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
 .entete-int { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-.marque { display: flex; align-items: center; gap: .6rem; color: var(--texte); text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+.marque { display: flex; align-items: center; gap: .6rem; min-width: 0; color: var(--texte); text-decoration: none; font-weight: 700; font-size: 1.1rem; }
 .langues { display: flex; border: 1px solid var(--bord); border-radius: 999px; overflow: hidden; }
 .langues a { padding: .3rem .85rem; text-decoration: none; color: var(--doux); font-weight: 600; font-size: .9rem; }
 .langues a[aria-current="page"] { background: var(--marque); color: var(--surface); }
@@ -140,3 +140,6 @@ input:focus-visible, select:focus-visible, a:focus-visible, button:focus-visible
 .groupe .liste-annonces { padding: 0 .8rem .8rem; margin: 0; }
 .groupe .carte { padding: .75rem .95rem; }
 .p-produit { background: var(--fond); color: var(--doux); border: 1px solid var(--bord); }
+
+.slogan { font-weight: 400; font-size: .85rem; color: var(--doux); padding-left: .6rem; border-left: 1px solid var(--bord); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 720px) { .slogan { display: none; } }

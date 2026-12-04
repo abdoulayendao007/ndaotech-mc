@@ -1,8 +1,10 @@
-# Radar 365
+# NdaoTech MC
 
 Les annonces du Centre de messages Microsoft 365 regroupées en un seul endroit, en français et en anglais, classées par produit, avec un calendrier des dates limites.
 
-**Site :** https://abdoulayendao007.github.io/radar365/
+La veille du Centre de messages Microsoft 365, par NdaoTech.
+
+**Site :** https://mc.ndaotech.com
 
 ## Ce que propose le site
 
