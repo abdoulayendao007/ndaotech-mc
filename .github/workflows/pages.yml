@@ -8,6 +8,7 @@ on:
     paths:
       - "data/**"
       - "site/**"
+      - "fiches/**"
       - "scripts/construire_site.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:

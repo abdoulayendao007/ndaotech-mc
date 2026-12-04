@@ -130,6 +130,32 @@ def classifier(annonces):
     return noms
 
 
+CHAMPS_FICHE = {"commande"}
+CHAMPS_FICHE_LANGUE = {"resume", "verifier", "conseil"}
+
+
+def fiches(annonces):
+    """Copie les fiches d'action (fiches/MCxxxx.json) et marque les annonces qui en ont une."""
+    dossier = RACINE / "fiches"
+    cible = SORTIE / "data" / "fiches"
+    cible.mkdir(parents=True, exist_ok=True)
+    ids = {a["id"] for a in annonces}
+    for chemin in sorted(dossier.glob("MC*.json")) if dossier.exists() else []:
+        if not ID_VALIDE.match(chemin.stem) or chemin.stem not in ids:
+            print(f"Fiche ignorée (annonce absente) : {chemin.name}")
+            continue
+        fiche = json.loads(chemin.read_text(encoding="utf-8"))
+        # Seuls des textes simples sont acceptés : le site les affiche comme texte, jamais comme HTML.
+        propre = {k: str(v) for k, v in fiche.items() if k in CHAMPS_FICHE and isinstance(v, str)}
+        for langue in ("fr", "en"):
+            textes = fiche.get(langue) or {}
+            propre[langue] = {k: str(v) for k, v in textes.items() if k in CHAMPS_FICHE_LANGUE and isinstance(v, str)}
+        (cible / chemin.name).write_text(json.dumps(propre, ensure_ascii=False) + "\n", encoding="utf-8")
+        for a in annonces:
+            if a["id"] == chemin.stem:
+                a["fiche"] = True
+
+
 def main():
     shutil.rmtree(SORTIE, ignore_errors=True)
     SORTIE.mkdir(parents=True)
@@ -147,6 +173,7 @@ def main():
     cible = SORTIE / "data" / "message-center"
     cible.mkdir(parents=True)
     produits = classifier(annonces)
+    fiches(annonces)
     (cible / "_index.json").write_text(json.dumps(annonces, ensure_ascii=False) + "\n", encoding="utf-8")
     (SORTIE / "data" / "produits.json").write_text(json.dumps(produits, ensure_ascii=False) + "\n", encoding="utf-8")
     for a in annonces:

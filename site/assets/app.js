@@ -28,6 +28,13 @@
       themes: { securite: "Sécurité", general: "Général" },
       publics: { admins: "Admins", utilisateurs: "Utilisateurs" },
       dateLimitePassee: "Date limite dépassée",
+      sections: { action: "Quoi faire", quand: "Quand", impact: "Impact sur votre organisation", quoi: "Quoi et pourquoi", conformite: "Conformité" },
+      fiche: "Fiche d'action",
+      ficheVerifier: "Vérifier son tenant",
+      ficheConseil: "Conseil terrain",
+      ficheAuteur: "Fiche rédigée par Abdoulaye Ndao. Testez toujours une commande avant de l'utiliser en production.",
+      copier: "Copier",
+      copie: "Copié",
       tousProduits: "Tous",
       nAnnonces: (n) => `${n} annonce${n > 1 ? "s" : ""}`,
       nEcheances: (n) => `${n} date${n > 1 ? "s" : ""} limite${n > 1 ? "s" : ""}`,
@@ -55,6 +62,13 @@
       themes: { securite: "Security", general: "General" },
       publics: { admins: "Admins", utilisateurs: "Users" },
       dateLimitePassee: "Deadline passed",
+      sections: { action: "What to do", quand: "When", impact: "Impact on your organization", quoi: "What and why", conformite: "Compliance" },
+      fiche: "Action sheet",
+      ficheVerifier: "Check your tenant",
+      ficheConseil: "Field tip",
+      ficheAuteur: "Sheet written by Abdoulaye Ndao. Always test a command before using it in production.",
+      copier: "Copy",
+      copie: "Copied",
       tousProduits: "All",
       nAnnonces: (n) => `${n} announcement${n > 1 ? "s" : ""}`,
       nEcheances: (n) => `${n} deadline${n > 1 ? "s" : ""}`,
@@ -100,7 +114,9 @@
 
   function assainir(html) {
     const modele = document.createElement("template");
-    modele.innerHTML = String(html);
+    // Les attributs style et on* ne sont jamais recopiés ; on les retire avant l'analyse
+    // pour éviter les alertes CSP du navigateur (elles bloquent déjà tout, mais encombrent la console).
+    modele.innerHTML = String(html).replace(/\s(?:style|on[a-z]+)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
     const source = modele.content;
     const sortie = document.createDocumentFragment();
     (function copier(de, vers) {
@@ -127,6 +143,80 @@
       }
     })(source, sortie);
     return sortie;
+  }
+
+  // ---------- Découpage du texte de Microsoft en sections ----------
+  // Microsoft structure ses messages avec des en-têtes entre crochets : [What and why], [Rollout schedule]...
+  // La traduction les conserve. On les reconnaît pour afficher « Quoi faire » en premier.
+  const SECTIONS = [
+    ["action", /action required|recommendation|what you need to do|what you can do|action requise|recommandation|ce que (vous|tu) (devez|dois|pouvez|peux) faire/i],
+    ["quand", /rollout|when this will happen|timeline|calendrier|quand/i],
+    ["impact", /impact|how this (will )?affects?|comment cela (affecte|affectera)/i],
+    ["conformite", /compliance|conformit/i],
+    ["quoi", /what and why|introduction|quoi et pourquoi|pourquoi/i],
+  ];
+  const ORDRE = ["action", "quand", "impact", "quoi", "conformite"];
+  const EN_TETE = /^\s*\[([^\]]{2,80}?)\s*:?\s*\]\s*:?\s*/;
+
+  function retirerEnTete(element) {
+    // Supprime le texte « [En-tête] » au début de l'élément, en gardant la suite.
+    const parcours = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    let reste = (element.textContent.match(EN_TETE) || [""])[0].length;
+    while (reste > 0 && parcours.nextNode()) {
+      const noeud = parcours.currentNode;
+      const n = Math.min(reste, noeud.nodeValue.length);
+      noeud.nodeValue = noeud.nodeValue.slice(n);
+      reste -= n;
+    }
+    return element.textContent.trim().length > 0;
+  }
+
+  function structurer(fragment, lang) {
+    const blocs = [];
+    let courant = { cle: null, titre: null, contenu: [] };
+    for (const noeud of Array.from(fragment.childNodes)) {
+      const texte = (noeud.textContent || "").trim();
+      const trouve = texte.match(EN_TETE);
+      if (trouve) {
+        if (courant.contenu.length || courant.titre) blocs.push(courant);
+        const titre = trouve[1].trim();
+        const cle = (SECTIONS.find(([, motif]) => motif.test(titre)) || [null])[0];
+        courant = { cle, titre, contenu: [] };
+        if (noeud.nodeType === Node.ELEMENT_NODE && retirerEnTete(noeud)) courant.contenu.push(noeud);
+      } else if (texte || noeud.nodeType === Node.ELEMENT_NODE) {
+        courant.contenu.push(noeud);
+      }
+    }
+    blocs.push(courant);
+    const reconnus = blocs.filter((b) => b.cle);
+    if (reconnus.length < 2) return el("div", { class: "texte-microsoft", lang }, fragment); // pas de structure fiable
+    const rang = (b) => (b.cle ? ORDRE.indexOf(b.cle) : ORDRE.length);
+    blocs.sort((x, y) => rang(x) - rang(y));
+    return el("div", { class: "texte-microsoft sections", lang },
+      ...blocs.filter((b) => b.contenu.length).map((b) =>
+        el("section", { class: `section-mc ${b.cle ? "s-" + b.cle : ""}` },
+          el("h4", { lang: b.cle ? LANGUE : lang }, b.cle ? T.sections[b.cle] : b.titre),
+          ...b.contenu)));
+  }
+
+  // ---------- Fiche d'action rédigée à la main (fiches/MCxxxx.json) ----------
+  function blocFiche(fiche) {
+    const textes = fiche[LANGUE] || fiche.fr || {};
+    const parties = [el("h4", {}, T.fiche)];
+    if (textes.resume) parties.push(el("p", {}, textes.resume));
+    if (fiche.commande) {
+      const code = el("code", {}, fiche.commande);
+      const copier = el("button", { type: "button", class: "lien-bouton copier" }, T.copier);
+      copier.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(fiche.commande); copier.textContent = T.copie; } catch (_) { /* rien */ }
+      });
+      parties.push(el("h5", {}, T.ficheVerifier));
+      if (textes.verifier) parties.push(el("p", {}, textes.verifier));
+      parties.push(el("div", { class: "commande" }, el("pre", {}, code), copier));
+    }
+    if (textes.conseil) parties.push(el("h5", {}, T.ficheConseil), el("p", {}, textes.conseil));
+    parties.push(el("p", { class: "auteur-fiche" }, T.ficheAuteur));
+    return el("div", { class: "fiche" }, ...parties);
   }
 
   // ---------- Affichage ----------
@@ -177,6 +267,7 @@
       el("div", { class: "carte-tete" },
         el("span", { class: "identifiant" }, a.id),
         etat.vue === "date" && a.produit ? pastille(nomProduit(a.produit), "p-produit") : null,
+        a.fiche ? pastille(T.fiche, "p-fiche") : null,
         pastille(T.themes[a.theme] || a.theme, `p-${a.theme}`),
         ...(a.audience || []).map((p) => pastille(T.publics[p] || p, "p-public")),
       ),
@@ -209,27 +300,37 @@
       const rep = await fetch(`${DONNEES}${id}.json`, { cache: "no-cache" });
       if (!rep.ok) throw new Error(rep.status);
       const message = await rep.json();
+      let fiche = null;
+      if (a.fiche) {
+        try {
+          const repFiche = await fetch(`../data/fiches/${id}.json`, { cache: "no-cache" });
+          if (repFiche.ok) fiche = await repFiche.json();
+        } catch (_) { /* la fiche est un plus : on affiche le reste sans elle */ }
+      }
       const original = [
         el("p", { class: "etiquette-original" }, T.original),
-        el("div", { class: "texte-microsoft", lang: "en" }, assainir(message.body || "")),
+        structurer(assainir(message.body || ""), "en"),
       ];
       const fr = message.fr;
-      if (LANGUE !== "fr" || !a.title_fr || !fr || !fr.body) {
-        zone.replaceChildren(...original);
-        return;
-      }
-      const traduction = [
+      const avecTraduction = LANGUE === "fr" && a.title_fr && fr && fr.body;
+      const traduction = avecTraduction ? [
         el("p", { class: "etiquette-original" }, T.traduction),
-        el("div", { class: "texte-microsoft", lang: "fr" }, assainir(fr.body)),
-      ];
+        structurer(assainir(fr.body), "fr"),
+      ] : original;
       const contenu = el("div", {}, ...traduction);
-      const bascule = el("button", { type: "button", class: "lien-bouton" }, T.voirOriginal);
-      bascule.addEventListener("click", () => {
-        const versOriginal = bascule.textContent === T.voirOriginal;
-        contenu.replaceChildren(...(versOriginal ? original : traduction));
-        bascule.textContent = versOriginal ? T.voirTraduction : T.voirOriginal;
-      });
-      zone.replaceChildren(contenu, bascule);
+      const elements = [];
+      if (fiche) elements.push(blocFiche(fiche));
+      elements.push(contenu);
+      if (avecTraduction) {
+        const bascule = el("button", { type: "button", class: "lien-bouton" }, T.voirOriginal);
+        bascule.addEventListener("click", () => {
+          const versOriginal = bascule.textContent === T.voirOriginal;
+          contenu.replaceChildren(...(versOriginal ? original : traduction));
+          bascule.textContent = versOriginal ? T.voirTraduction : T.voirOriginal;
+        });
+        elements.push(bascule);
+      }
+      zone.replaceChildren(...elements);
     } catch (_) {
       zone.replaceChildren(el("p", { class: "erreur" }, T.erreur));
       delete zone.dataset.charge;
