@@ -1,0 +1,13 @@
+{
+  "commande": "# Lecture seule. Module : Microsoft.Graph\nConnect-MgGraph -Scopes \"Policy.Read.All\",\"UserAuthenticationMethod.Read.All\",\"User.Read.All\"\n\n# 1. La connexion par SMS est-elle permise dans la stratégie des méthodes d'authentification ?\n$sms = Get-MgPolicyAuthenticationMethodPolicyAuthenticationMethodConfiguration -AuthenticationMethodConfigurationId \"Sms\"\n$sms.State\n$sms.AdditionalProperties.includeTargets | ForEach-Object { \"$($_.id) | utilisable pour la connexion : $($_.isUsableForSignIn)\" }\n\n# 2. Quels comptes ont la connexion par SMS prête ?\nGet-MgUser -All -Property Id,UserPrincipalName | ForEach-Object {\n  $telephones = Get-MgUserAuthenticationPhoneMethod -UserId $_.Id\n  if ($telephones | Where-Object SmsSignInState -eq \"ready\") { $_.UserPrincipalName }\n}",
+  "fr": {
+    "resume": "Microsoft poursuit le retrait de la connexion par SMS comme premier facteur (le code reçu par texto qui remplace le mot de passe). Les comptes qui se connectent encore ainsi doivent passer à une autre méthode avant la date limite.",
+    "verifier": "Ces commandes, en lecture seule, indiquent si la connexion par SMS est permise dans votre stratégie, puis listent les comptes qui l'ont activée.",
+    "conseil": "Faites migrer ces comptes vers Microsoft Authenticator ou une clé d'accès (passkey) avant la date limite. Vérifiez en priorité les comptes partagés et ceux des employés de terrain, souvent configurés par SMS faute de téléphone professionnel."
+  },
+  "en": {
+    "resume": "Microsoft is continuing to retire SMS as a first-factor sign-in (the texted code that replaces the password). Accounts that still sign in this way must move to another method before the deadline.",
+    "verifier": "These read-only commands show whether SMS sign-in is allowed in your policy, then list the accounts that have it enabled.",
+    "conseil": "Move these accounts to Microsoft Authenticator or a passkey before the deadline. Check shared accounts and frontline workers first: they are often set up with SMS because they have no work phone."
+  }
+}

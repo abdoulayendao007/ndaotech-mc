@@ -144,3 +144,21 @@ input:focus-visible, select:focus-visible, a:focus-visible, button:focus-visible
 .slogan { font-weight: 400; font-size: .85rem; color: var(--doux); padding-left: .6rem; border-left: 1px solid var(--bord); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 720px) { .slogan { display: none; } }
 .echeance.passee { color: var(--doux); }
+
+/* Sections du texte de Microsoft */
+.sections { display: grid; gap: .6rem; }
+.section-mc { border: 1px solid var(--bord); border-radius: 8px; padding: .55rem .85rem; }
+.section-mc > h4 { margin: 0 0 .3rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--doux); }
+.section-mc.s-action { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.section-mc.s-action > h4 { color: var(--accent); }
+.section-mc > :last-child { margin-bottom: 0; }
+
+/* Fiche d'action */
+.fiche { border: 2px solid var(--echeance); border-radius: 10px; padding: .85rem 1rem; margin-bottom: .8rem; background: var(--echeance-fond); }
+.fiche h4 { margin: 0 0 .4rem; color: var(--echeance); font-size: 1rem; }
+.fiche h5 { margin: .8rem 0 .3rem; font-size: .88rem; }
+.fiche p { margin: .3rem 0; font-size: .93rem; }
+.commande { position: relative; }
+.commande pre { margin: .3rem 0; padding: .7rem .85rem; background: var(--surface); border: 1px solid var(--bord); border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+.copier { position: absolute; top: .45rem; right: .6rem; font-size: .8rem; }
+.auteur-fiche { font-size: .8rem !important; color: var(--doux); margin-top: .6rem !important; }
