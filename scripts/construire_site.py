@@ -32,7 +32,7 @@ ICS_TEXTES = {
 def pages(langues):
     modele = (SITE / "modele.html").read_text(encoding="utf-8")
     for langue, textes in langues.items():
-        page = modele.replace("{{lang}}", langue)
+        page = modele.replace("{{lang}}", langue).replace("{{url_site}}", URL_SITE)
         for cle, valeur in textes.items():
             # Les valeurs courant_* contiennent un attribut HTML : insérées telles quelles.
             page = page.replace("{{" + cle + "}}", valeur if cle.startswith("courant_") else html.escape(valeur))
@@ -42,6 +42,21 @@ def pages(langues):
         dossier = SORTIE / langue
         dossier.mkdir(parents=True, exist_ok=True)
         (dossier / "index.html").write_text(page, encoding="utf-8")
+
+
+def referencement(langues):
+    """sitemap.xml et robots.txt, pour les moteurs de recherche."""
+    entrees = []
+    for langue in langues:
+        alternatives = "".join(
+            f'\n    <xhtml:link rel="alternate" hreflang="{autre}" href="{URL_SITE}/{autre}/"/>' for autre in langues)
+        entrees.append(f"  <url>\n    <loc>{URL_SITE}/{langue}/</loc>{alternatives}\n    <changefreq>daily</changefreq>\n  </url>")
+    (SORTIE / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + "\n".join(entrees) + "\n</urlset>\n", encoding="utf-8")
+    (SORTIE / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {URL_SITE}/sitemap.xml\n", encoding="utf-8")
 
 
 def echapper_ics(texte):
@@ -124,6 +139,7 @@ def main():
 
     langues = json.loads((SITE / "langues.json").read_text(encoding="utf-8"))
     pages(langues)
+    referencement(langues)
 
     source = RACINE / "data" / "message-center"
     index = json.loads((source / "_index.json").read_text(encoding="utf-8"))
