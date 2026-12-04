@@ -75,7 +75,7 @@ h1, h2, h3 { line-height: 1.25; }
 .langues a[aria-current="page"] { background: var(--marque); color: var(--surface); }
 
 .intro { padding: 2.5rem 0 1rem; }
-.intro h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0 0 .75rem; max-width: 24ch; }
+.intro h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0 0 .75rem; text-wrap: balance; }
 .accroche { font-size: 1.1rem; color: var(--doux); max-width: 62ch; margin: 0 0 1rem; }
 .note { font-size: .92rem; background: var(--general-fond); border-left: 3px solid var(--general); padding: .6rem .9rem; border-radius: 6px; max-width: 70ch; }
 
@@ -213,3 +213,7 @@ a.identifiant:hover, a.identifiant:focus-visible { text-decoration: underline; c
 .bouton-theme .lune { display: none; }
 :root[data-theme="dark"] .bouton-theme .soleil { display: none; }
 :root[data-theme="dark"] .bouton-theme .lune { display: block; }
+
+/* Introduction sur toute la largeur */
+.intro .accroche { max-width: none; }
+.intro .note { max-width: none; }
