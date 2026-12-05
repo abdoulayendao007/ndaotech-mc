@@ -22,8 +22,9 @@ REGLES = {
 
 
 def marqueurs_depuis_env(environ):
-    """Liste des valeurs propres au tenant, en minuscules (ID du tenant et domaines)."""
+    """Valeurs propres aux tenants collectés, en minuscules (ID des tenants et domaines)."""
     valeurs = [environ.get("TENANT_ID", "")]
+    valeurs += environ.get("TENANTS_SUPPLEMENTAIRES", "").split(",")
     valeurs += environ.get("TENANT_DOMAINS", "").split(",")
     return [v.strip().lower() for v in valeurs if v.strip()]
 

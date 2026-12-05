@@ -48,11 +48,38 @@ jobs:
         env:
           TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
           TENANT_DOMAINS: ${{ secrets.TENANT_DOMAINS }}
+          TENANTS_SUPPLEMENTAIRES: ${{ secrets.TENANTS_SUPPLEMENTAIRES }}
           TRADUCTIONS_EN_ATTENTE: /tmp/en-attente/data/message-center
+          CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
         run: |
           GRAPH_TOKEN=$(az account get-access-token --resource-type ms-graph --query accessToken -o tsv)
           echo "::add-mask::$GRAPH_TOKEN"
-          GRAPH_TOKEN="$GRAPH_TOKEN" python3 scripts/collect_message_center.py
+
+          # Tenants de lab supplémentaires (consentement donné par leur administrateur) :
+          # même application, même identité fédérée, jeton OIDC de GitHub échangé contre
+          # un jeton Graph dans chaque tenant. Aucun secret client.
+          SUPPLEMENTAIRES=""
+          for TID in ${TENANTS_SUPPLEMENTAIRES//,/ }; do
+            [[ "$TID" =~ ^[0-9a-fA-F-]{36}$ ]] || { echo "::warning::ID de tenant supplémentaire invalide, ignoré."; continue; }
+            OIDC=$(curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=api://AzureADTokenExchange" | jq -r .value)
+            echo "::add-mask::$OIDC"
+            JETON=$(curl -sS "https://login.microsoftonline.com/$TID/oauth2/v2.0/token" \
+              --data-urlencode "client_id=$CLIENT_ID" \
+              --data-urlencode "scope=https://graph.microsoft.com/.default" \
+              --data-urlencode "grant_type=client_credentials" \
+              --data-urlencode "client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer" \
+              --data-urlencode "client_assertion=$OIDC" | jq -r '.access_token // empty')
+            if [ -n "$JETON" ]; then
+              echo "::add-mask::$JETON"
+              SUPPLEMENTAIRES="$SUPPLEMENTAIRES $JETON"
+            else
+              echo "::warning::Un tenant supplémentaire a refusé la connexion (consentement absent ou retiré)."
+            fi
+          done
+
+          GRAPH_TOKEN="$GRAPH_TOKEN" GRAPH_TOKENS_SUPPLEMENTAIRES="$SUPPLEMENTAIRES" \
+            python3 scripts/collect_message_center.py
 
       - name: Traduire en français (Azure AI Translator)
         env:
@@ -71,6 +98,7 @@ jobs:
         env:
           TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
           TENANT_DOMAINS: ${{ secrets.TENANT_DOMAINS }}
+          TENANTS_SUPPLEMENTAIRES: ${{ secrets.TENANTS_SUPPLEMENTAIRES }}
         run: python3 scripts/verifier_donnees.py
 
       # Un artefact d'un dépôt public est téléchargeable : il n'est créé qu'après la vérification.
@@ -104,6 +132,7 @@ jobs:
         env:
           TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
           TENANT_DOMAINS: ${{ secrets.TENANT_DOMAINS }}
+          TENANTS_SUPPLEMENTAIRES: ${{ secrets.TENANTS_SUPPLEMENTAIRES }}
         run: python3 scripts/verifier_donnees.py
 
       - name: Ouvrir une pull request si changement
