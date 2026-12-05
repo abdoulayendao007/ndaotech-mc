@@ -3,6 +3,8 @@
 
 Variables d'environnement :
   GRAPH_TOKEN     jeton d'accès Graph (obtenu par az après connexion OIDC)
+  GRAPH_TOKENS_SUPPLEMENTAIRES  jetons Graph d'autres tenants de lab, un par ligne (facultatif)
+  TENANTS_SUPPLEMENTAIRES       ID de ces tenants séparés par des virgules, pour les écarter aussi
   TENANT_ID       ID du tenant, pour écarter les messages qui le mentionnent
   TENANT_DOMAINS  domaines du tenant séparés par des virgules (ex. contoso.com,contoso.onmicrosoft.com)
   MC_INPUT        (optionnel) fichier JSON local à utiliser au lieu de Graph, pour tester
@@ -50,6 +52,19 @@ def lire_graph(jeton):
     return messages
 
 
+def fusionner(premiers, seconds):
+    """Réunit deux listes d'annonces : une seule par ID, la plus récemment modifiée."""
+    par_id = {}
+    for msg in premiers + seconds:
+        ident = msg.get("id")
+        if not ident:
+            continue
+        actuel = par_id.get(ident)
+        if actuel is None or (msg.get("lastModifiedDateTime") or "") > (actuel.get("lastModifiedDateTime") or ""):
+            par_id[ident] = msg
+    return list(par_id.values())
+
+
 def theme(msg, config):
     regles = config["securite"]
     if set(msg.get("services") or []) & set(regles["services"]):
@@ -94,6 +109,16 @@ def main():
         if not jeton:
             sys.exit("GRAPH_TOKEN manquant.")
         messages = lire_graph(jeton)
+        # Tenants de lab supplémentaires : leurs annonces s'ajoutent. Si l'un d'eux échoue
+        # (consentement retiré, par exemple), on continue avec les autres.
+        lus = 1
+        for supplementaire in os.environ.get("GRAPH_TOKENS_SUPPLEMENTAIRES", "").split():
+            try:
+                messages = fusionner(messages, lire_graph(supplementaire))
+                lus += 1
+            except Exception as erreur:  # pas de détail dans les journaux publics
+                print(f"Un tenant supplémentaire n'a pas pu être lu ({type(erreur).__name__}).")
+        print(f"{lus} tenant(s) lu(s).")
 
     if not messages:
         sys.exit("Aucun message reçu de Graph : arrêt pour ne pas publier de données vides.")

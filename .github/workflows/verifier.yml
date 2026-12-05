@@ -26,4 +26,5 @@ jobs:
         env:
           TENANT_ID: ${{ secrets.AZURE_TENANT_ID }} # vide pour un fork : règles génériques seulement
           TENANT_DOMAINS: ${{ secrets.TENANT_DOMAINS }}
+          TENANTS_SUPPLEMENTAIRES: ${{ secrets.TENANTS_SUPPLEMENTAIRES }}
         run: python3 scripts/verifier_donnees.py

@@ -46,6 +46,7 @@ jobs:
         env:
           TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
           TENANT_DOMAINS: ${{ secrets.TENANT_DOMAINS }}
+          TENANTS_SUPPLEMENTAIRES: ${{ secrets.TENANTS_SUPPLEMENTAIRES }}
         run: python3 main/scripts/verifier_donnees.py
 
       - name: Construire le site public (main)
