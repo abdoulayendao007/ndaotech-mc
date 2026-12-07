@@ -1,5 +1,55 @@
 [
   {
+    "id": "MC1583195",
+    "title": "Restrict External Email sharing for Copilot",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-07T22:57:43.54Z",
+    "title_fr": "Restreindre le partage de courriels externes pour Copilot"
+  },
+  {
+    "id": "MC1574656",
+    "title": "(Updated) Sign in Improvements for Entra accounts using Authenticator App",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-07T22:23:17.983Z",
+    "title_fr": "(Mise à jour) Améliorations de connexion pour les comptes Entra utilisant Authenticator 'application"
+  },
+  {
+    "id": "MC1485054",
+    "title": "(Updated) Microsoft Entra App Gallery: Self-service onboarding for new applications",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "stayInformed",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-07T17:49:04.36Z",
+    "title_fr": "(Mise à jour) Microsoft Entra Galerie d’applications : Intégration en libre-service pour les nouvelles applications"
+  },
+  {
     "id": "MC1480873",
     "title": "(Updated) Connected Platforms - Agent 365 extends observability to third-party agents",
     "services": [
@@ -98,23 +148,6 @@
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-12-01T22:26:39.33Z",
     "title_fr": "(Mise à jour) Microsoft 365 : La prochaine génération de partage de fichiers et dossiers"
-  },
-  {
-    "id": "MC1574656",
-    "title": "Sign in Improvements for Entra accounts using Authenticator App",
-    "services": [
-      "Microsoft Entra"
-    ],
-    "category": "planForChange",
-    "theme": "securite",
-    "audience": [
-      "admins",
-      "utilisateurs"
-    ],
-    "fiche_action": true,
-    "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-12-01T16:48:06.327Z",
-    "title_fr": "Améliorations de connexion pour les comptes Entra via Authenticator application"
   },
   {
     "id": "MC1574664",
@@ -409,6 +442,7 @@
     "fiche_action": false,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-11-09T14:41:17.643Z",
+    "archive": true,
     "title_fr": "Blocs d’applications dans M365 Copilot"
   },
   {
@@ -927,23 +961,6 @@
     "actionRequiredByDateTime": "2026-10-31T07:00:00Z",
     "lastModifiedDateTime": "2026-10-07T22:22:55.063Z",
     "title_fr": "Microsoft 365 : Mise hors service ciblée"
-  },
-  {
-    "id": "MC1485054",
-    "title": "Microsoft Entra App Gallery: Self-service onboarding for new applications",
-    "services": [
-      "Microsoft Entra"
-    ],
-    "category": "stayInformed",
-    "theme": "securite",
-    "audience": [
-      "admins",
-      "utilisateurs"
-    ],
-    "fiche_action": true,
-    "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-01T21:40:33.25Z",
-    "title_fr": "Galerie d’applications Microsoft Entra : Intégration en libre-service pour les nouvelles candidatures"
   },
   {
     "id": "MC1454397",
