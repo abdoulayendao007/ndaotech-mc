@@ -88,35 +88,58 @@ def plier(ligne):
     return "\r\n ".join(morceaux)
 
 
-def calendriers(annonces):
+def evenement_ics(a, langue, horodatage):
+    """Un événement d'agenda pour la date limite d'une annonce, avec un rappel 7 jours avant."""
+    t = ICS_TEXTES[langue]
+    jour = datetime.date.fromisoformat(a["actionRequiredByDateTime"][:10])
+    lien = f"{URL_SITE}/{langue}/{a['id']}/"
+    titre = a.get("title_fr") if langue == "fr" and a.get("title_fr") else a["title"]
+    return [
+        "BEGIN:VEVENT",
+        f"UID:{a['id']}@mc.ndaotech.com",
+        f"DTSTAMP:{horodatage}",
+        f"DTSTART;VALUE=DATE:{jour:%Y%m%d}",
+        f"DTEND;VALUE=DATE:{jour + datetime.timedelta(days=1):%Y%m%d}",
+        f"SUMMARY:{echapper_ics(t['prefixe'] + ' : ' + a['id'] + ' ' + titre)}",
+        f"DESCRIPTION:{echapper_ics(titre + chr(10) + t['voir'] + ' : ' + lien)}",
+        f"URL:{lien}",
+        "TRANSP:TRANSPARENT",
+        "BEGIN:VALARM",
+        "ACTION:DISPLAY",
+        "TRIGGER:-P7D",
+        f"DESCRIPTION:{echapper_ics(t['prefixe'] + ' : ' + a['id'])}",
+        "END:VALARM",
+        "END:VEVENT",
+    ]
+
+
+def ecrire_ics(chemin, nom, evenements):
+    lignes = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NdaoTech MC//FR-EN//",
+        "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+        f"X-WR-CALNAME:{echapper_ics(nom)}", "REFRESH-INTERVAL;VALUE=DURATION:P1D",
+        "X-PUBLISHED-TTL:P1D",
+    ] + evenements + ["END:VCALENDAR"]
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    chemin.write_text("\r\n".join(plier(l) for l in lignes) + "\r\n", encoding="utf-8", newline="")
+
+
+def calendriers(annonces, produits):
+    """Calendriers des dates limites : complet, un par famille de produits, et un par annonce."""
     horodatage = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    avec_date = [a for a in annonces if a.get("actionRequiredByDateTime")]
     for langue, t in ICS_TEXTES.items():
-        lignes = [
-            "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NdaoTech MC//FR-EN//",
-            "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-            f"X-WR-CALNAME:{echapper_ics(t['nom'])}", "REFRESH-INTERVAL;VALUE=DURATION:P1D",
-        ]
-        for a in annonces:
-            limite = a.get("actionRequiredByDateTime")
-            if not limite:
-                continue
-            jour = datetime.date.fromisoformat(limite[:10])
-            lien = f"{URL_SITE}/{langue}/{a['id']}/"
-            lignes += [
-                "BEGIN:VEVENT",
-                f"UID:{a['id']}@mc.ndaotech.com",
-                f"DTSTAMP:{horodatage}",
-                f"DTSTART;VALUE=DATE:{jour:%Y%m%d}",
-                f"DTEND;VALUE=DATE:{jour + datetime.timedelta(days=1):%Y%m%d}",
-                f"SUMMARY:{echapper_ics(t['prefixe'] + ' : ' + a['id'] + ' ' + a['title'])}",
-                f"DESCRIPTION:{echapper_ics(a['title'] + chr(10) + t['voir'] + ' : ' + lien)}",
-                f"URL:{lien}",
-                "TRANSP:TRANSPARENT",
-                "END:VEVENT",
-            ]
-        lignes.append("END:VCALENDAR")
-        (SORTIE / f"calendrier-{langue}.ics").write_text(
-            "\r\n".join(plier(l) for l in lignes) + "\r\n", encoding="utf-8", newline="")
+        ecrire_ics(SORTIE / f"calendrier-{langue}.ics", t["nom"],
+                   [l for a in avec_date for l in evenement_ics(a, langue, horodatage)])
+        for famille in produits:
+            lot = [a for a in avec_date if a.get("produit") == famille["id"]]
+            if lot:
+                ecrire_ics(SORTIE / f"calendrier-{langue}-{famille['id']}.ics",
+                           f"{t['nom']} ({famille[langue]})",
+                           [l for a in lot for l in evenement_ics(a, langue, horodatage)])
+        for a in avec_date:
+            ecrire_ics(SORTIE / langue / a["id"] / "echeance.ics", f"{a['id']} : {t['prefixe']}",
+                       evenement_ics(a, langue, horodatage))
 
 
 def classifier(annonces):
@@ -179,6 +202,7 @@ TEXTES_ANNONCE = {
         "archive_aide": "Microsoft a retiré cette annonce du Centre de messages. Elle reste ici pour référence.",
         "date_limite": "Date limite", "date_passee": "Date limite dépassée", "mis_a_jour": "Mis à jour le",
         "ouvrir_admin": "Ouvrir dans le centre d'administration Microsoft 365",
+        "ajout_calendrier": "Ajouter à mon calendrier",
         "flux_titre": "NdaoTech MC : annonces Microsoft 365",
         "flux_description": "Les dernières annonces du Centre de messages Microsoft 365, traduites en français.",
     },
@@ -194,6 +218,7 @@ TEXTES_ANNONCE = {
         "archive_aide": "Microsoft removed this announcement from the Message Center. It stays here for reference.",
         "date_limite": "Deadline", "date_passee": "Deadline passed", "mis_a_jour": "Updated",
         "ouvrir_admin": "Open in the Microsoft 365 admin center",
+        "ajout_calendrier": "Add to my calendar",
         "flux_titre": "NdaoTech MC: Microsoft 365 announcements",
         "flux_description": "The latest Microsoft 365 Message Center announcements.",
     },
@@ -269,6 +294,8 @@ def entete_annonce(a, langue):
         passee = limite[:10] < datetime.date.today().isoformat()
         dates.append(f'<strong class="echeance{" passee" if passee else ""}">'
                      f'{e(t["date_passee"] if passee else t["date_limite"])} : {e(date_lisible(limite, langue))}</strong>')
+        if not passee:
+            dates.append(f'<a class="ajout-calendrier" href="echeance.ics" download>{e(t["ajout_calendrier"])}</a>')
     if a.get("lastModifiedDateTime"):
         dates.append(e(f"{t['mis_a_jour']} {date_lisible(a['lastModifiedDateTime'], langue)}"))
     lang_titre = "fr" if langue == "fr" and a.get("title_fr") else "en"
@@ -368,7 +395,7 @@ def main():
     (SORTIE / "data" / "produits.json").write_text(json.dumps(produits, ensure_ascii=False) + "\n", encoding="utf-8")
     for a in annonces:
         shutil.copy(source / f"{a['id']}.json", cible / f"{a['id']}.json")
-    calendriers(annonces)
+    calendriers(annonces, produits)
     descriptions = pages_annonces(langues, annonces, source)
     flux_rss(langues, annonces, descriptions)
     referencement(langues, annonces)

@@ -61,7 +61,15 @@
     <div class="section-tete">
       <h2 id="titre-echeances">{{prochaines_echeances}}</h2>
       <div class="boutons-tete">
-        <a class="bouton-secondaire" href="../calendrier-{{lang}}.ics" download>{{ajouter_calendrier}}</a>
+        <details class="menu-calendrier">
+          <summary class="bouton-secondaire">{{ajouter_calendrier}}</summary>
+          <div class="menu-calendrier-panneau">
+            <ul id="calendriers" class="calendriers">
+              <li><span>{{cal_tout}}</span> <a href="../calendrier-{{lang}}.ics" download>{{cal_telecharger}}</a></li>
+            </ul>
+            <p class="aide-calendrier">{{cal_aide}}</p>
+          </div>
+        </details>
         <a class="bouton-secondaire" href="flux.xml">{{flux}}</a>
       </div>
     </div>

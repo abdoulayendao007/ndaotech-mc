@@ -43,6 +43,8 @@
       nEcheances: (n) => `${n} date${n > 1 ? "s" : ""} limite${n > 1 ? "s" : ""}`,
       colId: "Numéro", colTitre: "Annonce", colProduit: "Produit", colMaj: "Mise à jour",
       archive: "Archivée",
+      calTout: "Toutes les dates limites", calTelecharger: "Télécharger", calAbonner: "S'abonner",
+      calCopier: "Copier l'adresse", calCopie: "Adresse copiée", ajoutCalendrier: "Ajouter à mon calendrier",
       archiveAide: "Microsoft a retiré cette annonce du Centre de messages. Elle reste ici pour référence.",
       absente: (id) => `${id} n'a pas été publiée pour notre tenant (elle vise peut-être un autre type de tenant, comme Éducation ou Gouvernement). Vous pouvez la consulter dans votre propre centre d'administration :`,
       ouvrirAdmin: "Ouvrir dans le centre d'administration Microsoft 365",
@@ -82,6 +84,8 @@
       nEcheances: (n) => `${n} deadline${n > 1 ? "s" : ""}`,
       colId: "ID", colTitre: "Announcement", colProduit: "Product", colMaj: "Updated",
       archive: "Archived",
+      calTout: "All deadlines", calTelecharger: "Download", calAbonner: "Subscribe",
+      calCopier: "Copy address", calCopie: "Address copied", ajoutCalendrier: "Add to my calendar",
       archiveAide: "Microsoft removed this announcement from the Message Center. It stays here for reference.",
       absente: (id) => `${id} was not published to our tenant (it may target another tenant type, such as Education or Government). You can look it up in your own admin center:`,
       ouvrirAdmin: "Open in the Microsoft 365 admin center",
@@ -380,7 +384,41 @@
           el("span", { class: "titre-echeance", lang: titre(a).lang }, titre(a).texte),
           el("span", { class: "identifiant" }, a.id),
         ),
+        el("a", { class: "ajout-calendrier", href: `${a.id}/echeance.ics`, download: "" }, T.ajoutCalendrier),
       );
+    }));
+  }
+
+  // Menu « Ajouter à mon calendrier » : le calendrier complet et un par produit.
+  // Chaque ligne : télécharger, s'abonner (webcal) ou copier l'adresse pour Outlook sur le web.
+  function afficherCalendriers() {
+    const liste = $("calendriers");
+    if (!liste) return;
+    const compte = {};
+    etat.annonces.forEach((a) => {
+      if (a.actionRequiredByDateTime) compte[a.produit] = (compte[a.produit] || 0) + 1;
+    });
+    const lignes = [{ nom: T.calTout, fichier: `calendrier-${LANGUE}.ics` }].concat(
+      etat.produits.filter((p) => compte[p.id])
+        .sort((x, y) => compte[y.id] - compte[x.id])
+        .map((p) => ({ nom: `${nomProduit(p.id)} (${compte[p.id]})`, fichier: `calendrier-${LANGUE}-${p.id}.ics` })));
+    liste.replaceChildren(...lignes.map(({ nom, fichier }) => {
+      const adresse = `https://mc.ndaotech.com/${fichier}`;
+      const copier = el("button", { type: "button", class: "lien-bouton" }, T.calCopier);
+      copier.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(adresse);
+          copier.textContent = T.calCopie;
+        } catch (_) {
+          window.prompt(T.calCopier, adresse);
+        }
+      });
+      return el("li", {},
+        el("span", { class: "nom-calendrier" }, nom),
+        el("span", { class: "actions-calendrier" },
+          el("a", { href: `../${fichier}`, download: "" }, T.calTelecharger),
+          el("a", { href: `webcal://mc.ndaotech.com/${fichier}` }, T.calAbonner),
+          copier));
     }));
   }
 
@@ -539,6 +577,7 @@
       return;
     }
     afficherEcheances();
+    afficherCalendriers();
     afficherAnnonces();
     ["recherche", "filtre-theme", "filtre-public", "filtre-echeance"].forEach((id) =>
       $(id).addEventListener("input", afficherAnnonces));
