@@ -19,7 +19,7 @@
       voirDetail: "Voir le texte complet",
       masquerDetail: "Masquer le texte",
       original: "Texte original de Microsoft (anglais)",
-      traduction: "Traduction automatique (Azure AI Translator). En cas de doute, l'original fait foi.",
+      traduction: "Traduction automatique. L'original fait foi.",
       voirOriginal: "Voir l'original en anglais",
       voirTraduction: "Voir la traduction",
       dans: (j) => (j === 0 ? "aujourd'hui" : j === 1 ? "demain" : `dans ${j} jours`),
