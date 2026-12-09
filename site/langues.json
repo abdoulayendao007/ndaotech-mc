@@ -6,9 +6,8 @@
     "choix_langue": "Choix de la langue",
     "titre": "Ce qui change chez Microsoft 365, et avant quand agir",
     "accroche": "Les annonces du Centre de messages Microsoft 365 regroupées en un seul endroit, triées par thème et par public, avec un calendrier des dates limites.",
-    "note_phase": "Les annonces sont traduites automatiquement en français. Le texte original de Microsoft reste accessible sur chaque annonce et fait foi en cas de doute. Les annonces marquées « Fiche d'action » expliquent comment vérifier votre tenant, commandes à l'appui.",
     "prochaines_echeances": "Prochaines dates limites",
-    "ajouter_calendrier": "Ajouter à mon calendrier (.ics)",
+    "ajouter_calendrier": "Ajouter à mon calendrier",
     "toutes_annonces": "Toutes les annonces",
     "rechercher": "Rechercher",
     "rechercher_exemple": "Rechercher (ex. passkey, SMS, MC1426371)",
@@ -34,7 +33,10 @@
     "og_locale": "fr_CA",
     "flux": "Flux RSS",
     "theme_bouton": "Mode jour ou nuit",
-    "vue_liste": "Liste"
+    "vue_liste": "Liste",
+    "cal_tout": "Toutes les dates limites",
+    "cal_telecharger": "Télécharger",
+    "cal_aide": "« S'abonner » ajoute un calendrier qui se met à jour tout seul. Dans Outlook sur le web : Ajouter un calendrier > S'abonner à partir du web, puis collez l'adresse copiée."
   },
   "en": {
     "titre_page": "NdaoTech MC · Microsoft 365 Message Center, simplified",
@@ -43,9 +45,8 @@
     "choix_langue": "Language",
     "titre": "What's changing in Microsoft 365, and when to act",
     "accroche": "Microsoft 365 Message Center announcements in one place, sorted by topic and audience, with a calendar of deadlines.",
-    "note_phase": "Announcements are shown as published by Microsoft. Those marked \"Action sheet\" explain how to check your tenant, with the commands to run.",
     "prochaines_echeances": "Upcoming deadlines",
-    "ajouter_calendrier": "Add to my calendar (.ics)",
+    "ajouter_calendrier": "Add to my calendar",
     "toutes_annonces": "All announcements",
     "rechercher": "Search",
     "rechercher_exemple": "Search (e.g. passkey, SMS, MC1426371)",
@@ -71,6 +72,9 @@
     "og_locale": "en_CA",
     "flux": "RSS feed",
     "theme_bouton": "Light or dark mode",
-    "vue_liste": "List"
+    "vue_liste": "List",
+    "cal_tout": "All deadlines",
+    "cal_telecharger": "Download",
+    "cal_aide": "\"Subscribe\" adds a calendar that updates itself. In Outlook on the web: Add calendar > Subscribe from web, then paste the copied address."
   }
 }

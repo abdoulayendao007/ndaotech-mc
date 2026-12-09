@@ -262,3 +262,22 @@ a.identifiant:hover, a.identifiant:focus-visible { text-decoration: underline; c
 .note.absente { max-width: none; }
 .note.absente p { margin: .3rem 0; }
 .note.archive-page { max-width: none; margin: .6rem 0 0; }
+
+/* Calendriers : menu du bouton, lien sur les cartes et sur la page d'une annonce */
+.menu-calendrier { position: relative; }
+.menu-calendrier > summary { list-style: none; cursor: pointer; }
+.menu-calendrier > summary::-webkit-details-marker { display: none; }
+.menu-calendrier > summary::after { content: " ▾"; }
+.menu-calendrier-panneau { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 20; width: min(30rem, 92vw); background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); box-shadow: 0 8px 24px rgb(0 0 0 / .12); padding: .6rem .9rem; }
+.calendriers { list-style: none; margin: 0; padding: 0; }
+.calendriers li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .3rem .8rem; padding: .5rem 0; border-bottom: 1px solid var(--bord); font-size: .9rem; }
+.calendriers li:last-child { border-bottom: 0; }
+.nom-calendrier { font-weight: 600; }
+.actions-calendrier { display: inline-flex; flex-wrap: wrap; gap: .3rem .8rem; }
+.actions-calendrier a, .actions-calendrier .lien-bouton { font-size: .85rem; margin: 0; }
+.aide-calendrier { margin: .5rem 0 0; font-size: .8rem; color: var(--doux); }
+.liste-echeances .ajout-calendrier { display: block; padding: 0 .95rem .75rem; font-size: .82rem; text-decoration: none; }
+.liste-echeances .ajout-calendrier::before, .page-annonce .ajout-calendrier::before { content: "+ "; }
+.liste-echeances .ajout-calendrier:hover { text-decoration: underline; }
+.liste-echeances li { align-content: space-between; }
+@media (max-width: 600px) { .menu-calendrier-panneau { right: auto; left: 0; } }
