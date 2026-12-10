@@ -1,5 +1,54 @@
 [
   {
+    "id": "MC1585918",
+    "title": "Updated All settings experience for Copilot settings",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-09T23:28:06.35Z",
+    "title_fr": "Expérience de tous les paramètres pour Copilot mise à jour"
+  },
+  {
+    "id": "MC1585913",
+    "title": "Reminder: Deprecation for Manifest V2 (MV2) browser extensions support in Microsoft Edge",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-09T23:21:24.753Z",
+    "title_fr": "Rappel : Support de la dépréciation pour les extensions de navigateur Manifest V2 (MV2) dans Microsoft Edge"
+  },
+  {
+    "id": "MC1584665",
+    "title": "Microsoft 365 Archive: Archive Teams shared and private channel sites with automatic channel archival",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-08T23:29:10.187Z",
+    "title_fr": "Microsoft 365 Archive : Archive Teams sites de canaux partagés et privés avec archivage automatique des canaux"
+  },
+  {
     "id": "MC1325414",
     "title": "(Updated) Microsoft Entra ID SSPR will require registered authentication methods starting November 9, 2026",
     "services": [
@@ -1298,6 +1347,7 @@
     "fiche_action": true,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-01-08T01:19:45.83Z",
+    "archive": true,
     "title_fr": "Application de l’authentification multifacteur du centre d’administration Microsoft 365"
   },
   {
