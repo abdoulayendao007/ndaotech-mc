@@ -278,6 +278,7 @@
     "fiche_action": false,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-11-24T22:45:25.463Z",
+    "archive": true,
     "title_fr": "Sauvegarde Microsoft 365 : fenêtres de récupération jusqu’à 10 ans pour SharePoint et OneDrive"
   },
   {
