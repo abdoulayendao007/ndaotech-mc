@@ -1,5 +1,39 @@
 [
   {
+    "id": "MC1450133",
+    "title": "Microsoft Entra: Users can register a passkey or passwordless sign-in as their first multifactor authentication method",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "stayInformed",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-11T21:59:18.273Z",
+    "title_fr": "Microsoft Entra: Les utilisateurs peuvent enregistrer une clé d’accès ou une connexion sans mot de passe comme première méthode d’authentification multifacteur"
+  },
+  {
+    "id": "MC1450134",
+    "title": "(Updated) Microsoft Entra: Windows Hello for Business and macOS Platform SSO as standalone MFA factors",
+    "services": [
+      "Microsoft Entra"
+    ],
+    "category": "planForChange",
+    "theme": "securite",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": true,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-11T21:56:11.863Z",
+    "title_fr": "(Mise à jour) Microsoft Entra: Windows Hello for Business et macOS Platform SSO comme facteurs MFA autonomes"
+  },
+  {
     "id": "MC1585918",
     "title": "Updated All settings experience for Copilot settings",
     "services": [
@@ -681,23 +715,6 @@
     "title_fr": "Microsoft Entra ID: Rappel de migration depuis l’authentification SMS et vocale fournie par Microsoft"
   },
   {
-    "id": "MC1450134",
-    "title": "(Updated) Microsoft Entra: Windows Hello for Business and macOS Platform SSO as standalone MFA factors",
-    "services": [
-      "Microsoft Entra"
-    ],
-    "category": "planForChange",
-    "theme": "securite",
-    "audience": [
-      "admins",
-      "utilisateurs"
-    ],
-    "fiche_action": true,
-    "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-27T22:54:39.213Z",
-    "title_fr": "(Mise à jour) Microsoft Entra: Windows Hello for Business et macOS Platform SSO comme facteurs MFA autonomes"
-  },
-  {
     "id": "MC1510951",
     "title": "(Updated) Windows updates are available for 2026 time zone changes in Canada",
     "services": [
@@ -760,23 +777,6 @@
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-10-26T22:18:21.117Z",
     "title_fr": "(Mise à jour) Mises à jour de l’aperçu audio"
-  },
-  {
-    "id": "MC1450133",
-    "title": "Microsoft Entra: Users can register a passkey or passwordless sign-in as their first multifactor authentication method",
-    "services": [
-      "Microsoft Entra"
-    ],
-    "category": "stayInformed",
-    "theme": "securite",
-    "audience": [
-      "admins",
-      "utilisateurs"
-    ],
-    "fiche_action": true,
-    "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-10-26T20:51:35.007Z",
-    "title_fr": "Microsoft Entra: Les utilisateurs peuvent enregistrer une clé d’accès ou une connexion sans mot de passe comme première méthode d’authentification multifacteur"
   },
   {
     "id": "MC1526468",
