@@ -911,6 +911,7 @@
     "fiche_action": false,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-10-13T20:46:08.683Z",
+    "archive": true,
     "title_fr": "(Mise à jour) Microsoft Edge: page de Copilot nouvel onglet mise à niveau"
   },
   {
@@ -977,6 +978,7 @@
     "fiche_action": false,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-10-08T18:57:24.387Z",
+    "archive": true,
     "title_fr": "(Mise à jour) Autoriser les connexions à copilot.cloud.microsoft avant la redirection URL Copilot"
   },
   {
