@@ -1,5 +1,21 @@
 [
   {
+    "id": "MC1583195",
+    "title": "Restrict External Email sharing for Copilot",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-16T00:48:26.407Z",
+    "title_fr": "Restreindre le partage de courriels externes pour Copilot"
+  },
+  {
     "id": "MC1450133",
     "title": "Microsoft Entra: Users can register a passkey or passwordless sign-in as their first multifactor authentication method",
     "services": [
@@ -98,22 +114,6 @@
     "actionRequiredByDateTime": "2026-11-06T07:00:00Z",
     "lastModifiedDateTime": "2026-12-08T18:28:34.89Z",
     "title_fr": "(Mise à jour) Microsoft Entra ID SSPR exigera des méthodes d’authentification enregistrées à compter du 9 novembre 2026"
-  },
-  {
-    "id": "MC1583195",
-    "title": "Restrict External Email sharing for Copilot",
-    "services": [
-      "Microsoft 365 suite"
-    ],
-    "category": "planForChange",
-    "theme": "general",
-    "audience": [
-      "admins"
-    ],
-    "fiche_action": false,
-    "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-12-07T22:57:43.54Z",
-    "title_fr": "Restreindre le partage de courriels externes pour Copilot"
   },
   {
     "id": "MC1574656",
