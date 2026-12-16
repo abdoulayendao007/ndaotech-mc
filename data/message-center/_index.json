@@ -578,6 +578,7 @@
     "fiche_action": false,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-11-03T23:04:12.917Z",
+    "archive": true,
     "title_fr": "Microsoft 365 Copilot: Découvrez les listes de lecture vedettes de l’AI Skills Navigator dans Learning Agent"
   },
   {
@@ -1064,6 +1065,7 @@
     "fiche_action": true,
     "actionRequiredByDateTime": "2026-10-19T07:00:00Z",
     "lastModifiedDateTime": "2026-09-28T23:44:16.92Z",
+    "archive": true,
     "title_fr": "Microsoft Entra ID: Améliorer la protection de l’expérience d’authentification en bloquant l’injection de scripts externes"
   },
   {
