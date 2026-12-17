@@ -1,5 +1,55 @@
 [
   {
+    "id": "MC1596381",
+    "title": "Microsoft 365: Retirement of Highlights, Messages, and Files in profile cards",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-16T23:44:59.033Z",
+    "title_fr": "Microsoft 365 : Retrait des faits saillants, messages et fichiers dans les fiches de profil"
+  },
+  {
+    "id": "MC1596378",
+    "title": "Microsoft Edge: Apply pending updates when users are idle or away",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-16T23:40:05.833Z",
+    "title_fr": "Microsoft Edge: Appliquer les mises à jour en attente lorsque les utilisateurs sont inactifs ou absents"
+  },
+  {
+    "id": "MC1596377",
+    "title": "Microsoft Edge for macOS: Introducing Extended Stable channel support",
+    "services": [
+      "Microsoft 365 suite"
+    ],
+    "category": "stayInformed",
+    "theme": "general",
+    "audience": [
+      "admins"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-16T23:39:16.52Z",
+    "title_fr": "Microsoft Edge pour macOS : présentation du support étendu des canaux stables"
+  },
+  {
     "id": "MC1583195",
     "title": "Restrict External Email sharing for Copilot",
     "services": [
@@ -412,6 +462,7 @@
     "fiche_action": false,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-11-17T23:01:18.2Z",
+    "archive": true,
     "title_fr": "Microsoft 365 Copilot: Copilot Managed Runtime étend la création d’applications en disponibilité générale"
   },
   {

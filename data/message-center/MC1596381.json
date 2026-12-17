@@ -1,0 +1,37 @@
+{
+  "id": "MC1596381",
+  "title": "Microsoft 365: Retirement of Highlights, Messages, and Files in profile cards",
+  "category": "planForChange",
+  "severity": "normal",
+  "services": [
+    "Microsoft 365 suite"
+  ],
+  "tags": [
+    "User impact",
+    "Retirement"
+  ],
+  "isMajorChange": true,
+  "startDateTime": "2026-12-16T23:41:50Z",
+  "endDateTime": "2027-06-04T06:00:00Z",
+  "lastModifiedDateTime": "2026-12-16T23:44:59.033Z",
+  "actionRequiredByDateTime": null,
+  "details": [
+    {
+      "name": "Summary",
+      "value": "Microsoft 365 will retire the Files, Messages, and Highlights sections from profile cards in April 2027 to simplify the experience. These sections will be removed across apps, but files and messages remain accessible via search, and highlights via LinkedIn. No data or permissions will be affected."
+    }
+  ],
+  "body": "<p><b>[What and why]</b></p><p>We are retiring the Files, Messages, and Highlights sections from Microsoft 365 profile cards as part of our ongoing efforts to simplify the profile card experience.</p><p><b>[Rollout schedule]</b></p><ul><li><b>General Availability (Worldwide, GCC, GCC High, DoD):</b> Retirement will begin in early April 2027 and is expected to complete by late April 2027.</li></ul><p><b>[Impact on your organization]</b></p><p><i>Who is affected</i></p><ul><li>Users who access Microsoft 365 profile cards, including their own profile cards and those of other people, where the Files, Messages, and Highlights sections are currently available.</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft 365 Apps</li><li>Microsoft Outlook</li><li>Microsoft Teams</li><li>Web</li><li>Mobile</li></ul><p><i>What will happen</i></p><ul><li>We will remove the Highlights, Messages, and Files sections from Microsoft 365 profile cards across supported applications.</li><li>Users can continue to discover relevant files and messages using search in Microsoft 365 applications.</li><li>Users can find highlights and updates about people by visiting their LinkedIn profiles.</li><li>This change will not delete any files or messages or affect existing access permissions.</li><li>Other profile card functionality will remain available.</li></ul><p><i>Retired functionality as shown in Outlook on the web</i></p><p><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/12/22775-1.png\" alt=\"highlights\" width=\"400\"></p><p><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/12/22775-3.png\" alt=\"messages\" width=\"400\"></p><p><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/12/22775-2.png\" alt=\"files\" width=\"400\"></p><ol><li><b>Highlights (web only): </b>Users will no longer see the Highlights section on profile cards.</li><li><b>Messages (web and mobile): </b>Users will no longer see the Messages section on profile cards or be able to discover messages associated with a person through this section.</li><li><b>Files (web and mobile): </b>Users will no longer see the Files section on profile cards or be able to discover files associated with a person through this section.</li></ol><p><b>[Action required and recommendations]</b></p><p>No administrative action is required. We recommend that you inform users about this upcoming change, particularly those who regularly use the Files, Messages, and Highlights sections of Microsoft 365 profile cards.</p><p><b>[Learn more]</b></p><ul><li><a href=\"https://support.microsoft.com/outlook/profile-cards-in-microsoft-365\" rel=\"noopener noreferrer\" target=\"_blank\">Profile cards in Microsoft 365 | Microsoft Support</a></li></ul>",
+  "theme": "general",
+  "audience": [
+    "admins",
+    "utilisateurs"
+  ],
+  "fiche_action": false,
+  "fr": {
+    "title": "Microsoft 365 : Retrait des faits saillants, messages et fichiers dans les fiches de profil",
+    "body": "<p><b>[Quoi et pourquoi]</b></p><p>Nous retirons les sections Fichiers, Messages et Points forts des cartes de profil Microsoft 365 dans le cadre de nos efforts continus pour simplifier l’expérience de la carte de profil.</p><p><b>[Calendrier de déploiement]</b></p><ul><li><b>Disponibilité générale (mondiale, GCC, GCC High, DoD) :</b> La retraite commencera au début avril 2027 et devrait se terminer d’ici la fin avril 2027.</li></ul><p><b>[Impact sur votre organisation]</b></p><p><i>Qui est affecté</i></p><ul><li>Les utilisateurs qui accèdent aux fiches de profil Microsoft 365, y compris leurs propres fiches de profil et celles d’autres personnes, où les sections Fichiers, Messages et Faits saillants sont actuellement disponibles.</li></ul><p><i>Quais et services</i></p><ul><li>Applications Microsoft 365</li><li>Microsoft Outlook</li><li>Microsoft Teams</li><li>Web</li><li>Mobile</li></ul><p><i>Que va-t-il arriver</i></p><ul><li>Nous retirerons les sections Faits saillants, Messages et Fichiers des fiches de profil Microsoft 365 dans les applications supportées.</li><li>Les utilisateurs peuvent continuer à découvrir les fichiers et messages pertinents en utilisant la recherche dans les applications Microsoft 365.</li><li>Les utilisateurs peuvent trouver des faits saillants et des mises à jour sur les gens en visitant leurs profils LinkedIn.</li><li>Cette modification ne supprimera aucun fichier ni message ni n’affectera les permissions d’accès existantes.</li><li>D’autres fonctionnalités de carte de profil resteront disponibles.</li></ul><p><i>Fonctionnalité retirée telle qu’illustrée dans Outlook sur le web</i></p><p><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/12/22775-1.png\" alt=\"highlights\" width=\"400\"></p><p><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/12/22775-3.png\" alt=\"messages\" width=\"400\"></p><p><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/12/22775-2.png\" alt=\"files\" width=\"400\"></p><ol><li><b>Faits saillants (web uniquement) : </b> Les utilisateurs ne verront plus la section Faits saillants sur les fiches de profil.</li><li><b>Messages (web et mobile) : </b> Les utilisateurs ne verront plus la section Messages sur les cartes de profil ni ne pourront découvrir les messages associés à une personne via cette section.</li><li><b>Fichiers (web et mobile) : </b> Les utilisateurs ne verront plus la section Fichiers sur les fiches de profil ni ne pourront plus découvrir les fichiers associés à une personne via cette section.</li></ol><p><b>[Action requise et recommandations]</b></p><p>Aucune action administrative n’est requise. Nous vous recommandons d’informer les utilisateurs de ce changement à venir, en particulier ceux qui utilisent régulièrement les sections Fichiers, Messages et Points forts des fiches de profil Microsoft 365.</p><p><b>[En savoir plus]</b></p><ul><li><a href=\"https://support.microsoft.com/outlook/profile-cards-in-microsoft-365\" rel=\"noopener noreferrer\" target=\"_blank\">Cartes de profil dans Microsoft 365 | Support Microsoft</a></li></ul>",
+    "empreinte": "6801c1695751ae6843dc7f691ec7c3d9d8df5f18cd699cce399ee2f6cc9f564d",
+    "source": "Azure AI Translator"
+  }
+}
