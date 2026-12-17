@@ -1,0 +1,46 @@
+{
+  "id": "MC1596378",
+  "title": "Microsoft Edge: Apply pending updates when users are idle or away",
+  "category": "stayInformed",
+  "severity": "normal",
+  "services": [
+    "Microsoft 365 suite"
+  ],
+  "tags": [
+    "New feature",
+    "User impact",
+    "Admin impact"
+  ],
+  "isMajorChange": false,
+  "startDateTime": "2026-12-16T23:39:45Z",
+  "endDateTime": "2027-02-19T06:00:00Z",
+  "lastModifiedDateTime": "2026-12-16T23:40:05.833Z",
+  "actionRequiredByDateTime": null,
+  "details": [
+    {
+      "name": "RoadmapIds",
+      "value": "581801"
+    },
+    {
+      "name": "Summary",
+      "value": "Microsoft Edge will apply pending updates during user idle or away times when the RelaunchNotification policy is set to Smart, starting January 2027. This allows managed idle restarts with configurable notification periods. No action is needed from administrators before rollout."
+    },
+    {
+      "name": "Platforms",
+      "value": "Web"
+    }
+  ],
+  "body": "<p><b>[What and why]</b></p><p>We are updating Microsoft Edge to allow the browser to apply pending updates when users are idle or away when the <code>RelaunchNotification</code> policy is set to <b>Smart</b>. This update allows administrators to manage idle restarts for their organizations.</p><p><b>[Rollout schedule]</b></p><ul><li><b>General Availability (Worldwide):</b> Rollout will begin in early January 2027 and is expected to complete by mid-January 2027.</li></ul><p><b>[Impact on your organization]</b></p><p><i>Who is affected</i></p><ul><li>Organizations that configure the Microsoft Edge <code>RelaunchNotification</code> policy to <b>Smart</b>.</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft Edge</li></ul><p><i>What will happen</i></p><ul><li>When you set the <code>RelaunchNotification</code> policy to <b>Smart</b>, Microsoft Edge will attempt to restart while the user is idle or away. If the browser does not restart while idle, it will display a required restart warning during the final hour of the notification period.</li><li>The default notification period is seven days. You can configure this period using the <code>RelaunchNotificationPeriod</code> policy.</li><li>On platforms that do not support idle restarts, the <b>Smart</b> setting will behave like <b>Required</b>.</li><li>Devices with the <code>RelaunchNotification</code> policy set to <b>Recommended</b> or <b>Required</b> will experience no changes.</li></ul><p><b>[Action required and recommendations]</b></p><p>This rollout will happen automatically. No administrator action is required before rollout begins.</p><p><b>[Learn more]</b></p><ul><li><a href=\"https://learn.microsoft.com/deployedge/microsoft-edge-policies/relaunchnotification\" rel=\"noopener noreferrer\" target=\"_blank\">Microsoft Edge Browser Policy Documentation - RelaunchNotification | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/deployedge/microsoft-edge-policies/relaunchnotificationperiod\" rel=\"noopener noreferrer\" target=\"_blank\">Microsoft Edge Browser Policy Documentation - RelaunchNotificationPeriod | Microsoft Learn</a></li></ul><p><b>[Compliance considerations]</b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
+  "theme": "general",
+  "audience": [
+    "admins",
+    "utilisateurs"
+  ],
+  "fiche_action": false,
+  "fr": {
+    "title": "Microsoft Edge: Appliquer les mises à jour en attente lorsque les utilisateurs sont inactifs ou absents",
+    "body": "<p><b>[Quoi et pourquoi]</b></p><p>Nous mettons à jour Microsoft Edge pour permettre au navigateur d’appliquer les mises à jour en attente lorsque les utilisateurs sont inactifs ou absents lorsque la <code class=\"notranslate\">RelaunchNotification</code> politique est réglée sur <b>Intelligent</b>. Cette mise à jour permet aux administrateurs de gérer les redémarrages inactifs pour leurs organisations.</p><p><b>[Calendrier de déploiement]</b></p><ul><li><b>Disponibilité générale (mondiale) :</b> Le déploiement débutera au début janvier 2027 et devrait se terminer d’ici la mi-janvier 2027.</li></ul><p><b>[Impact sur votre organisation]</b></p><p><i>Qui est affecté</i></p><ul><li>Organisations qui configurent la politique de Microsoft Edge <code class=\"notranslate\">RelaunchNotification</code> à <b>Smart</b>.</li></ul><p><i>Quais et services</i></p><ul><li>Microsoft Edge</li></ul><p><i>Que va-t-il arriver</i></p><ul><li>Lorsque vous définissez la <code class=\"notranslate\">RelaunchNotification</code> politique sur <b>Intelligent</b>, Microsoft Edge tentera de redémarrer pendant que l’utilisateur est inactif ou absent. Si le navigateur ne redémarre pas pendant qu’il est inactif, il affichera un avertissement de redémarrage obligatoire durant la dernière heure de la période de notification.</li><li>La période de notification par défaut est de sept jours. Vous pouvez configurer cette période à l’aide de la <code class=\"notranslate\">RelaunchNotificationPeriod</code> politique.</li><li>Sur les plateformes qui ne supportent pas les redémarrages inactifs, le réglage <b>Intelligent</b> se comportera comme <b>Obligatoire</b>.</li><li>Les appareils avec la <code class=\"notranslate\">RelaunchNotification</code> politique réglée sur <b>Recommandé</b> ou <b>Obligatoire</b> ne subiront aucun changement.</li></ul><p><b>[Action requise et recommandations]</b></p><p>Ce déploiement se fera automatiquement. Aucune action d’administrateur n’est requise avant le début du déploiement.</p><p><b>[En savoir plus]</b></p><ul><li><a href=\"https://learn.microsoft.com/deployedge/microsoft-edge-policies/relaunchnotification\" rel=\"noopener noreferrer\" target=\"_blank\">Microsoft Edge Documentation des politiques du navigateur - RelaunchNotification | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/deployedge/microsoft-edge-policies/relaunchnotificationperiod\" rel=\"noopener noreferrer\" target=\"_blank\">Microsoft Edge Documentation des politiques du navigateur - RelaunchNotificationPeriod | Microsoft Learn</a></li></ul><p><b>[Considérations de conformité]</b></p><p>Aucune considération de conformité identifiée. Révisez selon les besoins de votre organisation.</p>",
+    "empreinte": "c2f439c92ae3379f729bb2515238559bc6360f1b780dcef495413e74f47cb60c",
+    "source": "Azure AI Translator"
+  }
+}
