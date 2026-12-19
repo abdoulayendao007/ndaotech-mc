@@ -1,5 +1,22 @@
 [
   {
+    "id": "MC1562269",
+    "title": "(Updated) Sync between Copilot desktop app and Microsoft Edge",
+    "services": [
+      "Microsoft 365 Copilot Chat"
+    ],
+    "category": "planForChange",
+    "theme": "general",
+    "audience": [
+      "admins",
+      "utilisateurs"
+    ],
+    "fiche_action": false,
+    "actionRequiredByDateTime": null,
+    "lastModifiedDateTime": "2026-12-18T22:50:47.697Z",
+    "title_fr": "(Mise à jour) Synchronisation entre Copilot application de bureau et Microsoft Edge"
+  },
+  {
     "id": "MC1596381",
     "title": "Microsoft 365: Retirement of Highlights, Messages, and Files in profile cards",
     "services": [
@@ -380,23 +397,6 @@
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-11-24T00:36:31.1Z",
     "title_fr": "(Mise à jour) Microsoft Copilot Mise à jour UX de rétroaction"
-  },
-  {
-    "id": "MC1562269",
-    "title": "Sync between Copilot desktop app and Microsoft Edge",
-    "services": [
-      "Microsoft 365 Copilot Chat"
-    ],
-    "category": "planForChange",
-    "theme": "general",
-    "audience": [
-      "admins",
-      "utilisateurs"
-    ],
-    "fiche_action": false,
-    "actionRequiredByDateTime": null,
-    "lastModifiedDateTime": "2026-11-20T23:31:47.16Z",
-    "title_fr": "Synchronisez entre Copilot application de bureau et Microsoft Edge"
   },
   {
     "id": "MC1545694",
