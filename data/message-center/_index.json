@@ -1318,6 +1318,7 @@
     "fiche_action": true,
     "actionRequiredByDateTime": "2026-10-26T07:00:00Z",
     "lastModifiedDateTime": "2026-08-21T00:38:16.937Z",
+    "archive": true,
     "title_fr": "Microsoft Entra ID: Retrait des propriétés personnalisées de mise en page CSS et de positionnement dans l’image de marque de l’entreprise"
   },
   {
@@ -1352,6 +1353,7 @@
     "fiche_action": true,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-07-31T17:35:58.477Z",
+    "archive": true,
     "title_fr": "Microsoft Entra ID: Retrait des propriétés de positionnement CSS personnalisées dans le branding personnalisé"
   },
   {
