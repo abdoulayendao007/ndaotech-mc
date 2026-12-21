@@ -1268,6 +1268,7 @@
     "fiche_action": false,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-09-10T23:05:21.783Z",
+    "archive": true,
     "title_fr": "Microsoft Copilot Gestion des coûts : mises à jour de septembre"
   },
   {
@@ -1301,6 +1302,7 @@
     "fiche_action": false,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-08-27T22:17:43.887Z",
+    "archive": true,
     "title_fr": "Application d’administration mise hors service en Teams, Outlook et Microsoft365.com"
   },
   {
