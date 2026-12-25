@@ -862,6 +862,7 @@
     "fiche_action": false,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-10-20T23:00:15.007Z",
+    "archive": true,
     "title_fr": "Applications Microsoft 365 : présentation de la réparation des mises à jour dans l’inventaire"
   },
   {
