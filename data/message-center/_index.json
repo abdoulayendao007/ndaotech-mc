@@ -1135,6 +1135,7 @@
     "fiche_action": false,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-09-24T23:49:20.04Z",
+    "archive": true,
     "title_fr": "Dépréciation du support Citrix mVPN dans Microsoft Edge pour Android"
   },
   {
