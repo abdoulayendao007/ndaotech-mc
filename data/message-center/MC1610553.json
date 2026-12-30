@@ -1,0 +1,36 @@
+{
+  "id": "MC1610553",
+  "title": "Microsoft AutoUpdate 4.87 is available for Mac: update by January 31",
+  "category": "planForChange",
+  "severity": "high",
+  "services": [
+    "Microsoft 365 suite"
+  ],
+  "tags": [
+    "User impact"
+  ],
+  "isMajorChange": true,
+  "startDateTime": "2026-12-30T01:47:05Z",
+  "endDateTime": "2027-04-02T07:00:00Z",
+  "lastModifiedDateTime": "2026-12-30T01:47:31.997Z",
+  "actionRequiredByDateTime": "2027-01-31T08:00:00Z",
+  "details": [
+    {
+      "name": "Summary",
+      "value": "Microsoft AutoUpdate (MAU) 4.87 for Mac must be installed by January 31, 2027, to continue receiving Microsoft app updates. Older versions will fail due to Apple's retirement of the current installer certificate authority on February 1, 2027. The update rollout begins mid-December 2026."
+    }
+  ],
+  "body": "<p><b>[What and Why:]</b></p><p>Microsoft AutoUpdate (MAU) 4.87 is now available on Current Channel.</p><p><b>Install Microsoft AutoUpdate (MAU) 4.87 or later by January 31, 2027 to ensure Microsoft apps can continue to receive updates</b>.</p><p>Microsoft AutoUpdate (MAU) installs updates for Office and other Microsoft apps on Mac. Microsoft is replacing its installer certificate because Apple is retiring the authority that issued it on February 1, 2027. Older MAU versions will not recognize the new signature, and will reject all updates including security fixes.</p><p></p><p><b>[Rollout Schedule:]</b></p><p>General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out on mid-December 2026 and expect to complete by early February 2027.</p><p></p><p><b>[Impact on Your Organization:]</b></p><p><b>How this affects your organization</b></p><p><b>Who this affects:</b></p><p>Organizations that use MAU on Mac, including those that host update files or defer updates. This notice does not apply to apps updated only through the Mac App Store, or to iPhone or iPad apps.</p><p><b>What users may see:</b></p><p>Microsoft apps installed before February 1, 2027 can still open. For Macs running MAU 4.86 or earlier, an update may download but fail to install. Users on older versions of MAU may see a notification in Word, Excel, or PowerPoint with more details.</p><p></p><p><b>[Action Required/Recommendations:]</b></p><p><b>What to do before February 1</b></p><ol><li>Install MAU 4.87 or later to continue receiving updates. You can use this link to download the latest version of MAU: https://go.microsoft.com/fwlink/?LinkId=830196</li></ol><p><b>What to do on or after February 1</b></p><p>Already on MAU 4.87 or later:</p><ul><li>No action needed. Updates for Microsoft apps will continue as usual. You don't need to reinstall MAU or existing Microsoft apps.</li></ul><p>Still on MAU 4.86 or earlier:</p><ul><li>Try <b>Help</b> &gt; <b>Check for Updates</b> in Word. If the update fails, you will need to install MAU 4.87 to continue receiving updates. You can leave existing Microsoft apps installed, only MAU needs to be updated.</li><li>Do not disable macOS security settings.</li></ul><p>Learn more: <a href=\"https://developer.apple.com/news/?id=w4atic4c\" rel=\"noopener noreferrer\" target=\"_blank\">Apple | Upcoming expiration of Developer ID Certification Authority</a></p><p></p><p></p><p><b>[Compliance considerations:]</b></p><p>This update replaces the Microsoft AutoUpdate installer's signing certificate ahead of Apple's retirement of the issuing authority. No new customer data is stored or processed, and no changes to existing compliance controls are introduced.</p>",
+  "theme": "general",
+  "audience": [
+    "admins",
+    "utilisateurs"
+  ],
+  "fiche_action": false,
+  "fr": {
+    "title": "Microsoft AutoUpdate 4.87 est disponible pour Mac : mise à jour d’ici le 31 janvier",
+    "body": "<p><b>[Quoi et pourquoi :]</b></p><p>Microsoft AutoUpdate (MAU) 4.87 est maintenant disponible sur le canal actuel.</p><p><b>Installez Microsoft AutoUpdate (MAU) 4.87 ou ultérieure d’ici le 31 janvier 2027 afin de vous assurer que les applications Microsoft peuvent continuer à recevoir des mises à jour</b>.</p><p>Microsoft AutoUpdate (MAU) installe les mises à jour pour Office et d’autres applications Microsoft sur Mac. Microsoft remplace son certificat d’installation parce qu’Apple retire l’autorisation qui l’a émis le 1er février 2027. Les anciennes versions MAU ne reconnaîtront pas la nouvelle signature et rejetteront toutes les mises à jour, y compris les correctifs de sécurité.</p><p></p><p><b>[Calendrier de déploiement :]</b></p><p>Disponibilité générale (mondiale, GCC, GCC High, DoD) : Nous commencerons le déploiement à la mi-décembre 2026 et nous prévoyons terminer d’ici début février 2027.</p><p></p><p><b>[Impact sur votre organisation :]</b></p><p><b>Comment cela affecte votre organisation</b></p><p><b>Qui cela affecte :</b></p><p>Organisations qui utilisent MAU sur Mac, y compris celles qui hébergent des fichiers de mise à jour ou reportent les mises à jour. Cet avis ne s’applique pas aux applications mises à jour uniquement via le Mac App Store, ni aux applications iPhone ou iPad.</p><p><b>Ce que les utilisateurs peuvent voir :</b></p><p>Les applications Microsoft installées avant le 1er février 2027 peuvent encore s’ouvrir. Pour les Mac fonctionnant sous MAU 4.86 ou antérieure, une mise à jour peut se télécharger mais ne s’installe pas. Les utilisateurs sur des versions plus anciennes de MAU peuvent voir une notification dans Word, Excel ou PowerPoint avec plus de détails.</p><p></p><p><b>[Action requise/Recommandations :]</b></p><p><b>Que faire avant le 1er février</b></p><ol><li>Installez MAU 4.87 ou une version ultérieure pour continuer à recevoir des mises à jour. Vous pouvez utiliser ce lien pour télécharger la dernière version de MAU : https://go.microsoft.com/fwlink/?LinkId=830196</li></ol><p><b>Que faire à partir du 1er février</b></p><p>Déjà sur MAU 4.87 ou plus récent :</p><ul><li>Aucune action requise. Les mises à jour pour les applications Microsoft se poursuivront comme d’habitude. Vous n’avez pas besoin de réinstaller MAU ni les applications Microsoft existantes.</li></ul><p>Toujours sur MAU 4.86 ou avant :</p><ul><li>Essayez <b>l’Aide</b> &gt; <b>vérifiez les mises à jour</b> dans Word. Si la mise à jour échoue, vous devrez installer MAU 4.87 pour continuer à recevoir des mises à jour. Vous pouvez laisser les applications Microsoft existantes installées, seul MAU doit être mis à jour.</li><li>Ne désactivez pas les paramètres de sécurité de macOS.</li></ul><p>En savoir plus : <a href=\"https://developer.apple.com/news/?id=w4atic4c\" rel=\"noopener noreferrer\" target=\"_blank\">Apple | Expiration prochaine de l’Autorité de certification des identifiants</a> de développeur</p><p></p><p></p><p><b>[Considérations de conformité :]</b></p><p>Cette mise à jour remplace le certificat de signature de l’installateur Microsoft AutoUpdate avant la retraite de l’autorité émettrice par Apple. Aucune nouvelle donnée client n’est stockée ou traitée, et aucun changement aux contrôles de conformité existants n’est introduit.</p>",
+    "empreinte": "d0a0c274ac6d1eb61a712280645d471469eb4f1247b1f74b0023b96aadd83181",
+    "source": "Azure AI Translator"
+  }
+}
