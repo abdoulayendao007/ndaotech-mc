@@ -397,6 +397,7 @@
     "fiche_action": false,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-11-30T17:41:46.133Z",
+    "archive": true,
     "title_fr": "(Mise à jour) Insight Agent V2 Frontier"
   },
   {
@@ -832,6 +833,7 @@
     "fiche_action": false,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-10-26T23:02:38.46Z",
+    "archive": true,
     "title_fr": "Centre d’administration Microsoft 365 : Gérer les sources faisant autorité pour Microsoft 365 Copilot Search"
   },
   {
@@ -899,6 +901,7 @@
     "fiche_action": false,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-10-19T23:18:23.433Z",
+    "archive": true,
     "title_fr": "Le paramètre d’utilisation du navigateur de Cowork a été renommé en Utilisation du navigateur dans Microsoft Copilot"
   },
   {
@@ -1022,6 +1025,7 @@
     "fiche_action": true,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-10-13T16:45:08.037Z",
+    "archive": true,
     "title_fr": "(Mise à jour) Microsoft Entra: Autoriser le changement de mot de passe après une connexion sécurisée avec Mes connexions"
   },
   {
@@ -1038,6 +1042,7 @@
     "fiche_action": false,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-10-12T23:06:21.557Z",
+    "archive": true,
     "title_fr": "Le CDN public devient optionnel lors de la configuration du Brand Center"
   },
   {
@@ -1122,6 +1127,7 @@
     "fiche_action": false,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-09-29T16:28:22.46Z",
+    "archive": true,
     "title_fr": "(Mise à jour) Mises à jour des quotas de taux de taux de Locataire Externe (TERRL) pour les nouveaux locataires, en cours d’essai et en cours d’éducation"
   },
   {
@@ -1415,6 +1421,7 @@
     "fiche_action": true,
     "actionRequiredByDateTime": null,
     "lastModifiedDateTime": "2026-04-16T17:18:52.797Z",
+    "archive": true,
     "title_fr": "Microsoft Entra ID Gouvernance : Abonnement Azure requis pour continuer à utiliser les fonctionnalités de gouvernance invitée"
   },
   {
